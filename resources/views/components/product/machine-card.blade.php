@@ -32,9 +32,8 @@
         <!-- Gambar Mesin (Klik ke Halaman Detail) -->
         <a href="{{ $detailUrl }}" class="block px-4 py-4 bg-white border-b border-outline-variant/60 dark:border-cad-dark-line relative overflow-hidden">
             @if (!empty($machine['isHot']))
-                <span class="absolute top-3 left-3 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary text-on-primary text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                    HOT
-                </span>
+                <img src="{{ asset('images/hotsale.png') }}" alt="Hot Sale"
+                    class="absolute top-2 left-2 z-10 w-14 h-14 object-contain pointer-events-none select-none drop-shadow-sm" />
             @endif
             <div class="w-full h-48 flex items-center justify-center">
                 <img src="{{ asset($machine['image']) }}" alt="{{ $machine['name'] }}"

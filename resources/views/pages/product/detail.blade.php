@@ -67,9 +67,8 @@
 
                         <div class="relative w-full aspect-[4/3] flex items-center justify-center">
                             @if (!empty($machine['isHot']))
-                                <span class="absolute top-0 left-0 z-10 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary text-on-primary text-[11px] font-bold uppercase tracking-wider shadow-sm">
-                                    HOT
-                                </span>
+                                <img src="{{ asset('images/hotsale.png') }}" alt="Hot Sale"
+                                    class="absolute top-0 left-0 z-10 w-16 h-16 sm:w-20 sm:h-20 object-contain pointer-events-none select-none drop-shadow-sm" />
                             @endif
                             <img src="{{ asset($machine['image']) }}" alt="{{ $machine['name'] }}"
                                 class="max-h-full max-w-full object-contain" />
