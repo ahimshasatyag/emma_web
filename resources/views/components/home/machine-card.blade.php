@@ -32,6 +32,9 @@
 
         <!-- Preview Gambar Produk (fallback ke Blueprint SVG jika belum ada foto) -->
         <div class="px-4 py-4 bg-white border-b border-outline-variant/60 dark:border-cad-dark-line relative overflow-hidden">
+            <span class="absolute top-3 left-3 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary text-on-primary text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                HOT
+            </span>
             @if (!empty($machine['image']))
                 <div class="w-full h-44 flex items-center justify-center">
                     <img src="{{ asset($machine['image']) }}" alt="{{ $machine['name'] }}"

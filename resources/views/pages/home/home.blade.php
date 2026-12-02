@@ -200,28 +200,28 @@
             </div>
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                <a href="#katalog" data-nav-filter="grafika" aria-label="Mesin Grafika"
+                <a href="{{ route('product.category', 'grafika') }}" aria-label="Mesin Grafika"
                     data-reveal="zoom" data-reveal-delay="0"
                     class="group block aspect-square rounded-2xl overflow-hidden bg-[#EF534B] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                     <img src="{{ asset('images/red.png') }}" alt="Mesin Grafika"
                         class="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
                 </a>
 
-                <a href="#katalog" data-nav-filter="pengemas" aria-label="Mesin Pengemasan"
+                <a href="{{ route('product.category', 'pengemas') }}" aria-label="Mesin Pengemasan"
                     data-reveal="zoom" data-reveal-delay="100"
                     class="group block aspect-square rounded-2xl overflow-hidden bg-[#5F5B61] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                     <img src="{{ asset('images/grey.png') }}" alt="Mesin Pengemasan"
                         class="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
                 </a>
 
-                <a href="#katalog" data-nav-filter="karton" aria-label="Mesin Karton Box"
+                <a href="{{ route('product.category', 'karton') }}" aria-label="Mesin Karton Box"
                     data-reveal="zoom" data-reveal-delay="200"
                     class="group block aspect-square rounded-2xl overflow-hidden bg-[#276169] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                     <img src="{{ asset('images/blue.png') }}" alt="Mesin Karton Box"
                         class="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300" />
                 </a>
 
-                <a href="#katalog" data-nav-filter="plastik" aria-label="Mesin Plastik"
+                <a href="{{ route('product.category', 'plastik') }}" aria-label="Mesin Plastik"
                     data-reveal="zoom" data-reveal-delay="300"
                     class="group block aspect-square rounded-2xl overflow-hidden bg-[#79A941] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                     <img src="{{ asset('images/green.png') }}" alt="Mesin Plastik"
@@ -278,18 +278,16 @@
                 @endforeach
             </div>
 
-            <!-- Tombol Lihat Semua Produk -->
-            @if (count($machines) > 6)
-                <div id="toggle-all-products-wrap" data-reveal="up" class="mt-10 text-center">
-                    <button id="toggle-all-products-btn" type="button"
-                        class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200">
-                        <span id="toggle-all-products-label">Lihat Semua Produk</span>
-                        <svg id="toggle-all-products-icon" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                        </svg>
-                    </button>
-                </div>
-            @endif
+            <!-- Tombol Lihat Semua Produk (Menuju Halaman Product) -->
+            <div data-reveal="up" class="mt-10 text-center">
+                <a href="{{ route('product') }}"
+                    class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200">
+                    <span>Lihat Semua Produk</span>
+                    <svg class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
 
             <!-- State Kosong saat pencarian tidak ditemukan -->
             <div id="product-empty"
