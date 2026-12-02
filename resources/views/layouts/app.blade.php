@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+
+    <x-home.seo-meta
+        :title="$seo['title'] ?? 'PT. Eka Maju Mesinindo — Industrial Machinery'"
+        :description="$seo['description'] ?? 'Distribusi mesin grafika, pengemasan, dus karton, dan plastik injeksi berstandar ISO 9001:2015 sejak 1982.'"
+    />
+
+    <!-- Cegah flash tema sebelum render pertama -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('ekamaju-theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    @stack('styles')
+</head>
+
+<body class="font-sans antialiased bg-background text-text dark:bg-cad-dark-bg dark:text-inverse-on-surface overflow-x-clip transition-colors duration-300 wireframe-grid">
+    @include('welcome')
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"
+        class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none">
+    </div>
+
+    <x-navbar />
+
+    <main>
+        @yield('content')
+    </main>
+
+    <x-footer />
+
+    <x-home.rfq-modal />
+
+    @stack('scripts')
+</body>
+
+</html>
+

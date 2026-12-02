@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PT. Eka Maju Mesinindo — Wireframe CAD & 3D Industrial Machinery Redesign</title>
+
+    <!-- Google Fonts: Inter (UI Utama) & JetBrains Mono (Anotasi Teknis Wireframe) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Konfigurasi Tailwind CSS untuk dukungan Dark Mode dan Tipografi
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cad: {
+                            lightBg: '#F7F8FA',
+                            lightLine: '#DFE3E8',
+                            darkBg: '#090D12',
+                            darkCard: '#0F151D',
+                            darkLine: '#1E2937',
+                            accent: '#0052FF',
+                            cyan: '#38BDF8',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Three.js r128 untuk Animasi 3D Wireframe Interaktif -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        /* Pola grid arsitektural/blueprint tipis untuk estetika wireframe minimalis */
+        .wireframe-grid {
+            background-size: 32px 32px;
+            background-image:
+                linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+        }
+
+        .dark .wireframe-grid {
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+        }
+
+        /* Kanvas 3D responsif tanpa dimensi piksel tetap */
+        canvas.three-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        canvas.three-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Scrollbar minimalis */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.35);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+
+<body
+    class="font-sans antialiased bg-cad-lightBg text-slate-900 dark:bg-cad-darkBg dark:text-slate-100 overflow-x-hidden transition-colors duration-300 wireframe-grid">
+
+    <!-- =====================================================================
+       TOAST NOTIFICATION CONTAINER (Pengganti alert() yang aman & elegan)
+  ===================================================================== -->
+    <div id="toast-container"
+        class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none">
+    </div>
+
+    <!-- =====================================================================
+       TOP TECHNICAL STATUS BAR (Metadata Wireframe & ISO Certification)
+  ===================================================================== -->
+    <div
+        class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-cad-darkCard/80 backdrop-blur-md text-[11px] font-mono">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    ISO 9001:2015 CERTIFIED
+                </span>
+                <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+                <span class="hidden sm:inline">EST. 1982 // JAKARTA &amp; SIDOARJO</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="open-audit-btn" type="button"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-blue-200 dark:border-sky-800 bg-blue-50/70 dark:bg-sky-950/50 text-blue-700 dark:text-sky-300 hover:bg-blue-100 dark:hover:bg-sky-900/60 transition">
+                    <span>[AUDIT PERBAIKAN UX]</span>
+                </button>
+                <a href="tel:0216602665"
+                    class="hidden md:inline text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-sky-400 transition">
+                    (021) 6602665
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+       STICKY MINIMALIST HEADER NAVIGATION
+  ===================================================================== -->
+    <header
+        class="sticky top-0 z-40 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-cad-darkBg/85 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-16 flex items-center justify-between gap-4">
+                <!-- Brand Logo Wireframe -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div
+                        class="w-9 h-9 rounded-lg border border-slate-900 dark:border-sky-400 flex items-center justify-center relative bg-white dark:bg-cad-darkCard group-hover:border-blue-600 transition">
+                        <!-- Ikon Geometri Wireframe EMM -->
+                        <svg class="w-5 h-5 text-slate-900 dark:text-sky-400 group-hover:text-blue-600 transition"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                            <line x1="12" y1="22" x2="12" y2="12"></line>
+                            <polyline points="21 7 12 12 3 7"></polyline>
+                            <circle cx="12" cy="12" r="2.2"></circle>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-semibold tracking-tight text-sm sm:text-base text-slate-900 dark:text-white">
+                            EKA MAJU MESININDO
+                        </div>
+                        <div class="font-mono text-[10px] tracking-widest uppercase text-slate-500 dark:text-slate-400">
+                            INDUSTRIAL MACHINERY // ID
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#sorotan"
+                        class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition">Sorotan</a>
+                    <a href="#keunggulan"
+                        class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition">Perusahaan</a>
+                    <a href="#katalog"
+                        class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition">Katalog
+                        Mesin</a>
+                    <a href="#cara-rfq"
+                        class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition">Alur
+                        RFQ</a>
+                    <a href="#pembiayaan"
+                        class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition">Pembiayaan
+                        &amp; Partner</a>
+                    <a href="#kontak"
+                        class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition">Kontak</a>
+                </nav>
+
+                <!-- Action Buttons: Theme Switcher + RFQ Cart + Mobile Menu -->
+                <div class="flex items-center gap-2">
+                    <!-- Toggle Mode Wireframe Terang / CAD Gelap -->
+                    <button id="theme-toggle" type="button" aria-label="Ganti Tema Wireframe"
+                        class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-sky-400 transition"
+                        title="Ganti Mode Blueprint Terang / CAD Gelap">
+                        <!-- Ikon Matahari (Tampil di Dark Mode) -->
+                        <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path
+                                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                            </path>
+                        </svg>
+                        <!-- Ikon Bulan (Tampil di Light Mode) -->
+                        <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="1.8">
+                            <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Keranjang Penawaran (RFQ Cart) -->
+                    <button id="open-cart-btn" type="button"
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-900 dark:border-sky-400 bg-slate-900 dark:bg-sky-500/15 text-white dark:text-sky-300 text-xs sm:text-sm font-medium hover:bg-blue-700 dark:hover:bg-sky-500/25 transition">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                        <span class="hidden sm:inline">Keranjang RFQ</span>
+                        <span id="cart-count-badge"
+                            class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/20 dark:bg-sky-400/20 text-white dark:text-sky-200">0</span>
+                    </button>
+
+                    <!-- Mobile Hamburger -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu"
+                        class="lg:hidden p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-slate-700 dark:text-slate-200">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu"
+                class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1 text-sm">
+                <a href="#sorotan"
+                    class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">01
+                    // Sorotan &amp; Promo Carousel</a>
+                <a href="#keunggulan"
+                    class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">02
+                    // Perusahaan &amp; Keunggulan</a>
+                <a href="#katalog"
+                    class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">03
+                    // Katalog Mesin &amp; Promosi</a>
+                <a href="#cara-rfq"
+                    class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">04
+                    // Alur Permintaan Penawaran (RFQ)</a>
+                <a href="#pembiayaan"
+                    class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">05
+                    // Solusi Pembiayaan &amp; Partner</a>
+                <a href="#kontak"
+                    class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">06
+                    // Kontak &amp; Gudang</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================================================================
+         SECTION 01: HERO SECTION + INTERACTIVE 3D WIREFRAME MACHINERY STAGE
+    =================================================================== -->
+        <section id="beranda" class="relative border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                    <!-- Kolom Kiri: Editorial Wireframe Headline & CTA -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-cad-darkCard/80 font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-sky-300">
+                            <span>[01 // ARSITEKTUR PERMESINAN]</span>
+                        </div>
+
+                        <h1
+                            class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-slate-950 dark:text-white">
+                            Presisi Mesin Industri untuk Skala Manufaktur Indonesia.
+                        </h1>
+
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Sejak 1982, <strong class="font-medium text-slate-900 dark:text-slate-200">PT. Eka Maju
+                                Mesinindo</strong> menghadirkan distribusi mesin grafika, pengemasan, dus karton, dan
+                            plastik injeksi berstandar <span
+                                class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-sky-300">ISO
+                                9001:2015</span> lengkap dengan dukungan teknis purna jual di seluruh Indonesia.
+                        </p>
+
+                        <!-- CTA Utama -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#katalog"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-sm font-semibold hover:bg-blue-700 dark:hover:bg-sky-400 transition shadow-sm">
+                                <span>Jelajahi Katalog Mesin</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3">
+                                    </path>
+                                </svg>
+                            </a>
+                            <button id="hero-quick-rfq" type="button"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-slate-800 dark:text-slate-200 text-sm font-medium hover:border-slate-900 dark:hover:border-sky-400 transition">
+                                <span>Minta Penawaran Cepat</span>
+                            </button>
+                        </div>
+
+                        <!-- Baris Metrik Wireframe Ringkas -->
+                        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                            <div
+                                class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-cad-darkCard/60">
+                                <div class="font-mono text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
+                                    44+ Thn</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Melayani sejak 1982
+                                </div>
+                            </div>
+                            <div
+                                class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-cad-darkCard/60">
+                                <div class="font-mono text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
+                                    30.000+</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Unit terpasang</div>
+                            </div>
+                            <div
+                                class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-cad-darkCard/60">
+                                <div class="font-mono text-lg sm:text-xl font-semibold text-blue-600 dark:text-sky-400">
+                                    ISO 9001</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Mutu layanan 2015
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Interactive 3D Three.js CAD Wireframe Viewport -->
+                    <div class="lg:col-span-7">
+                        <div
+                            class="relative rounded-2xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-cad-darkCard/90 shadow-sm overflow-hidden">
+                            <!-- CAD Viewport Header Bar -->
+                            <div
+                                class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/80 dark:bg-slate-900/60 font-mono text-[11px]">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-sky-400"></span>
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200">3D CAD WIREFRAME
+                                        SIMULATOR</span>
+                                    <span id="viewport-mode-label"
+                                        class="hidden sm:inline text-slate-500 dark:text-slate-400">// DIE-CUTTING
+                                        PRESS</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-slate-500 dark:text-slate-400">
+                                    <span id="telemetry-angle">ROT: 0.0° / 0.0°</span>
+                                    <span class="hidden sm:inline text-emerald-600 dark:text-emerald-400">60 FPS</span>
+                                </div>
+                            </div>
+
+                            <!-- 3D Canvas Container -->
+                            <div id="hero-3d-container" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px]">
+                                <canvas id="hero-3d-canvas" class="three-canvas"></canvas>
+
+                                <!-- Corner Architectural Crosshairs -->
+                                <span
+                                    class="pointer-events-none absolute top-3 left-3 font-mono text-xs text-slate-400 dark:text-slate-600">+</span>
+                                <span
+                                    class="pointer-events-none absolute top-3 right-3 font-mono text-xs text-slate-400 dark:text-slate-600">+</span>
+                                <span
+                                    class="pointer-events-none absolute bottom-14 left-3 font-mono text-xs text-slate-400 dark:text-slate-600">+</span>
+                                <span
+                                    class="pointer-events-none absolute bottom-14 right-3 font-mono text-xs text-slate-400 dark:text-slate-600">+</span>
+
+                                <!-- Floating Spec HUD Kiri Atas -->
+                                <div
+                                    class="pointer-events-none absolute top-4 left-6 hidden sm:block space-y-1 font-mono text-[10px] text-slate-500 dark:text-slate-400 bg-white/70 dark:bg-cad-darkBg/70 backdrop-blur px-2.5 py-2 rounded-lg border border-slate-200/80 dark:border-slate-800">
+                                    <div>MODEL: <span id="hud-model"
+                                            class="text-slate-900 dark:text-sky-300 font-semibold">AEM-1080Q</span>
+                                    </div>
+                                    <div>TOLERANSI: <span class="text-slate-900 dark:text-slate-200">±0.02 mm</span>
+                                    </div>
+                                    <div>DRAG / GESER UNTUK PUTAR 360°</div>
+                                </div>
+
+                                <!-- Floating Control Buttons Kanan Atas -->
+                                <div class="absolute top-4 right-5 flex flex-col gap-1.5">
+                                    <button id="btn-explode" type="button"
+                                        class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 text-[11px] font-mono text-slate-700 dark:text-slate-200 hover:border-blue-600 dark:hover:border-sky-400 transition">
+                                        Explode: OFF
+                                    </button>
+                                    <button id="btn-autorotate" type="button"
+                                        class="px-2.5 py-1.5 rounded-lg border border-blue-600 dark:border-sky-400 bg-blue-50/90 dark:bg-sky-950/80 text-[11px] font-mono text-blue-700 dark:text-sky-300 transition">
+                                        Auto-Spin: ON
+                                    </button>
+                                    <button id="btn-reset-cam" type="button"
+                                        class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 text-[11px] font-mono text-slate-700 dark:text-slate-200 hover:border-blue-600 dark:hover:border-sky-400 transition">
+                                        Reset Sudut
+                                    </button>
+                                </div>
+
+                                <!-- Machine Mode Switcher Bar (Bawah Kanvas) -->
+                                <div
+                                    class="absolute bottom-3 left-3 right-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                                    <button data-mode="grafika"
+                                        class="mode-3d-btn flex-1 min-w-[115px] px-3 py-2 rounded-xl border border-slate-900 dark:border-sky-400 bg-slate-900 dark:bg-sky-500/20 text-white dark:text-sky-200 font-mono text-[11px] font-medium transition text-center">
+                                        01. GRAFIKA
+                                    </button>
+                                    <button data-mode="pengemas"
+                                        class="mode-3d-btn flex-1 min-w-[115px] px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/85 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-medium hover:border-slate-900 dark:hover:border-sky-400 transition text-center">
+                                        02. PENGEMAS
+                                    </button>
+                                    <button data-mode="plastik"
+                                        class="mode-3d-btn flex-1 min-w-[115px] px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/85 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-medium hover:border-slate-900 dark:hover:border-sky-400 transition text-center">
+                                        03. PLASTIK
+                                    </button>
+                                    <button data-mode="karton"
+                                        class="mode-3d-btn flex-1 min-w-[115px] px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/85 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-medium hover:border-slate-900 dark:hover:border-sky-400 transition text-center">
+                                        04. DUS KARTON
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+         SECTION 01B: MINIMALIST WIREFRAME SHOWCASE CAROUSEL
+    =================================================================== -->
+        <section id="sorotan" class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-cad-darkBg/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <!-- Header & Kontrol Carousel -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <div class="font-mono text-xs text-blue-600 dark:text-sky-400 tracking-wider uppercase mb-1.5">
+                            [SHOWCASE CAROUSEL // SOROTAN &amp; PROMO UTAMA]
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                            Unit Unggulan &amp; Penawaran Khusus
+                        </h2>
+                    </div>
+
+                    <!-- Kontrol Navigasi Carousel -->
+                    <div class="flex items-center gap-2 self-start sm:self-auto">
+                        <span id="carousel-counter"
+                            class="font-mono text-xs px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-cad-darkCard text-slate-600 dark:text-slate-300">
+                            01 / 04
+                        </span>
+                        <button id="carousel-autoplay-btn" type="button"
+                            class="px-3 py-2 rounded-lg border border-blue-200 dark:border-sky-800 bg-blue-50/70 dark:bg-sky-950/50 font-mono text-xs text-blue-700 dark:text-sky-300 hover:border-blue-500 transition">
+                            Auto: ON
+                        </button>
+                        <button id="carousel-prev-btn" type="button" aria-label="Slide Sebelumnya"
+                            class="p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-slate-700 dark:text-slate-200 hover:border-slate-900 dark:hover:border-sky-400 transition">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <button id="carousel-next-btn" type="button" aria-label="Slide Berikutnya"
+                            class="p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-slate-700 dark:text-slate-200 hover:border-slate-900 dark:hover:border-sky-400 transition">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Frame Utama Carousel (Mendukung Touch Swipe & Keyboard) -->
+                <div id="showcase-carousel" tabindex="0"
+                    class="relative rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+                    <!-- Bilah Progres Auto-Play -->
+                    <div class="h-1 w-full bg-slate-100 dark:bg-slate-800/80 overflow-hidden">
+                        <div id="carousel-progress-bar"
+                            class="h-full bg-slate-900 dark:bg-sky-400 transition-all duration-100 ease-linear"
+                            style="width: 0%;"></div>
+                    </div>
+
+                    <!-- Track Slide Horizontal -->
+                    <div id="carousel-track"
+                        class="flex transition-transform duration-500 ease-out will-change-transform"></div>
+
+                    <!-- Indikator Tab Bawah (Architectural Wireframe Indicators) -->
+                    <div id="carousel-indicators"
+                        class="grid grid-cols-2 lg:grid-cols-4 border-t border-slate-200 dark:border-slate-800 divide-x divide-y lg:divide-y-0 divide-slate-200 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+         SECTION 02: MENGAPA MEMILIH EKA MAJU (3 PILAR WIREFRAME)
+    =================================================================== -->
+        <section id="keunggulan"
+            class="border-b border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-cad-darkCard/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <div class="font-mono text-xs text-blue-600 dark:text-sky-400 tracking-wider uppercase mb-2">[02
+                            // PROFIL &amp; STANDAR MUTU]</div>
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                            Mengapa Memilih PT. Eka Maju Mesinindo
+                        </h2>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+                        Bukan sekadar pengadaan unit, kami mendampingi efisiensi pabrik Anda dari konsultasi
+                        spesifikasi, instalasi, hingga layanan purna jual.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Pilar 01 -->
+                    <div
+                        class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard hover:border-slate-400 dark:hover:border-sky-500/60 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span
+                                    class="font-mono text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">PILLAR
+                                    // 01</span>
+                                <svg class="w-6 h-6 text-slate-800 dark:text-sky-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Pengalaman Sejak 1982
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Lebih dari 4 dekade melayani industri manufaktur nasional di bidang distribusi dan
+                                layanan purna jual permesinan manual, semi-otomatis, hingga full-otomatis.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-6 pt-4 border-t border-dashed border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-500 dark:text-slate-400">
+                            TRACK RECORD: 30.000+ INSTALASI MESIN
+                        </div>
+                    </div>
+
+                    <!-- Pilar 02 -->
+                    <div
+                        class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard hover:border-slate-400 dark:hover:border-sky-500/60 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span
+                                    class="font-mono text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">PILLAR
+                                    // 02</span>
+                                <svg class="w-6 h-6 text-slate-800 dark:text-sky-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Bantuan Teknis &amp;
+                                Purna Jual</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Didukung tim teknisi tersertifikasi dan ketersediaan suku cadang di Jakarta &amp;
+                                Sidoarjo untuk meminimalkan downtime serta mengoptimalkan produktivitas lini produksi
+                                Anda.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-6 pt-4 border-t border-dashed border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-500 dark:text-slate-400">
+                            DUKUNGAN: INSTALASI, TRAINING &amp; MAINTENANCE
+                        </div>
+                    </div>
+
+                    <!-- Pilar 03 -->
+                    <div
+                        class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard hover:border-slate-400 dark:hover:border-sky-500/60 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span
+                                    class="font-mono text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">PILLAR
+                                    // 03</span>
+                                <svg class="w-6 h-6 text-slate-800 dark:text-sky-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Standarisasi ISO
+                                9001:2015</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Sistem manajemen mutu tersertifikasi internasional menjamin setiap proses konsultasi,
+                                pengadaan, inspeksi kualitas, hingga pengiriman berjalan transparan dan akurat.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-6 pt-4 border-t border-dashed border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-500 dark:text-slate-400">
+                            SERTIFIKASI: QUALITY MANAGEMENT SYSTEM
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+         SECTION 03: KATALOG PRODUK INTERAKTIF & FILTER REAL-TIME
+    =================================================================== -->
+        <section id="katalog" class="border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <!-- Header Katalog -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <div class="font-mono text-xs text-blue-600 dark:text-sky-400 tracking-wider uppercase mb-2">[03
+                            // KATALOG PERMESINAN &amp; PROMOSI]</div>
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                            Produk Pilihan &amp; Unit Promosi
+                        </h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+                            Telusuri lini mesin asli dari <span class="font-mono text-xs">ekamaju.co.id</span>. Klik
+                            <strong>Detail &amp; 3D</strong> untuk meninjau spesifikasi blueprint atau langsung
+                            tambahkan ke <strong>Keranjang RFQ</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="w-full lg:w-80 relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+                        </svg>
+                        <input id="product-search" type="text" placeholder="Cari kode mesin (mis. AEM, JBZ, DE)..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-600 dark:focus:border-sky-400 transition" />
+                    </div>
+                </div>
+
+                <!-- Bar Filter Kategori -->
+                <div
+                    class="flex flex-wrap items-center justify-between gap-3 mb-8 pb-4 border-b border-slate-200 dark:border-slate-800">
+                    <div id="category-filters" class="flex flex-wrap items-center gap-2">
+                        <button data-cat="all"
+                            class="cat-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium border border-slate-900 dark:border-sky-400 bg-slate-900 dark:bg-sky-500/20 text-white dark:text-sky-200 transition">
+                            SEMUA (15)
+                        </button>
+                        <button data-cat="grafika"
+                            class="cat-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-slate-700 dark:text-slate-300 hover:border-slate-900 dark:hover:border-sky-400 transition">
+                            MESIN GRAFIKA
+                        </button>
+                        <button data-cat="pengemas"
+                            class="cat-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-slate-700 dark:text-slate-300 hover:border-slate-900 dark:hover:border-sky-400 transition">
+                            MESIN PENGEMAS
+                        </button>
+                        <button data-cat="karton"
+                            class="cat-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-slate-700 dark:text-slate-300 hover:border-slate-900 dark:hover:border-sky-400 transition">
+                            DUS KARTON
+                        </button>
+                        <button data-cat="plastik"
+                            class="cat-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard text-slate-700 dark:text-slate-300 hover:border-slate-900 dark:hover:border-sky-400 transition">
+                            MESIN PLASTIK
+                        </button>
+                        <button data-cat="promo"
+                            class="cat-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium border border-amber-400/70 dark:border-amber-500/50 bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 hover:border-amber-600 transition">
+                            OBRAL &amp; REKONDISI
+                        </button>
+                    </div>
+
+                    <div id="catalog-result-count" class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                        MENAMPILKAN 15 UNIT
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Produk (Diisi secara dinamis via JavaScript) -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+                <!-- State Kosong saat pencarian tidak ditemukan -->
+                <div id="product-empty"
+                    class="hidden text-center py-14 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-cad-darkCard/50">
+                    <div class="font-mono text-sm text-slate-500 dark:text-slate-400 mb-3">TIDAK ADA MESIN YANG SESUAI
+                        FILTER</div>
+                    <button id="reset-filter-btn" type="button"
+                        class="px-4 py-2 rounded-xl border border-slate-900 dark:border-sky-400 text-xs font-mono text-slate-900 dark:text-sky-300 hover:bg-slate-900 hover:text-white transition">
+                        RESET PENCARIAN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+         SECTION 04: ALUR PERMINTAAN PENAWARAN (REDESIGN TUTORIAL RFQ)
+    =================================================================== -->
+        <section id="cara-rfq"
+            class="border-b border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-cad-darkCard/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="mb-10">
+                    <div class="font-mono text-xs text-blue-600 dark:text-sky-400 tracking-wider uppercase mb-2">[04 //
+                        WORKFLOW PENAWARAN B2B]</div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                        Cara Menggunakan Keranjang Permintaan Penawaran (RFQ)
+                    </h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+                        Kami menyederhanakan proses permintaan penawaran harga resmi agar lebih cepat dan terstruktur
+                        bagi tim procurement perusahaan Anda.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div
+                        class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard relative">
+                        <div class="font-mono text-xs text-blue-600 dark:text-sky-400 font-semibold mb-3">STEP 01</div>
+                        <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5">Pilih &amp; Bandingkan Mesin
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Filter katalog berdasarkan kategori industri dan inspeksi spesifikasi teknis serta simulasi
+                            wireframe 3D.
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard relative">
+                        <div class="font-mono text-xs text-blue-600 dark:text-sky-400 font-semibold mb-3">STEP 02</div>
+                        <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5">Tambahkan ke Keranjang RFQ</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Tekan tombol <strong>+ Keranjang RFQ</strong> pada satu atau beberapa unit mesin beserta
+                            jumlah kebutuhannya.
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard relative">
+                        <div class="font-mono text-xs text-blue-600 dark:text-sky-400 font-semibold mb-3">STEP 03</div>
+                        <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5">Lengkapi Data Perusahaan</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Buka laci Keranjang RFQ, masukkan nama PIC, nama perusahaan, dan email aktif untuk
+                            pengiriman dokumen.
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard relative">
+                        <div class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-semibold mb-3">STEP 04
+                        </div>
+                        <h3 class="font-semibold text-slate-900 dark:text-white mb-1.5">Terima Surat Penawaran</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Tim sales Eka Maju Mesinindo akan segera memproses dan mengirimkan Surat Penawaran resmi ke
+                            email Anda.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+         SECTION 05: SOLUSI PEMBIAYAAN (SIMULATOR) + PARTNER & DISTRIBUSI
+    =================================================================== -->
+        <section id="pembiayaan" class="border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Kolom Kiri: Kalkulator Estimasi Pembiayaan Mesin Industri -->
+                    <div
+                        class="lg:col-span-6 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard">
+                        <div class="font-mono text-xs text-blue-600 dark:text-sky-400 tracking-wider uppercase mb-2">[05
+                            // SOLUSI PEMBIAYAAN]</div>
+                        <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white mb-2">
+                            Simulasi Skema Pembiayaan Mesin
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-6">
+                            Perkirakan skema investasi mesin untuk arus kas pabrik Anda melalui mitra leasing &amp;
+                            pembiayaan industri kami.
+                        </p>
+
+                        <div class="space-y-5">
+                            <!-- Input Estimasi Harga Mesin -->
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1.5">
+                                    <span class="text-slate-500 dark:text-slate-400">ESTIMASI NILAI MESIN</span>
+                                    <span id="sim-price-val" class="font-semibold text-slate-900 dark:text-sky-300">Rp
+                                        650.000.000</span>
+                                </div>
+                                <input id="sim-price" type="range" min="150" max="2500" step="50" value="650"
+                                    class="w-full accent-slate-900 dark:accent-sky-400 cursor-pointer" />
+                                <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+                                    <span>Rp 150 Jt</span>
+                                    <span>Rp 2,5 M</span>
+                                </div>
+                            </div>
+
+                            <!-- Input Uang Muka (DP) -->
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1.5">
+                                    <span class="text-slate-500 dark:text-slate-400">UANG MUKA (DP)</span>
+                                    <span id="sim-dp-val"
+                                        class="font-semibold text-slate-900 dark:text-sky-300">25%</span>
+                                </div>
+                                <input id="sim-dp" type="range" min="15" max="50" step="5" value="25"
+                                    class="w-full accent-slate-900 dark:accent-sky-400 cursor-pointer" />
+                            </div>
+
+                            <!-- Pilihan Tenor -->
+                            <div>
+                                <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">TENOR PEMBIAYAAN
+                                    (BULAN)</div>
+                                <div class="grid grid-cols-4 gap-2">
+                                    <button type="button" data-tenor="12"
+                                        class="tenor-btn py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-700 dark:text-slate-300">12
+                                        Bln</button>
+                                    <button type="button" data-tenor="24"
+                                        class="tenor-btn py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-700 dark:text-slate-300">24
+                                        Bln</button>
+                                    <button type="button" data-tenor="36"
+                                        class="tenor-btn py-2 rounded-xl border border-slate-900 dark:border-sky-400 bg-slate-900 dark:bg-sky-500/20 font-mono text-xs text-white dark:text-sky-200">36
+                                        Bln</button>
+                                    <button type="button" data-tenor="48"
+                                        class="tenor-btn py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-700 dark:text-slate-300">48
+                                        Bln</button>
+                                </div>
+                            </div>
+
+                            <!-- Hasil Estimasi Wireframe Box -->
+                            <div
+                                class="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/60 grid grid-cols-2 gap-4">
+                                <div>
+                                    <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">ESTIMASI UANG
+                                        MUKA</div>
+                                    <div id="sim-dp-rp"
+                                        class="font-mono text-sm sm:text-base font-semibold text-slate-900 dark:text-white mt-0.5">
+                                        Rp 162.500.000</div>
+                                </div>
+                                <div>
+                                    <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">ESTIMASI
+                                        CICILAN / BLN</div>
+                                    <div id="sim-monthly-rp"
+                                        class="font-mono text-sm sm:text-base font-semibold text-blue-600 dark:text-sky-400 mt-0.5">
+                                        Rp 16.250.000</div>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                                *Simulasi bersifat indikatif. Suku bunga dan syarat akhir menyesuaikan persetujuan
+                                lembaga pembiayaan mitra.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Partner Merek Berlisensi & Distribution Inquiry -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <!-- Partner Merek -->
+                        <div
+                            class="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard">
+                            <div
+                                class="font-mono text-xs text-blue-600 dark:text-sky-400 tracking-wider uppercase mb-2">
+                                [PARTNER MEREK BERLISENSI RESMI]</div>
+                            <h3 class="text-xl font-semibold text-slate-900 dark:text-white mb-4">Jaringan Prinsipal
+                                Global</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
+                                <div
+                                    class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/70 dark:bg-slate-900/50">
+                                    TEDERIC</div>
+                                <div
+                                    class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/70 dark:bg-slate-900/50">
+                                    YAN HING GROUP</div>
+                                <div
+                                    class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/70 dark:bg-slate-900/50">
+                                    AUTOPRINT</div>
+                                <div
+                                    class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/70 dark:bg-slate-900/50">
+                                    AEM MACHINERY</div>
+                                <div
+                                    class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/70 dark:bg-slate-900/50">
+                                    ZH FOLDER GLUER</div>
+                                <div
+                                    class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/70 dark:bg-slate-900/50">
+                                    JBZ PACKAGING</div>
+                            </div>
+                        </div>
+
+                        <!-- Distribution Inquiry Banner -->
+                        <div
+                            class="p-6 sm:p-8 rounded-2xl border border-slate-900 dark:border-sky-500/50 bg-slate-900 dark:bg-sky-950/30 text-white">
+                            <div class="font-mono text-xs text-sky-400 mb-2">[GLOBAL BRAND PARTNERSHIP]</div>
+                            <h3 class="text-xl font-semibold mb-2">Want to Market Your Products in Indonesia?</h3>
+                            <p class="text-sm text-slate-300 mb-5 leading-relaxed">
+                                Memiliki merek mesin industri dan ingin memperluas distribusi resmi di pasar Indonesia
+                                bersama jaringan kami yang telah berdiri sejak 1982?
+                            </p>
+                            <button id="open-dist-btn" type="button"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-sky-400 text-slate-950 text-xs sm:text-sm font-mono font-semibold hover:bg-slate-200 dark:hover:bg-sky-300 transition">
+                                <span>DISTRIBUTION INQUIRY</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+         SECTION 06: KONTAK, KANTOR PUSAT, WAREHOUSE & CABANG JAWA TIMUR
+    =================================================================== -->
+        <section id="kontak" class="bg-white/70 dark:bg-cad-darkCard/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="mb-10">
+                    <div class="font-mono text-xs text-blue-600 dark:text-sky-400 tracking-wider uppercase mb-2">[06 //
+                        JARINGAN LOKASI &amp; KONTAK RESMI]</div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                        Hubungi Tim Teknis &amp; Penjualan Kami
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Daftar Alamat Resmi -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Kantor Pusat -->
+                        <div
+                            class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard flex flex-col justify-between">
+                            <div>
+                                <div class="font-mono text-[11px] text-blue-600 dark:text-sky-400 mb-2">HQ // JAKARTA
+                                    UTARA</div>
+                                <h3 class="font-semibold text-slate-900 dark:text-white mb-2">Kantor Pusat</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Jl. Terusan Bandengan Utara No.16 / B 3-4, Jakarta Utara 14450, Indonesia
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-xs font-mono">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-slate-700 dark:text-slate-300">(021) 6602665 / 6618255</span>
+                                    <button type="button" data-copy="(021) 6602665"
+                                        class="copy-btn text-blue-600 dark:text-sky-400 hover:underline">Salin</button>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span
+                                        class="text-slate-700 dark:text-slate-300 truncate">sales-emm@ekamaju.co.id</span>
+                                    <button type="button" data-copy="sales-emm@ekamaju.co.id"
+                                        class="copy-btn text-blue-600 dark:text-sky-400 hover:underline">Salin</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cabang Jawa Timur -->
+                        <div
+                            class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard flex flex-col justify-between">
+                            <div>
+                                <div class="font-mono text-[11px] text-blue-600 dark:text-sky-400 mb-2">BRANCH // JAWA
+                                    TIMUR</div>
+                                <h3 class="font-semibold text-slate-900 dark:text-white mb-2">Cabang Sidoarjo</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Pergudangan SIRIE (Sidoarjo Rangkah Industri Estate) Nomor F8, Jl. Raya Lingkar
+                                    Timur KM 5.5, Rangkah Kidul, Sidoarjo, Jawa Timur 61234
+                                </p>
+                            </div>
+                            <div
+                                class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
+                                <span class="text-slate-500 dark:text-slate-400">AREA INDUSTRI SIRIE F8</span>
+                                <button type="button"
+                                    data-copy="Pergudangan SIRIE Nomor F8, Jl. Raya Lingkar Timur KM 5.5, Sidoarjo 61234"
+                                    class="copy-btn text-blue-600 dark:text-sky-400 hover:underline">Salin
+                                    Alamat</button>
+                            </div>
+                        </div>
+
+                        <!-- Warehouse Kapuk -->
+                        <div
+                            class="sm:col-span-2 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mb-1">WAREHOUSE
+                                    &amp; DEMO CENTER // JAKARTA UTARA</div>
+                                <h3 class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">Gudang PT.
+                                    Eka Maju Mesinindo</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                    Jl. Kapuk Utara II No.168, Kapuk Muara, Kec. Penjaringan, Jakarta Utara 14460 &bull;
+                                    Senin–Jumat 09:00–16:00 WIB
+                                </p>
+                            </div>
+                            <button type="button"
+                                data-copy="Jl. Kapuk Utara II No.168, Kapuk Muara, Penjaringan, Jakarta Utara 14460"
+                                class="copy-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-700 dark:text-slate-200 hover:border-slate-900 dark:hover:border-sky-400 transition">
+                                Salin Lokasi Gudang
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Form Pesan Cepat -->
+                    <div
+                        class="lg:col-span-5 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard">
+                        <h3 class="font-semibold text-slate-900 dark:text-white mb-1">Konsultasi Spesifikasi Mesin</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Kirim pesan langsung ke tim sales
+                            &amp; engineering kami.</p>
+                        <form id="contact-form" class="space-y-3">
+                            <div>
+                                <input type="text" required placeholder="Nama Lengkap / Perusahaan *"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:border-blue-600 dark:focus:border-sky-400" />
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="email" required placeholder="Email Perusahaan *"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:border-blue-600 dark:focus:border-sky-400" />
+                                <input type="tel" required placeholder="No. Telepon / WhatsApp *"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:border-blue-600 dark:focus:border-sky-400" />
+                            </div>
+                            <div>
+                                <textarea rows="3" required
+                                    placeholder="Jelaskan kebutuhan mesin atau target kapasitas produksi Anda..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:border-blue-600 dark:focus:border-sky-400"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold text-sm hover:bg-blue-700 dark:hover:bg-sky-400 transition">
+                                Kirim Pesan Konsultasi
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+       FOOTER MINIMALIST WIREFRAME
+  ===================================================================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkBg py-8">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div class="font-mono">
+                &copy; 2026 PT. EKA MAJU MESININDO. WIREFRAME 3D REDESIGN CONCEPT FOR EKAMAJU.CO.ID
+            </div>
+            <div class="flex items-center gap-4 font-mono">
+                <a href="#beranda" class="hover:text-slate-900 dark:hover:text-white transition">ATAS &uarr;</a>
+                <span>|</span>
+                <span>ISO 9001:2015</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+       SLIDE-OVER DRAWER: KERANJANG PERMINTAAN PENAWARAN (RFQ CART)
+  ===================================================================== -->
+    <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm hidden">
+        <div id="cart-drawer"
+            class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-cad-darkCard border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+            <!-- Header Drawer -->
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <div class="font-mono text-[10px] text-blue-600 dark:text-sky-400 uppercase">REQUEST FOR QUOTATION
+                    </div>
+                    <h3 class="font-semibold text-lg text-slate-900 dark:text-white">Keranjang Penawaran</h3>
+                </div>
+                <button id="close-cart-btn" type="button"
+                    class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Body Drawer: Daftar Item & Form RFQ -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-5">
+                <div id="cart-items-list" class="space-y-3"></div>
+
+                <!-- Form Pengajuan Penawaran -->
+                <form id="rfq-checkout-form"
+                    class="hidden pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                    <div class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">DATA PENERIMA SURAT
+                        PENAWARAN</div>
+                    <input id="rfq-company" type="text" required placeholder="Nama Perusahaan *"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:border-blue-600 dark:focus:border-sky-400" />
+                    <input id="rfq-name" type="text" required placeholder="Nama Lengkap PIC *"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:border-blue-600 dark:focus:border-sky-400" />
+                    <input id="rfq-email" type="email" required placeholder="Email Resmi Penerima Penawaran *"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:border-blue-600 dark:focus:border-sky-400" />
+                    <input id="rfq-phone" type="tel" required placeholder="Nomor WhatsApp / Telepon *"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:border-blue-600 dark:focus:border-sky-400" />
+                    <textarea id="rfq-notes" rows="2"
+                        placeholder="Catatan tambahan (lokasi pabrik, kebutuhan instalasi, skema pembayaran)..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:border-blue-600 dark:focus:border-sky-400"></textarea>
+                    <button type="submit"
+                        class="w-full py-3 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold text-sm hover:bg-blue-700 dark:hover:bg-sky-400 transition">
+                        PROSES PERMINTAAN PENAWARAN
+                    </button>
+                </form>
+
+                <!-- Konfirmasi Tiket RFQ -->
+                <div id="rfq-success-box"
+                    class="hidden p-4 rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/30 space-y-3">
+                    <div class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">PERMINTAAN
+                        TERKIRIM // STATUS: QUEUED</div>
+                    <h4 class="font-semibold text-slate-900 dark:text-white text-base">Surat Penawaran Sedang Diproses
+                    </h4>
+                    <p id="rfq-success-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    <div id="rfq-ticket-id"
+                        class="font-mono text-xs px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-slate-800 dark:text-emerald-300">
+                    </div>
+                    <button id="rfq-reset-btn" type="button"
+                        class="w-full py-2 rounded-xl border border-slate-900 dark:border-sky-400 text-xs font-mono text-slate-900 dark:text-sky-300">
+                        BUAT PERMINTAAN BARU
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+       MODAL: DETAIL PRODUK + PREVIEW WIREFRAME 3D INTERAKTIF
+  ===================================================================== -->
+    <div id="product-modal-backdrop"
+        class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div
+            class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard shadow-2xl">
+            <div
+                class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white/95 dark:bg-cad-darkCard/95 backdrop-blur z-10">
+                <div>
+                    <div id="modal-code" class="font-mono text-xs text-blue-600 dark:text-sky-400"></div>
+                    <h3 id="modal-title" class="font-semibold text-base sm:text-lg text-slate-900 dark:text-white"></h3>
+                </div>
+                <button id="close-product-modal" type="button"
+                    class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- Kanvas 3D Preview Mini -->
+                <div class="md:col-span-6">
+                    <div
+                        class="relative h-64 sm:h-72 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-cad-darkBg overflow-hidden">
+                        <canvas id="modal-3d-canvas" class="three-canvas"></canvas>
+                        <div
+                            class="pointer-events-none absolute bottom-2.5 left-3 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                            INTERACTIVE 3D BLUEPRINT // DRAG TO ORBIT
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spesifikasi Rinci -->
+                <div class="md:col-span-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div id="modal-badges" class="flex flex-wrap gap-2"></div>
+                        <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                        <div class="rounded-xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800 text-xs font-mono"
+                            id="modal-specs"></div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2">
+                        <button id="modal-add-rfq" type="button"
+                            class="flex-1 py-3 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold text-sm hover:bg-blue-700 dark:hover:bg-sky-400 transition">
+                            + Tambahkan ke Keranjang RFQ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+       MODAL: AUDIT PERBAIKAN UX (BEFORE vs AFTER EKAMAJU.CO.ID)
+  ===================================================================== -->
+    <div id="audit-modal-backdrop"
+        class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div
+            class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard shadow-2xl p-6 space-y-5">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div>
+                    <div class="font-mono text-xs text-blue-600 dark:text-sky-400">[UX/UI REDESIGN REPORT]</div>
+                    <h3 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mt-0.5">Ringkasan
+                        Perbaikan Website ekamaju.co.id</h3>
+                </div>
+                <button id="close-audit-modal" type="button"
+                    class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <div class="font-mono text-xs font-semibold text-slate-900 dark:text-sky-300 mb-1">01. Navigasi
+                        Duplikat &amp; Hierarki Visual &rarr; Minimalist CAD Grid</div>
+                    <p class="text-slate-600 dark:text-slate-400">Menghilangkan menu ganda pada header lama serta banner
+                        promosi berulang; diganti navigasi tunggal yang bersih, sticky, dengan mode terang/gelap.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <div class="font-mono text-xs font-semibold text-slate-900 dark:text-sky-300 mb-1">02. Visual Statis
+                        &rarr; Animasi 3D Wireframe Interaktif (Three.js)</div>
+                    <p class="text-slate-600 dark:text-slate-400">Menghadirkan simulator 3D mekanis interaktif untuk 4
+                        divisi utama (Grafika, Pengemas, Plastik, Dus Karton) dengan fitur putar 360° &amp; Exploded CAD
+                        View.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <div class="font-mono text-xs font-semibold text-slate-900 dark:text-sky-300 mb-1">03. Katalog Tanpa
+                        Filter Cepat &rarr; Real-Time Search &amp; Filter Kategori</div>
+                    <p class="text-slate-600 dark:text-slate-400">Seluruh 15 produk unggulan &amp; promo dapat dicari
+                        instan berdasarkan kode mesin, dilengkapi modal spesifikasi rinci dan preview 3D.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <div class="font-mono text-xs font-semibold text-slate-900 dark:text-sky-300 mb-1">04. Alur RFQ
+                        &amp; Pembiayaan &rarr; Slide-Over Cart + Kalkulator Leasing</div>
+                    <p class="text-slate-600 dark:text-slate-400">Keranjang penawaran RFQ dapat diakses dari mana saja
+                        tanpa reload halaman, ditambah simulator cicilan mesin untuk memudahkan keputusan B2B.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+       MODAL: DISTRIBUTION INQUIRY FORM
+  ===================================================================== -->
+    <div id="dist-modal-backdrop"
+        class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div
+            class="w-full max-w-md rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-cad-darkCard shadow-2xl p-6 space-y-4">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="font-mono text-xs text-blue-600 dark:text-sky-400">[GLOBAL DISTRIBUTION]</div>
+                    <h3 class="font-semibold text-lg text-slate-900 dark:text-white">Brand Distribution Inquiry</h3>
+                </div>
+                <button id="close-dist-modal" type="button"
+                    class="p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="dist-form" class="space-y-3">
+                <input type="text" required placeholder="Brand / Manufacturer Name *"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+                <input type="text" required placeholder="Country of Origin *"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+                <input type="email" required placeholder="Business Email *"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+                <textarea rows="3" required placeholder="Machinery portfolio &amp; partnership proposal..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></textarea>
+                <button type="submit"
+                    class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold text-sm">
+                    Submit Partnership Inquiry
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+       JAVASCRIPT ENGINE: DATA PRODUK, STATE RFQ, SIMULATOR & THREE.JS 3D
+  ===================================================================== -->
+    <script>
+        /*************************************************************************
+         * 1. DATA KATALOG PRODUK AUTENTIK PT. EKA MAJU MESININDO (15 UNIT)
+         *************************************************************************/
+        const PRODUCTS = [
+            {
+                id: 'aem-1080q',
+                code: 'AEM-1080Q',
+                name: 'Automatic Die Cutting With Waste Clearance',
+                category: 'grafika',
+                categoryLabel: 'Mesin Grafika',
+                brand: 'AEM MACHINERY',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin pond otomatis berkecepatan tinggi dengan unit pembersihan limbah (stripping) terintegrasi untuk kemasan karton lipat presisi.',
+                specs: {
+                    'Ukuran Kertas Maks.': '1080 × 780 mm',
+                    'Kecepatan Maks.': '7.500 lembar/jam',
+                    'Tekanan Pond': '300 Ton',
+                    'Sistem Kontrol': 'PLC + Gripper Bar Presisi',
+                    'Daya Listrik': '22 kW (3 Phase)'
+                }
+            },
+            {
+                id: 'autoprint-fine-coat',
+                code: 'FINE COAT 80',
+                name: 'Autoprint Fine Coat 80 UV & Aqueous Coater',
+                category: 'grafika',
+                categoryLabel: 'Mesin Grafika',
+                brand: 'AUTOPRINT',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin pelapis UV dan aqueous berkecepatan tinggi untuk hasil finishing cetak mengkilap maupun doff yang seragam.',
+                specs: {
+                    'Lebar Kertas Maks.': '800 × 1060 mm',
+                    'Gramatur Kertas': '130 – 500 gsm',
+                    'Kecepatan Produksi': '4.500 lembar/jam',
+                    'Sistem Pengering': 'UV Lamp + IR Conveyor',
+                    'Aplikasi': 'Kemasan & Commercial Print'
+                }
+            },
+            {
+                id: 'qzx-920',
+                code: 'QZX-920',
+                name: 'Program Controlled Hydraulic Paper Cutting',
+                category: 'grafika',
+                categoryLabel: 'Mesin Grafika',
+                brand: 'EMM GRAFIKA',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin potong kertas hidrolik dengan kontrol program digital layar sentuh, sensor keselamatan inframerah, dan meja berlapis krom.',
+                specs: {
+                    'Lebar Potong Maks.': '920 mm',
+                    'Tinggi Tumpukan': '130 mm',
+                    'Akurasi Positioning': '±0.01 mm',
+                    'Sistem Keamanan': 'IR Light Curtain CE',
+                    'Meja Kerja': 'Chrome Plated + Air Cushion'
+                }
+            },
+            {
+                id: 'fm-1080',
+                code: 'FM-1080',
+                name: 'Automatic Thermal Film Laminating Machine',
+                category: 'grafika',
+                categoryLabel: 'Mesin Grafika',
+                brand: 'EMM GRAFIKA',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin laminasi film termal otomatis penuh dengan sistem pemanas oli elektromagnetik yang stabil dan pemotong lembaran otomatis.',
+                specs: {
+                    'Ukuran Lembar Maks.': '1080 × 1040 mm',
+                    'Kecepatan Laminasi': '0 – 60 m/menit',
+                    'Sistem Pemanas': 'Electromagnetic Oil Heating',
+                    'Feeder': 'High-Speed Vacuum Feeder',
+                    'Kompatibilitas Film': 'BOPP / PET / Thermal'
+                }
+            },
+            {
+                id: 'jbz-35s',
+                code: 'JBZ-35S',
+                name: 'Automatic Paper Bowl Forming Machine',
+                category: 'pengemas',
+                categoryLabel: 'Mesin Pengemas',
+                brand: 'JBZ PACKAGING',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin pembentuk mangkuk kertas otomatis rangka pelat baja utuh dengan pelumasan oil-poured untuk produksi kemasan F&B higienis.',
+                specs: {
+                    'Kapasitas Mangkuk': '12 – 45 oz (Multi-Mold)',
+                    'Kecepatan Produksi': '45 – 55 pcs/menit',
+                    'Konstruksi Rangka': 'Whole Steel Plate Frame',
+                    'Material Kertas': 'Single / Double PE Coated',
+                    'Sistem Pelumasan': 'Automatic Oil-Poured'
+                }
+            },
+            {
+                id: 'fhj-at-iii',
+                code: 'FHJ-AT III',
+                name: 'Automatic Paper Lunch Box Forming Machine',
+                category: 'pengemas',
+                categoryLabel: 'Mesin Pengemas',
+                brand: 'JBZ PACKAGING',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin pembentuk kotak makan kertas (paper lunch box) otomatis ramah lingkungan dengan pergantian cetakan cepat dan akurat.',
+                specs: {
+                    'Kecepatan Produksi': '25 – 35 pcs/menit',
+                    'Gramatur Kertas': '200 – 450 gsm PE Coated',
+                    'Sistem Pengumpan': 'Vacuum Suction Auto Feeder',
+                    'Kontrol Suhu': 'Dual-Zone PID Heater',
+                    'Daya Listrik': '6.5 kW (3 Phase)'
+                }
+            },
+            {
+                id: 'jbz-12h',
+                code: 'JBZ-12H',
+                name: 'High-Speed Paper Cup Forming Machine',
+                category: 'pengemas',
+                categoryLabel: 'Mesin Pengemas',
+                brand: 'JBZ PACKAGING',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin pembuat gelas kertas berkecepatan tinggi dengan ultrasonic side sealing dan deteksi optik otomatis untuk kualitas konsisten.',
+                specs: {
+                    'Ukuran Gelas': '3 – 16 oz',
+                    'Kecepatan Produksi': '80 – 100 pcs/menit',
+                    'Side Sealing': 'Ultrasonic Welding',
+                    'Bottom Knurling': 'Dual Station Rotary',
+                    'Sistem Inspeksi': 'Optical Fault Sensor'
+                }
+            },
+            {
+                id: 'de-series',
+                code: 'DE SERIES',
+                name: 'Tederic DE Series All-Electric Injection Molding',
+                category: 'plastik',
+                categoryLabel: 'Mesin Plastik',
+                brand: 'TEDERIC',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin cetak injeksi full-elektrik berbasis platform Tederic DREAM dengan teknologi direct driving super responsif dan hemat daya.',
+                specs: {
+                    'Clamping Force': '600 – 6.500 kN',
+                    'Sistem Penggerak': 'Full All-Electric Direct Drive',
+                    'Penghematan Energi': 'Hingga 50% vs Hidrolik',
+                    'Repeatability Berat': '≤ 0.1%',
+                    'Aplikasi': 'Medis, Optik, Presisi Tinggi'
+                }
+            },
+            {
+                id: 'dh-series',
+                code: 'DH SERIES',
+                name: 'Tederic DH Series Servo-Hydraulic Injection Molding',
+                category: 'plastik',
+                categoryLabel: 'Mesin Plastik',
+                brand: 'TEDERIC',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin injeksi plastik servo-hidrolik serbaguna berkinerja tinggi untuk komponen otomotif, rumah tangga, dan kemasan berdinding tipis.',
+                specs: {
+                    'Clamping Force': '900 – 12.000 kN',
+                    'Sistem Hidrolik': 'Closed-Loop Servo Pump',
+                    'Struktur Platen': 'High-Rigidity Box Platen',
+                    'Kontroler': 'KEBA High-Response CNC',
+                    'Dukungan': 'Instalasi & Training EMM'
+                }
+            },
+            {
+                id: 'yan-hing-sp-x',
+                code: 'SP-X SERIES',
+                name: 'Yan Hing SP-X High-Precision Blow Molding Machine',
+                category: 'plastik',
+                categoryLabel: 'Mesin Plastik',
+                brand: 'YAN HING GROUP',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin extrusion blow molding presisi tinggi untuk produksi botol HDPE, jerrycan industri, hingga wadah farmasi dan pelumas.',
+                specs: {
+                    'Volume Wadah': '50 ml – 20 Liter',
+                    'Material': 'HDPE / PP / PVC / LDPE',
+                    'Kontrol Parison': '100-Point Moog Parison',
+                    'Sistem Clamping': 'Tie-Barless Direct Linear',
+                    'Stasiun': 'Single / Double Station'
+                }
+            },
+            {
+                id: 'zh-880pfth',
+                code: 'ZH-880PFTH',
+                name: 'Automatic Crash-Lock Folder Gluer Machine',
+                category: 'karton',
+                categoryLabel: 'Dus Karton',
+                brand: 'ZH FOLDER GLUER',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin lipat dan lem dus karton otomatis untuk straight-line, crash-lock bottom, serta 4 & 6 corner box dengan akurasi registrasi tinggi.',
+                specs: {
+                    'Lebar Blank Maks.': '880 mm',
+                    'Kecepatan Sabuk': '300 m/menit',
+                    'Tipe Dus': 'Straight, Lock-Bottom, 4/6 Corner',
+                    'Sistem Lem': 'Lower Disc + Cold Glue Spray',
+                    'Penyetelan': 'Motorized Carrier Memory'
+                }
+            },
+            {
+                id: 'ym-1450',
+                code: 'YM-1450',
+                name: 'Automatic High-Speed Flute Laminator',
+                category: 'karton',
+                categoryLabel: 'Dus Karton',
+                brand: 'EMM KARTON',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Mesin laminasi kertas top sheet ke karton gelombang (corrugated flute) otomatis penuh dengan sensor servo tanpa benturan.',
+                specs: {
+                    'Ukuran Maksimal': '1450 × 1450 mm',
+                    'Kompatibilitas Flute': 'A, B, C, E, F & 5-Ply Board',
+                    'Kecepatan Maks.': '12.000 lembar/jam',
+                    'Registrasi': 'Front Lay Servo Alignment',
+                    'Sistem Lem': 'Auto Circulation Glue Tank'
+                }
+            },
+            {
+                id: 'km-2200',
+                code: 'KM-2200',
+                name: 'Flexo Printer Slotter Die-Cutter Line',
+                category: 'karton',
+                categoryLabel: 'Dus Karton',
+                brand: 'EMM KARTON',
+                isPromo: false,
+                promoTag: '',
+                shortDesc: 'Lini cetak flexo, slotting, dan rotary die-cutting otomatis untuk produksi karton box gelombang skala pabrik besar.',
+                specs: {
+                    'Ukuran Lembar Maks.': '1200 × 2200 mm',
+                    'Unit Warna': '2 – 4 Warna Flexo',
+                    'Sistem Feeder': 'Lead Edge Vacuum Feeder',
+                    'Kecepatan Kerja': '220 lembar/menit',
+                    'Kontrol Fase': '360° Digital Planetary Gear'
+                }
+            },
+            {
+                id: 'promo-nc-2200',
+                code: 'NC-2200 [PROMO]',
+                name: 'Thin Blade Slitter Scorer Machine (Cuci Gudang)',
+                category: 'karton',
+                categoryLabel: 'Dus Karton',
+                brand: 'EMM PROMO',
+                isPromo: true,
+                promoTag: 'OBRAL CUCI GUDANG',
+                shortDesc: 'Unit promosi cuci gudang NC-2200 Thin Blade Slitter Scorer dengan pisau tungsten tipis dan penyetelan order otomatis. Stok terbatas di Gudang Kapuk.',
+                specs: {
+                    'Lebar Kerja Maks.': '2200 mm',
+                    'Konfigurasi Pisau': '5 Blade + 8 Scorer',
+                    'Status Unit': 'Stok Gudang Kapuk (Promo)',
+                    'Inspeksi Teknis': 'Lulus Uji QC Teknisi EMM',
+                    'Garansi Servis': 'Tersedia Dukungan Purna Jual'
+                }
+            },
+            {
+                id: 'promo-guillotine-115',
+                code: 'QZX-115 [REKONDISI]',
+                name: 'QZX-115 Heavy-Duty Paper Cutting (Rekondisi QC)',
+                category: 'grafika',
+                categoryLabel: 'Mesin Grafika',
+                brand: 'EMM REKONDISI',
+                isPromo: true,
+                promoTag: 'REKONDISI QC',
+                shortDesc: 'Unit rekondisi bersertifikasi inspeksi teknisi Eka Maju untuk pemotongan kertas presisi lebar 1150 mm dengan harga investasi sangat efisien.',
+                specs: {
+                    'Lebar Potong Maks.': '1150 mm',
+                    'Kondisi Unit': 'Rekondisi Total & Kalibrasi',
+                    'Sistem Kontrol': 'Digital Backgauge Display',
+                    'Lokasi Inspeksi': 'Warehouse Kapuk, Jakarta',
+                    'Status Penawaran': 'Harga Khusus Terbatas'
+                }
+            }
+        ];
+
+        /*************************************************************************
+         * 2. STATE GLOBAL APLIKASI
+         *************************************************************************/
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let rfqCart = [];
+        let selectedTenor = 36;
+        let currentModalProductId = null;
+        let hero3D = null;
+        let modal3D = null;
+
+        /*************************************************************************
+         * 3. UTILITAS: TOAST NOTIFICATION & SAFE CLIPBOARD COPY (TANPA ALERT)
+         *************************************************************************/
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const styles = {
+                success: 'border-emerald-400/70 bg-emerald-50/95 dark:bg-emerald-950/90 text-emerald-900 dark:text-emerald-200',
+                info: 'border-slate-300 dark:border-sky-500/50 bg-white/95 dark:bg-cad-darkCard/95 text-slate-900 dark:text-sky-200',
+                warn: 'border-amber-400/70 bg-amber-50/95 dark:bg-amber-950/90 text-amber-900 dark:text-amber-200'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg backdrop-blur font-mono text-xs flex items-center justify-between gap-3 transition-all duration-300 opacity-0 translate-y-2 ${styles[type] || styles.info}`;
+            toast.innerHTML = `
+        <span class="leading-snug">${message}</span>
+        <button type="button" class="opacity-60 hover:opacity-100 font-bold" aria-label="Tutup">&times;</button>
+      `;
+
+            const removeToast = () => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 250);
+            };
+
+            toast.querySelector('button').addEventListener('click', removeToast);
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+
+            setTimeout(removeToast, 3600);
+        }
+
+        // Menggunakan document.execCommand('copy') agar kompatibel penuh di dalam iframe
+        function copyTextSafe(text) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'fixed';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(`DISALIN: ${text}`, 'success');
+            } catch (err) {
+                showToast('Gagal menyalin teks secara otomatis.', 'warn');
+            }
+        }
+
+        /*************************************************************************
+         * 4. GENERATOR SVG BLUEPRINT SKEMATIS UNTUK SETIAP DIVISI MESIN
+         *************************************************************************/
+        function getCategoryWireframeSVG(category) {
+            const commonAttrs = 'class="w-full h-36 text-slate-700 dark:text-sky-400" viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"';
+
+            if (category === 'grafika') {
+                // Skematik Mesin Die-Cutting Press / Feeder & Platen
+                return `
+          <svg ${commonAttrs}>
+            <line x1="16" y1="102" x2="244" y2="102" stroke-dasharray="3 3" opacity="0.45"></line>
+            <rect x="24" y="64" width="52" height="38" rx="3"></rect>
+            <line x1="28" y1="74" x2="72" y2="74" stroke-dasharray="2 2"></line>
+            <line x1="28" y1="84" x2="72" y2="84" stroke-dasharray="2 2"></line>
+            <rect x="86" y="22" width="88" height="80" rx="4"></rect>
+            <rect x="98" y="34" width="64" height="22" rx="2" stroke-width="1.8"></rect>
+            <line x1="112" y1="56" x2="112" y2="72"></line>
+            <line x1="148" y1="56" x2="148" y2="72"></line>
+            <rect x="96" y="72" width="68" height="10" rx="1.5"></rect>
+            <circle cx="130" cy="45" r="5"></circle>
+            <rect x="184" y="54" width="50" height="48" rx="3"></rect>
+            <path d="M76 74 H86 M174 74 H184"></path>
+            <path d="M192 66 H226 M192 76 H226 M192 86 H226" opacity="0.65"></path>
+            <text x="90" y="16" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.7">DIE-CUTTING PLATEN UNIT</text>
+          </svg>
+        `;
+            }
+
+            if (category === 'pengemas') {
+                // Skematik Rotary Turret Paper Bowl / Cup Forming
+                return `
+          <svg ${commonAttrs}>
+            <line x1="16" y1="102" x2="244" y2="102" stroke-dasharray="3 3" opacity="0.45"></line>
+            <rect x="30" y="58" width="200" height="44" rx="4"></rect>
+            <circle cx="96" cy="58" r="26"></circle>
+            <circle cx="96" cy="58" r="10" stroke-dasharray="3 2"></circle>
+            <circle cx="164" cy="58" r="22"></circle>
+            <circle cx="164" cy="58" r="8"></circle>
+            <path d="M52 24 H70 L66 46 H56 Z"></path>
+            <path d="M188 26 H208 L204 48 H192 Z"></path>
+            <line x1="96" y1="32" x2="96" y2="84" opacity="0.35"></line>
+            <line x1="70" y1="58" x2="122" y2="58" opacity="0.35"></line>
+            <rect x="44" y="70" width="32" height="18" rx="2"></rect>
+            <text x="112" y="16" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.7">ROTARY FORMING TURRET</text>
+          </svg>
+        `;
+            }
+
+            if (category === 'plastik') {
+                // Skematik All-Electric Injection Molding Machine
+                return `
+          <svg ${commonAttrs}>
+            <line x1="16" y1="102" x2="244" y2="102" stroke-dasharray="3 3" opacity="0.45"></line>
+            <rect x="24" y="76" width="212" height="26" rx="3"></rect>
+            <rect x="32" y="34" width="14" height="42" rx="2"></rect>
+            <rect x="82" y="34" width="14" height="42" rx="2"></rect>
+            <rect x="112" y="38" width="14" height="38" rx="2"></rect>
+            <line x1="46" y1="42" x2="112" y2="42"></line>
+            <line x1="46" y1="68" x2="112" y2="68"></line>
+            <path d="M46 55 L64 46 L82 55 L64 64 Z" opacity="0.8"></path>
+            <rect x="134" y="49" width="84" height="12" rx="2"></rect>
+            <path d="M186 24 H210 L202 49 H194 Z"></path>
+            <circle cx="156" cy="55" r="3"></circle>
+            <rect x="218" y="44" width="14" height="22" rx="2"></rect>
+            <text x="128" y="16" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.7">CLAMPING &amp; INJECTION AXIS</text>
+          </svg>
+        `;
+            }
+
+            // Default: 'karton' (Folder Gluer / Corrugated Line)
+            return `
+        <svg ${commonAttrs}>
+          <line x1="16" y1="102" x2="244" y2="102" stroke-dasharray="3 3" opacity="0.45"></line>
+          <rect x="22" y="54" width="44" height="48" rx="3"></rect>
+          <rect x="74" y="46" width="54" height="56" rx="3"></rect>
+          <rect x="136" y="46" width="48" height="56" rx="3"></rect>
+          <rect x="192" y="58" width="46" height="44" rx="3"></rect>
+          <line x1="22" y1="66" x2="238" y2="66" stroke-width="1.8"></line>
+          <circle cx="88" cy="56" r="5"></circle>
+          <circle cx="114" cy="56" r="5"></circle>
+          <circle cx="152" cy="56" r="5"></circle>
+          <circle cx="170" cy="56" r="5"></circle>
+          <path d="M88 30 L102 22 L116 30 L102 38 Z"></path>
+          <path d="M152 30 L166 22 L180 30 L166 38 Z" stroke-dasharray="2 2"></path>
+          <text x="72" y="16" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.7">CORRUGATED &amp; FOLDER GLUER LINE</text>
+        </svg>
+      `;
+        }
+
+        /*************************************************************************
+         * 5. RENDER KATALOG PRODUK, FILTER REAL-TIME & MODAL DETAIL 3D
+         *************************************************************************/
+        function renderCatalog() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('product-empty');
+            const countEl = document.getElementById('catalog-result-count');
+            if (!grid) return;
+
+            const query = searchQuery.trim().toLowerCase();
+            const filtered = PRODUCTS.filter(p => {
+                const matchCategory = activeCategory === 'all'
+                    ? true
+                    : activeCategory === 'promo'
+                        ? p.isPromo
+                        : p.category === activeCategory;
+
+                const matchQuery = !query || [
+                    p.code,
+                    p.name,
+                    p.brand,
+                    p.categoryLabel,
+                    p.shortDesc
+                ].some(field => field.toLowerCase().includes(query));
+
+                return matchCategory && matchQuery;
+            });
+
+            if (countEl) {
+                countEl.textContent = `MENAMPILKAN ${filtered.length} UNIT`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const specEntries = Object.entries(product.specs).slice(0, 2);
+                const promoBadge = product.isPromo
+                    ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700">${product.promoTag}</span>`
+                    : `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${product.brand}</span>`;
+
+                return `
+          <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cad-darkCard hover:border-slate-900 dark:hover:border-sky-400 transition flex flex-col justify-between overflow-hidden">
+            <div>
+              <!-- Header Kartu -->
+              <div class="px-5 pt-4 pb-3 border-b border-dashed border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-blue-600 dark:text-sky-400">${product.code}</span>
+                ${promoBadge}
+              </div>
+
+              <!-- Preview Blueprint SVG -->
+              <div class="px-5 py-4 bg-slate-50/70 dark:bg-cad-darkBg/60 border-b border-slate-200/80 dark:border-slate-800 relative">
+                ${getCategoryWireframeSVG(product.category)}
+                <span class="absolute bottom-2 right-3 font-mono text-[9px] uppercase text-slate-400">${product.categoryLabel}</span>
+              </div>
+
+              <!-- Deskripsi & 2 Spesifikasi Kunci -->
+              <div class="p-5 space-y-3">
+                <h3 class="font-semibold text-base text-slate-900 dark:text-white leading-snug group-hover:text-blue-700 dark:group-hover:text-sky-300 transition">
+                  ${product.name}
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
+                  ${product.shortDesc}
+                </p>
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5 font-mono text-[11px]">
+                  ${specEntries.map(([k, v]) => `
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-slate-400">${k}</span>
+                      <span class="text-slate-800 dark:text-slate-200 text-right">${v}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="px-5 pb-5 pt-1 flex items-center gap-2">
+              <button type="button" onclick="openProductModal('${product.id}')" class="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-mono font-medium text-slate-800 dark:text-slate-200 hover:border-slate-900 dark:hover:border-sky-400 transition">
+                Detail &amp; 3D
+              </button>
+              <button type="button" onclick="addToCart('${product.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs font-mono font-semibold hover:bg-blue-700 dark:hover:bg-sky-400 transition">
+                + Keranjang RFQ
+              </button>
+            </div>
+          </article>
+        `;
+            }).join('');
+        }
+
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            currentModalProductId = product.id;
+
+            document.getElementById('modal-code').textContent = `${product.code} // ${product.brand}`;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-desc').textContent = product.shortDesc;
+
+            const badgesEl = document.getElementById('modal-badges');
+            badgesEl.innerHTML = `
+        <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">${product.categoryLabel}</span>
+        <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300">ISO 9001:2015 READY</span>
+        ${product.isPromo ? `<span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">${product.promoTag}</span>` : ''}
+      `;
+
+            const specsEl = document.getElementById('modal-specs');
+            specsEl.innerHTML = Object.entries(product.specs).map(([k, v]) => `
+        <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+          <span class="text-slate-500 dark:text-slate-400">${k}</span>
+          <span class="text-slate-900 dark:text-slate-100 font-medium text-right">${v}</span>
+        </div>
+      `).join('');
+
+            const backdrop = document.getElementById('product-modal-backdrop');
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+
+            // Inisialisasi atau ganti mode 3D pada modal
+            try {
+                if (typeof THREE !== 'undefined') {
+                    if (!modal3D) {
+                        modal3D = new WireframeViewport('modal-3d-canvas', product.category, false);
+                    } else {
+                        modal3D.setMode(product.category);
+                        modal3D.active = true;
+                    }
+                    requestAnimationFrame(() => modal3D.resize());
+                }
+            } catch (err) {
+                // Fallback aman jika WebGL tidak didukung
+            }
+        }
+
+        function closeProductModal() {
+            const backdrop = document.getElementById('product-modal-backdrop');
+            backdrop.classList.add('hidden');
+            backdrop.classList.remove('flex');
+            if (modal3D) modal3D.active = false;
+        }
+
+        /*************************************************************************
+         * 6. SISTEM KERANJANG PERMINTAAN PENAWARAN (RFQ CART)
+         *************************************************************************/
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = rfqCart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                rfqCart.push({ id: productId, qty: 1 });
+            }
+
+            // Pastikan panel sukses tertutup saat menambah item baru
+            const successBox = document.getElementById('rfq-success-box');
+            const itemsList = document.getElementById('cart-items-list');
+            if (successBox && !successBox.classList.contains('hidden')) {
+                successBox.classList.add('hidden');
+                if (itemsList) itemsList.classList.remove('hidden');
+            }
+
+            updateCartUI();
+            showToast(`+ ${product.code} ditambahkan ke Keranjang RFQ`, 'success');
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = rfqCart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                rfqCart = rfqCart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            rfqCart = rfqCart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-count-badge');
+            const list = document.getElementById('cart-items-list');
+            const form = document.getElementById('rfq-checkout-form');
+
+            const totalUnits = rfqCart.reduce((acc, item) => acc + item.qty, 0);
+            if (badge) badge.textContent = String(totalUnits);
+            if (!list) return;
+
+            if (rfqCart.length === 0) {
+                list.innerHTML = `
+          <div class="p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
+            <div class="font-mono text-xs text-slate-500 dark:text-slate-400">KERANJANG RFQ MASIH KOSONG</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pilih mesin dari katalog atau carousel untuk meminta Surat Penawaran resmi.</p>
+          </div>
+        `;
+                if (form) form.classList.add('hidden');
+                return;
+            }
+
+            list.innerHTML = rfqCart.map(entry => {
+                const product = PRODUCTS.find(p => p.id === entry.id);
+                if (!product) return '';
+                return `
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-mono text-[11px] text-blue-600 dark:text-sky-400 font-semibold">${product.code}</div>
+              <div class="text-xs font-medium text-slate-900 dark:text-white truncate">${product.name}</div>
+              <div class="font-mono text-[10px] text-slate-400 mt-0.5">${product.categoryLabel}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateCartQty('${entry.id}', -1)" class="w-7 h-7 rounded-lg border border-slate-300 dark:border-slate-700 font-mono text-xs hover:border-slate-900 dark:hover:border-sky-400">-</button>
+              <span class="w-6 text-center font-mono text-xs font-semibold">${entry.qty}</span>
+              <button type="button" onclick="updateCartQty('${entry.id}', 1)" class="w-7 h-7 rounded-lg border border-slate-300 dark:border-slate-700 font-mono text-xs hover:border-slate-900 dark:hover:border-sky-400">+</button>
+              <button type="button" onclick="removeFromCart('${entry.id}')" class="ml-1 p-1.5 text-slate-400 hover:text-rose-500" aria-label="Hapus">&times;</button>
+            </div>
+          </div>
+        `;
+            }).join('');
+
+            if (form) form.classList.remove('hidden');
+        }
+
+        /*************************************************************************
+         * 7. SIMULATOR PEMBIAYAAN MESIN INDUSTRI
+         *************************************************************************/
+        function formatRupiah(amount) {
+            return 'Rp ' + Math.round(amount).toLocaleString('id-ID');
+        }
+
+        function recalcFinancing() {
+            const priceInput = document.getElementById('sim-price');
+            const dpInput = document.getElementById('sim-dp');
+            if (!priceInput || !dpInput) return;
+
+            const priceM = Number(priceInput.value); // dalam jutaan rupiah
+            const dpPct = Number(dpInput.value);
+            const totalPrice = priceM * 1000000;
+            const dpAmount = totalPrice * (dpPct / 100);
+            const principal = totalPrice - dpAmount;
+
+            // Estimasi flat rate indikatif 0.72% per bulan (8.64% p.a.)
+            const monthlyRate = 0.0072;
+            const monthlyInstallment = (principal / selectedTenor) + (principal * monthlyRate);
+
+            document.getElementById('sim-price-val').textContent = formatRupiah(totalPrice);
+            document.getElementById('sim-dp-val').textContent = `${dpPct}%`;
+            document.getElementById('sim-dp-rp').textContent = formatRupiah(dpAmount);
+            document.getElementById('sim-monthly-rp').textContent = formatRupiah(monthlyInstallment);
+        }
+
+        /*************************************************************************
+         * 7A. THREE.JS 3D CAD WIREFRAME ENGINE (4 MODEL MEKANIS INTERAKTIF)
+         *************************************************************************/
+        class WireframeViewport {
+            constructor(canvasId, initialMode = 'grafika', showTelemetry = false) {
+                this.canvas = document.getElementById(canvasId);
+                this.container = this.canvas ? this.canvas.parentElement : null;
+                this.showTelemetry = showTelemetry;
+                this.mode = initialMode;
+                this.active = true;
+                this.exploded = false;
+                this.autoRotate = true;
+                this.clock = 0;
+
+                // State kamera orbit manual (mouse & touch)
+                this.isDragging = false;
+                this.prevX = 0;
+                this.prevY = 0;
+                this.targetRotY = 0.55;
+                this.targetRotX = 0.28;
+                this.currentRotY = 0.55;
+                this.currentRotX = 0.28;
+
+                // Koleksi material & sub-rakitan untuk animasi & explode view
+                this.lineMaterials = [];
+                this.accentLineMaterials = [];
+                this.fillMaterials = [];
+                this.animatedParts = [];
+                this.explodeParts = [];
+
+                this.initScene();
+                this.bindControls();
+                this.setMode(initialMode);
+                this.resize();
+            }
+
+            getPalette() {
+                const isDark = document.documentElement.classList.contains('dark');
+                return isDark
+                    ? { line: 0x38bdf8, accent: 0xf8fafc, fill: 0x0ea5e9, gridMain: 0x1e293b, gridSub: 0x111a27 }
+                    : { line: 0x0f172a, accent: 0x0052ff, fill: 0x94a3b8, gridMain: 0xcbd5e1, gridSub: 0xe2e8f0 };
+            }
+
+            initScene() {
+                this.scene = new THREE.Scene();
+                this.camera = new THREE.PerspectiveCamera(36, 1.5, 0.1, 100);
+                this.camera.position.set(0, 2.3, 6.8);
+                this.camera.lookAt(0, 0.2, 0);
+
+                this.renderer = new THREE.WebGLRenderer({
+                    canvas: this.canvas,
+                    antialias: true,
+                    alpha: true
+                });
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+                // Root group untuk seluruh mesin + lantai blueprint
+                this.rootGroup = new THREE.Group();
+                this.scene.add(this.rootGroup);
+
+                this.machineGroup = new THREE.Group();
+                this.rootGroup.add(this.machineGroup);
+
+                this.buildBlueprintGrid();
+            }
+
+            buildBlueprintGrid() {
+                if (this.gridHelper) {
+                    this.rootGroup.remove(this.gridHelper);
+                }
+                const pal = this.getPalette();
+                this.gridHelper = new THREE.GridHelper(10, 20, pal.gridMain, pal.gridSub);
+                this.gridHelper.position.y = -1.25;
+                this.rootGroup.add(this.gridHelper);
+            }
+
+            // Helper membuat komponen CAD (garis tepi tajam + bidang kaca tipis)
+            createCadPart(geometry, { accent = false, pos = [0, 0, 0], rot = [0, 0, 0], explode = [0, 0, 0] } = {}) {
+                const pal = this.getPalette();
+                const group = new THREE.Group();
+                group.position.set(pos[0], pos[1], pos[2]);
+                group.rotation.set(rot[0], rot[1], rot[2]);
+
+                const fillMat = new THREE.MeshBasicMaterial({
+                    color: accent ? pal.accent : pal.fill,
+                    transparent: true,
+                    opacity: accent ? 0.12 : 0.06,
+                    depthWrite: false
+                });
+                this.fillMaterials.push({ mat: fillMat, accent });
+
+                const mesh = new THREE.Mesh(geometry, fillMat);
+                group.add(mesh);
+
+                const edgesGeo = new THREE.EdgesGeometry(geometry, 20);
+                const lineMat = new THREE.LineBasicMaterial({
+                    color: accent ? pal.accent : pal.line,
+                    transparent: true,
+                    opacity: accent ? 0.95 : 0.82
+                });
+                if (accent) {
+                    this.accentLineMaterials.push(lineMat);
+                } else {
+                    this.lineMaterials.push(lineMat);
+                }
+
+                const wireframe = new THREE.LineSegments(edgesGeo, lineMat);
+                group.add(wireframe);
+
+                // Simpan posisi dasar untuk fitur Explode CAD View
+                this.explodeParts.push({
+                    obj: group,
+                    base: new THREE.Vector3(pos[0], pos[1], pos[2]),
+                    offset: new THREE.Vector3(explode[0], explode[1], explode[2])
+                });
+
+                return group;
+            }
+
+            clearMachine() {
+                while (this.machineGroup.children.length > 0) {
+                    this.machineGroup.remove(this.machineGroup.children[0]);
+                }
+                this.lineMaterials = [];
+                this.accentLineMaterials = [];
+                this.fillMaterials = [];
+                this.animatedParts = [];
+                this.explodeParts = [];
+            }
+
+            setMode(mode) {
+                this.mode = mode;
+                this.clearMachine();
+
+                if (mode === 'grafika') {
+                    this.buildGrafikaDieCutter();
+                } else if (mode === 'pengemas') {
+                    this.buildPengemasTurret();
+                } else if (mode === 'plastik') {
+                    this.buildPlastikInjection();
+                } else {
+                    this.buildKartonFolderGluer();
+                }
+            }
+
+            // MODEL 01: Mesin Grafika — Automatic Die-Cutting Press (AEM-1080Q)
+            buildGrafikaDieCutter() {
+                // Basis rangka utama
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(4.2, 0.35, 2.0), { pos: [0, -1.05, 0], explode: [0, -0.45, 0] }));
+                // Unit Feeder (Kiri)
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(1.1, 1.35, 1.65), { pos: [-1.5, -0.2, 0], explode: [-0.85, 0, 0] }));
+                // Rangka Press Utama (Tengah)
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(1.65, 2.05, 1.85), { pos: [0, 0.15, 0], explode: [0, 0.15, 0] }));
+                // Platen Press Bergerak Vertikal (Aksen)
+                const platen = this.createCadPart(new THREE.BoxGeometry(1.35, 0.28, 1.45), { accent: true, pos: [0, 0.45, 0], explode: [0, 0.75, 0] });
+                this.machineGroup.add(platen);
+                this.animatedParts.push({ type: 'oscillateY', obj: platen, baseY: 0.45, amp: 0.22, speed: 2.8 });
+                // Roda Gila / Flywheel Samping
+                const flywheel = this.createCadPart(new THREE.CylinderGeometry(0.46, 0.46, 0.14, 18), { accent: true, pos: [0, 0.35, 1.04], rot: [Math.PI / 2, 0, 0], explode: [0, 0.2, 0.75] });
+                this.machineGroup.add(flywheel);
+                this.animatedParts.push({ type: 'spinZ', obj: flywheel, speed: 2.2 });
+                // Unit Delivery Stacker (Kanan)
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(1.1, 1.45, 1.65), { pos: [1.5, -0.15, 0], explode: [0.85, 0, 0] }));
+                // Lembaran Kertas Berjalan (Aksen)
+                const sheet = this.createCadPart(new THREE.BoxGeometry(0.95, 0.04, 1.15), { accent: true, pos: [0, -0.22, 0], explode: [0, -0.1, 0.6] });
+                this.machineGroup.add(sheet);
+                this.animatedParts.push({ type: 'slideX', obj: sheet, minX: -1.2, maxX: 1.2, speed: 1.5 });
+            }
+
+            // MODEL 02: Mesin Pengemas — Rotary Paper Bowl Forming Turret (JBZ-35S)
+            buildPengemasTurret() {
+                // Rangka Pelat Baja Utama
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(3.8, 1.05, 2.0), { pos: [0, -0.72, 0], explode: [0, -0.45, 0] }));
+                // Turret Putar Utama (Kiri)
+                const turretA = this.createCadPart(new THREE.CylinderGeometry(0.92, 0.92, 0.2, 12), { accent: true, pos: [-0.65, 0.05, 0], explode: [-0.55, 0.4, 0] });
+                this.machineGroup.add(turretA);
+                this.animatedParts.push({ type: 'spinY', obj: turretA, speed: 1.1 });
+
+                // 6 Cetakan Mangkuk (Molds) di sekeliling Turret
+                for (let i = 0; i < 6; i++) {
+                    const angle = (i / 6) * Math.PI * 2;
+                    const mold = this.createCadPart(new THREE.CylinderGeometry(0.22, 0.14, 0.42, 10), {
+                        accent: i % 2 === 0,
+                        pos: [Math.cos(angle) * 0.62, 0.32, Math.sin(angle) * 0.62]
+                    });
+                    turretA.add(mold);
+                }
+
+                // Turret Sekunder (Kanan)
+                const turretB = this.createCadPart(new THREE.CylinderGeometry(0.68, 0.68, 0.2, 10), { pos: [1.05, 0.05, 0], explode: [0.65, 0.4, 0] });
+                this.machineGroup.add(turretB);
+                this.animatedParts.push({ type: 'spinY', obj: turretB, speed: -1.45 });
+
+                // Menara Feeder Kertas & Kolektor
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(0.55, 1.2, 0.7), { pos: [-1.75, 0.35, 0], explode: [-0.85, 0.3, 0] }));
+                this.machineGroup.add(this.createCadPart(new THREE.CylinderGeometry(0.26, 0.26, 1.35, 12), { accent: true, pos: [1.7, 0.45, 0], explode: [0.85, 0.45, 0] }));
+            }
+
+            // MODEL 03: Mesin Plastik — All-Electric Injection Molding (Tederic DE Series)
+            buildPlastikInjection() {
+                // Bed Dasar Mesin
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(4.6, 0.52, 1.45), { pos: [0, -0.98, 0], explode: [0, -0.45, 0] }));
+                // Platen Clamping Tetap (Kiri & Tengah)
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(0.28, 1.45, 1.35), { pos: [-1.9, 0.0, 0], explode: [-0.75, 0, 0] }));
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(0.28, 1.45, 1.35), { pos: [-0.35, 0.0, 0], explode: [-0.15, 0, 0] }));
+                // Platen Bergerak (Aksen)
+                const movingPlaten = this.createCadPart(new THREE.BoxGeometry(0.32, 1.25, 1.15), { accent: true, pos: [-1.05, 0.0, 0], explode: [-0.45, 0.35, 0] });
+                this.machineGroup.add(movingPlaten);
+                this.animatedParts.push({ type: 'oscillateX', obj: movingPlaten, baseX: -1.05, amp: 0.32, speed: 2.0 });
+
+                // 4 Tie Bars Horizontal
+                const barOffsets = [[-0.5, -0.48], [0.5, -0.48], [-0.5, 0.48], [0.5, 0.48]];
+                barOffsets.forEach(([by, bz]) => {
+                    this.machineGroup.add(this.createCadPart(new THREE.CylinderGeometry(0.05, 0.05, 1.65, 8), { pos: [-1.12, by, bz], rot: [0, 0, Math.PI / 2], explode: [-0.45, by * 0.4, bz * 0.4] }));
+                });
+
+                // Injection Barrel & Screw Unit (Kanan)
+                const barrel = this.createCadPart(new THREE.CylinderGeometry(0.22, 0.22, 2.0, 14), { accent: true, pos: [0.9, 0.02, 0], rot: [0, 0, Math.PI / 2], explode: [0.65, 0.15, 0] });
+                this.machineGroup.add(barrel);
+                // Hopper Bijih Plastik di atas Barrel
+                this.machineGroup.add(this.createCadPart(new THREE.CylinderGeometry(0.45, 0.14, 0.85, 12), { pos: [1.35, 0.68, 0], explode: [0.65, 0.85, 0] }));
+                // Direct-Drive Servo Motor Belakang
+                const servo = this.createCadPart(new THREE.BoxGeometry(0.65, 0.72, 0.78), { pos: [2.05, 0.02, 0], explode: [1.0, 0.15, 0] });
+                this.machineGroup.add(servo);
+            }
+
+            // MODEL 04: Mesin Dus Karton — Automatic Folder Gluer Line (ZH-880PFTH)
+            buildKartonFolderGluer() {
+                // 4 Seksi Konveyor Modular: Feeder, Pre-Fold, Folding & Trombone Press
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(1.0, 0.9, 1.55), { pos: [-1.85, -0.78, 0], explode: [-0.85, -0.2, 0] }));
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(1.15, 0.9, 1.55), { pos: [-0.62, -0.78, 0], explode: [-0.25, -0.2, 0] }));
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(1.15, 0.9, 1.55), { pos: [0.62, -0.78, 0], explode: [0.25, -0.2, 0] }));
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(1.0, 0.9, 1.55), { pos: [1.85, -0.78, 0], explode: [0.85, -0.2, 0] }));
+
+                // Jembatan Rol Penggerak Atas (Upper Carrier Bridge)
+                this.machineGroup.add(this.createCadPart(new THREE.BoxGeometry(3.9, 0.22, 1.15), { pos: [0, 0.35, 0], explode: [0, 0.75, 0] }));
+
+                // 4 Rol Berputar di Sepanjang Jalur Karton
+                [-1.35, -0.45, 0.45, 1.35].forEach((rx) => {
+                    const roller = this.createCadPart(new THREE.CylinderGeometry(0.14, 0.14, 1.32, 12), {
+                        accent: true,
+                        pos: [rx, -0.1, 0],
+                        rot: [Math.PI / 2, 0, 0],
+                        explode: [rx * 0.2, 0.25, 0]
+                    });
+                    this.machineGroup.add(roller);
+                    this.animatedParts.push({ type: 'spinZ', obj: roller, speed: -3.2 });
+                });
+
+                // Dus Karton Berjalan Sepanjang Jalur (Aksen)
+                const cartonBox = this.createCadPart(new THREE.BoxGeometry(0.68, 0.18, 0.85), { accent: true, pos: [0, 0.02, 0], explode: [0, 0.45, 0.55] });
+                this.machineGroup.add(cartonBox);
+                this.animatedParts.push({ type: 'slideX', obj: cartonBox, minX: -1.85, maxX: 1.85, speed: 1.85 });
+            }
+
+            bindControls() {
+                if (!this.canvas) return;
+
+                const onStart = (x, y) => {
+                    this.isDragging = true;
+                    this.prevX = x;
+                    this.prevY = y;
+                };
+
+                const onMove = (x, y) => {
+                    if (!this.isDragging) return;
+                    const dx = x - this.prevX;
+                    const dy = y - this.prevY;
+                    this.prevX = x;
+                    this.prevY = y;
+                    this.targetRotY += dx * 0.009;
+                    this.targetRotX = Math.max(-0.6, Math.min(1.05, this.targetRotX + dy * 0.007));
+                };
+
+                const onEnd = () => {
+                    this.isDragging = false;
+                };
+
+                // Mouse Events
+                this.canvas.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
+                window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+                window.addEventListener('mouseup', onEnd);
+
+                // Touch Events
+                this.canvas.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+                }, { passive: true });
+                this.canvas.addEventListener('touchmove', (e) => {
+                    if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+                }, { passive: true });
+                this.canvas.addEventListener('touchend', onEnd);
+            }
+
+            resetCamera() {
+                this.targetRotY = 0.55;
+                this.targetRotX = 0.28;
+            }
+
+            updateThemeColors() {
+                const pal = this.getPalette();
+                this.lineMaterials.forEach(mat => mat.color.setHex(pal.line));
+                this.accentLineMaterials.forEach(mat => mat.color.setHex(pal.accent));
+                this.fillMaterials.forEach(({ mat, accent }) => mat.color.setHex(accent ? pal.accent : pal.fill));
+                this.buildBlueprintGrid();
+            }
+
+            resize() {
+                if (!this.container || !this.renderer || !this.camera) return;
+                const w = this.container.clientWidth || 320;
+                const h = this.container.clientHeight || 280;
+                this.camera.aspect = w / h;
+                this.camera.updateProjectionMatrix();
+                this.renderer.setSize(w, h, false);
+            }
+
+            renderFrame() {
+                if (!this.active || !this.renderer) return;
+                this.clock += 0.016;
+
+                if (this.autoRotate && !this.isDragging) {
+                    this.targetRotY += 0.0045;
+                }
+
+                // Interpolasi halus rotasi kamera
+                this.currentRotY += (this.targetRotY - this.currentRotY) * 0.09;
+                this.currentRotX += (this.targetRotX - this.currentRotX) * 0.09;
+                this.rootGroup.rotation.y = this.currentRotY;
+                this.rootGroup.rotation.x = this.currentRotX;
+
+                // Interpolasi Explode View
+                const expFactor = this.exploded ? 1 : 0;
+                this.explodeParts.forEach(({ obj, base, offset }) => {
+                    const tx = base.x + offset.x * expFactor;
+                    const ty = base.y + offset.y * expFactor;
+                    const tz = base.z + offset.z * expFactor;
+                    obj.position.x += (tx - obj.position.x) * 0.1;
+                    obj.position.y += (ty - obj.position.y) * 0.1;
+                    obj.position.z += (tz - obj.position.z) * 0.1;
+                });
+
+                // Animasi komponen mekanis aktif saat tidak di-explode penuh
+                this.animatedParts.forEach(part => {
+                    if (part.type === 'spinY') {
+                        part.obj.rotation.y += part.speed * 0.016;
+                    } else if (part.type === 'spinZ') {
+                        part.obj.rotation.z += part.speed * 0.016;
+                    } else if (part.type === 'oscillateY' && !this.exploded) {
+                        part.obj.position.y = part.baseY + Math.sin(this.clock * part.speed) * part.amp;
+                    } else if (part.type === 'oscillateX' && !this.exploded) {
+                        part.obj.position.x = part.baseX + Math.sin(this.clock * part.speed) * part.amp;
+                    } else if (part.type === 'slideX' && !this.exploded) {
+                        const span = part.maxX - part.minX;
+                        const prog = ((this.clock * part.speed) % span);
+                        part.obj.position.x = part.minX + prog;
+                    }
+                });
+
+                // Update Telemetri Sudut pada Header CAD Hero
+                if (this.showTelemetry) {
+                    const tel = document.getElementById('telemetry-angle');
+                    if (tel) {
+                        const degY = (((this.currentRotY * 180) / Math.PI) % 360 + 360) % 360;
+                        const degX = (this.currentRotX * 180) / Math.PI;
+                        tel.textContent = `ROT: ${degY.toFixed(1)}° / ${degX.toFixed(1)}°`;
+                    }
+                }
+
+                this.renderer.render(this.scene, this.camera);
+            }
+        }
+
+        /*************************************************************************
+         * 7B. MINIMALIST WIREFRAME SHOWCASE CAROUSEL ENGINE
+         *************************************************************************/
+        const CAROUSEL_SLIDES = [
+            {
+                indexLabel: '01',
+                tag: 'FLAGSHIP // MESIN GRAFIKA',
+                tabTitle: 'AEM-1080Q Die-Cutting',
+                title: 'AEM-1080Q Automatic Die Cutting With Waste Clearance',
+                subtitle: 'Produksi kemasan karton lipat berkecepatan tinggi dengan pembersihan limbah terintegrasi dan akurasi gripper bar tingkat mikron.',
+                category: 'grafika',
+                productId: 'aem-1080q',
+                highlights: [
+                    { label: 'OPERASI', val: 'Full Automatic' },
+                    { label: 'FITUR', val: 'Waste Clearance' },
+                    { label: 'STANDAR', val: 'ISO 9001:2015' }
+                ],
+                secondaryAction: { label: 'Muat di 3D Hero', type: 'hero3d', value: 'grafika' }
+            },
+            {
+                indexLabel: '02',
+                tag: 'ALL-ELECTRIC // MESIN PLASTIK',
+                tabTitle: 'Tederic DE Series',
+                title: 'Tederic DE Series All-Electric Injection Molding',
+                subtitle: 'Berbasis platform Tederic DREAM dengan teknologi direct driving super responsif, hemat energi, dan ideal untuk standar ruang bersih.',
+                category: 'plastik',
+                productId: 'de-series',
+                highlights: [
+                    { label: 'PENGGERAK', val: 'Direct Electric' },
+                    { label: 'EFISIENSI', val: 'Ultra-Low Power' },
+                    { label: 'APLIKASI', val: 'Medis & Presisi' }
+                ],
+                secondaryAction: { label: 'Muat di 3D Hero', type: 'hero3d', value: 'plastik' }
+            },
+            {
+                indexLabel: '03',
+                tag: 'ECO PACKAGING // MESIN PENGEMAS',
+                tabTitle: 'JBZ-35S & FHJ-AT III',
+                title: 'Lini Produksi Paper Bowl & Paper Lunch Box Otomatis',
+                subtitle: 'Solusi lengkap kemasan F&B ramah lingkungan dengan rangka baja utuh, pelumasan oil-poured, dan kapasitas stabil 25–30 pcs/menit.',
+                category: 'pengemas',
+                productId: 'jbz-35s',
+                highlights: [
+                    { label: 'RANGKA', val: 'Whole Steel Plate' },
+                    { label: 'MOLDING', val: 'Multi-Size Ready' },
+                    { label: 'STOK', val: 'Ready Showcase' }
+                ],
+                secondaryAction: { label: 'Filter Mesin Pengemas', type: 'filter', value: 'pengemas' }
+            },
+            {
+                indexLabel: '04',
+                tag: 'PROMO TERBATAS // CUCI GUDANG',
+                tabTitle: 'Obral & Rekondisi QC',
+                title: 'Program Cuci Gudang & Unit Rekondisi Bersertifikasi',
+                subtitle: 'Penawaran khusus untuk NC-2200 Thin Blade Slitter Scorer dan QZX-115 Paper Cutting yang telah lulus uji inspeksi teknisi di Gudang Kapuk.',
+                category: 'karton',
+                productId: 'promo-guillotine-115',
+                highlights: [
+                    { label: 'INSPEKSI', val: 'Lulus QC Teknisi' },
+                    { label: 'LOKASI', val: 'Gudang Kapuk' },
+                    { label: 'KATEGORI', val: 'Harga Khusus' }
+                ],
+                secondaryAction: { label: 'Lihat Semua Promo', type: 'filter', value: 'promo' }
+            }
+        ];
+
+        const carouselState = {
+            current: 0,
+            autoplay: true,
+            isHovered: false,
+            elapsed: 0,
+            duration: 6000,
+            touchStartX: 0,
+            touchDeltaX: 0
+        };
+
+        // Helper: Pindah filter katalog dan gulir mulus ke bagian katalog
+        function selectCategoryAndScroll(cat) {
+            const targetBtn = document.querySelector(`.cat-btn[data-cat="${cat}"]`);
+            if (targetBtn) targetBtn.click();
+            const katalogEl = document.getElementById('katalog');
+            if (katalogEl) katalogEl.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Helper: Ganti model pada Simulator 3D Hero dan gulir ke atas
+        function focusHero3DMode(mode) {
+            const modeBtn = document.querySelector(`.mode-3d-btn[data-mode="${mode}"]`);
+            if (modeBtn) modeBtn.click();
+            const heroEl = document.getElementById('beranda');
+            if (heroEl) heroEl.scrollIntoView({ behavior: 'smooth' });
+            showToast(`SIMULATOR 3D AKTIF: DIVISI ${mode.toUpperCase()}`, 'info');
+        }
+
+        function renderShowcaseCarousel() {
+            const track = document.getElementById('carousel-track');
+            const indicators = document.getElementById('carousel-indicators');
+            if (!track || !indicators) return;
+
+            track.innerHTML = CAROUSEL_SLIDES.map((slide) => {
+                const secondaryClick = slide.secondaryAction.type === 'hero3d'
+                    ? `focusHero3DMode('${slide.secondaryAction.value}')`
+                    : `selectCategoryAndScroll('${slide.secondaryAction.value}')`;
+
+                return `
+          <div class="w-full shrink-0 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <!-- Kiri: Konten Editorial & Spesifikasi Singkat -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 font-mono text-[11px] px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-blue-600 dark:text-sky-400">
+                <span>SLIDE ${slide.indexLabel}</span>
+                <span class="text-slate-300 dark:text-slate-700">//</span>
+                <span>${slide.tag}</span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white leading-snug">
+                ${slide.title}
+              </h3>
+
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                ${slide.subtitle}
+              </p>
+
+              <!-- 3 Kotak Metrik Teknis -->
+              <div class="grid grid-cols-3 gap-2.5 pt-1">
+                ${slide.highlights.map(h => `
+                  <div class="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50">
+                    <div class="font-mono text-[10px] text-slate-400">${h.label}</div>
+                    <div class="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5 truncate">${h.val}</div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Tombol Aksi Slide -->
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                <button type="button" onclick="openProductModal('${slide.productId}')" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 text-xs sm:text-sm font-semibold hover:bg-blue-700 dark:hover:bg-sky-400 transition">
+                  Detail &amp; Preview 3D
+                </button>
+                <button type="button" onclick="addToCart('${slide.productId}')" class="px-4 py-2.5 rounded-xl border border-slate-900 dark:border-sky-400 text-slate-900 dark:text-sky-300 text-xs sm:text-sm font-mono font-medium hover:bg-slate-100 dark:hover:bg-sky-500/15 transition">
+                  + Keranjang RFQ
+                </button>
+                <button type="button" onclick="${secondaryClick}" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-mono hover:border-slate-900 dark:hover:border-sky-400 transition">
+                  ${slide.secondaryAction.label} &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Kanan: Visual Blueprint Wireframe Skematis -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-cad-darkBg/90 p-6 sm:p-8 flex flex-col justify-between min-h-[210px] sm:min-h-[240px]">
+                <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 mb-3">
+                  <span>CAD SCHEMATIC // ${slide.category.toUpperCase()}</span>
+                  <span>SCALE 1:25</span>
+                </div>
+                <div class="my-auto py-2 scale-110">
+                  ${getCategoryWireframeSVG(slide.category)}
+                </div>
+                <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 mt-3 pt-3 border-t border-dashed border-slate-200 dark:border-slate-800">
+                  <span>SWIPE / KLIK PANAH UNTUK GESER</span>
+                  <span class="text-blue-600 dark:text-sky-400">EMM-INDONESIA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+            }).join('');
+
+            indicators.innerHTML = CAROUSEL_SLIDES.map((slide, idx) => `
+        <button type="button" data-slide-idx="${idx}" class="carousel-tab-btn px-4 py-3 text-left transition hover:bg-white dark:hover:bg-slate-800/60">
+          <div class="font-mono text-[10px] text-slate-400">SLIDE ${slide.indexLabel}</div>
+          <div class="text-xs font-medium text-slate-800 dark:text-slate-200 truncate mt-0.5">${slide.tabTitle}</div>
+        </button>
+      `).join('');
+
+            document.querySelectorAll('.carousel-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => goToCarouselSlide(Number(btn.dataset.slideIdx)));
+            });
+
+            updateCarouselPosition();
+        }
+
+        function goToCarouselSlide(index) {
+            const total = CAROUSEL_SLIDES.length;
+            carouselState.current = ((index % total) + total) % total;
+            carouselState.elapsed = 0;
+            updateCarouselPosition();
+        }
+
+        function updateCarouselPosition() {
+            const track = document.getElementById('carousel-track');
+            const counter = document.getElementById('carousel-counter');
+            const progress = document.getElementById('carousel-progress-bar');
+            if (!track) return;
+
+            track.style.transform = `translateX(-${carouselState.current * 100}%)`;
+            if (counter) {
+                counter.textContent = `0${carouselState.current + 1} / 0${CAROUSEL_SLIDES.length}`;
+            }
+            if (progress) {
+                progress.style.width = '0%';
+            }
+
+            document.querySelectorAll('.carousel-tab-btn').forEach((btn, idx) => {
+                const active = idx === carouselState.current;
+                btn.classList.toggle('bg-white', active);
+                btn.classList.toggle('dark:bg-cad-darkCard', active);
+                btn.classList.toggle('border-t-2', active);
+                btn.classList.toggle('border-t-blue-600', active);
+                btn.classList.toggle('dark:border-t-sky-400', active);
+            });
+        }
+
+        function initShowcaseCarousel() {
+            renderShowcaseCarousel();
+
+            const container = document.getElementById('showcase-carousel');
+            const prevBtn = document.getElementById('carousel-prev-btn');
+            const nextBtn = document.getElementById('carousel-next-btn');
+            const autoBtn = document.getElementById('carousel-autoplay-btn');
+            const progress = document.getElementById('carousel-progress-bar');
+
+            if (!container) return;
+
+            prevBtn.addEventListener('click', () => goToCarouselSlide(carouselState.current - 1));
+            nextBtn.addEventListener('click', () => goToCarouselSlide(carouselState.current + 1));
+
+            autoBtn.addEventListener('click', () => {
+                carouselState.autoplay = !carouselState.autoplay;
+                autoBtn.textContent = carouselState.autoplay ? 'Auto: ON' : 'Auto: OFF';
+                if (!carouselState.autoplay && progress) progress.style.width = '0%';
+            });
+
+            // Pause otomatis saat kursor berada di atas carousel
+            container.addEventListener('mouseenter', () => { carouselState.isHovered = true; });
+            container.addEventListener('mouseleave', () => { carouselState.isHovered = false; });
+
+            // Dukungan Keyboard Panah Kiri / Kanan
+            container.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') goToCarouselSlide(carouselState.current - 1);
+                if (e.key === 'ArrowRight') goToCarouselSlide(carouselState.current + 1);
+            });
+
+            // Dukungan Touch Swipe untuk Mobile & Tablet
+            container.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    carouselState.touchStartX = e.touches[0].clientX;
+                    carouselState.touchDeltaX = 0;
+                }
+            }, { passive: true });
+
+            container.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) {
+                    carouselState.touchDeltaX = e.touches[0].clientX - carouselState.touchStartX;
+                }
+            }, { passive: true });
+
+            container.addEventListener('touchend', () => {
+                if (Math.abs(carouselState.touchDeltaX) > 45) {
+                    if (carouselState.touchDeltaX < 0) {
+                        goToCarouselSlide(carouselState.current + 1);
+                    } else {
+                        goToCarouselSlide(carouselState.current - 1);
+                    }
+                }
+                carouselState.touchDeltaX = 0;
+            });
+
+            // Timer Progres Auto-Play Halus (Update setiap 100ms)
+            setInterval(() => {
+                if (!carouselState.autoplay || carouselState.isHovered) return;
+                carouselState.elapsed += 100;
+                const pct = Math.min(100, (carouselState.elapsed / carouselState.duration) * 100);
+                if (progress) progress.style.width = `${pct}%`;
+                if (carouselState.elapsed >= carouselState.duration) {
+                    goToCarouselSlide(carouselState.current + 1);
+                }
+            }, 100);
+        }
+
+        /*************************************************************************
+         * 8. INTERAKSI EVENT LISTENERS & WINDOW.ONLOAD LOOP
+         *************************************************************************/
+        function animateLoop() {
+            requestAnimationFrame(animateLoop);
+            if (hero3D) hero3D.renderFrame();
+            if (modal3D && modal3D.active) modal3D.renderFrame();
+        }
+
+        window.onload = function () {
+            // Render katalog awal, showcase carousel & kalkulator pembiayaan
+            renderCatalog();
+            initShowcaseCarousel();
+            updateCartUI();
+            recalcFinancing();
+
+            // Inisialisasi Hero 3D Wireframe Stage secara aman
+            try {
+                if (typeof THREE !== 'undefined') {
+                    hero3D = new WireframeViewport('hero-3d-canvas', 'grafika', true);
+                    animateLoop();
+                }
+            } catch (err) {
+                document.getElementById('hero-3d-container').innerHTML =
+                    '<div class="h-full flex items-center justify-center font-mono text-xs text-slate-500 p-6 text-center">WebGL 3D tidak tersedia pada perangkat ini.</div>';
+            }
+
+            // Responsif saat ukuran jendela berubah
+            window.addEventListener('resize', () => {
+                if (hero3D) hero3D.resize();
+                if (modal3D && modal3D.active) modal3D.resize();
+            });
+
+            // Theme Toggle (Light Blueprint <-> Dark CAD)
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                if (hero3D) hero3D.updateThemeColors();
+                if (modal3D) modal3D.updateThemeColors();
+                const isDark = document.documentElement.classList.contains('dark');
+                showToast(isDark ? 'MODE: DARK CAD BLUEPRINT' : 'MODE: LIGHT TECHNICAL PAPER');
+            });
+
+            // Mobile Navigation Toggle
+            const mobileMenu = document.getElementById('mobile-menu');
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Kontrol 3D Hero: Mode Mesin
+            const modeMeta = {
+                grafika: { label: '// DIE-CUTTING PRESS', model: 'AEM-1080Q' },
+                pengemas: { label: '// PAPER CUP TURRET', model: 'JBZ-35S' },
+                plastik: { label: '// ALL-ELECTRIC INJECTION', model: 'DE SERIES' },
+                karton: { label: '// FOLDER GLUER LINE', model: 'ZH-880PFTH' }
+            };
+
+            document.querySelectorAll('.mode-3d-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.dataset.mode;
+                    document.querySelectorAll('.mode-3d-btn').forEach(b => {
+                        b.className = 'mode-3d-btn flex-1 min-w-[115px] px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/85 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-medium hover:border-slate-900 dark:hover:border-sky-400 transition text-center';
+                    });
+                    btn.className = 'mode-3d-btn flex-1 min-w-[115px] px-3 py-2 rounded-xl border border-slate-900 dark:border-sky-400 bg-slate-900 dark:bg-sky-500/20 text-white dark:text-sky-200 font-mono text-[11px] font-medium transition text-center';
+
+                    if (hero3D) hero3D.setMode(mode);
+                    document.getElementById('viewport-mode-label').textContent = modeMeta[mode].label;
+                    document.getElementById('hud-model').textContent = modeMeta[mode].model;
+                });
+            });
+
+            // Kontrol 3D Hero: Explode, Auto-Spin, Reset
+            document.getElementById('btn-explode').addEventListener('click', (e) => {
+                if (!hero3D) return;
+                hero3D.exploded = !hero3D.exploded;
+                e.target.textContent = hero3D.exploded ? 'Explode: ON' : 'Explode: OFF';
+                e.target.classList.toggle('border-blue-600', hero3D.exploded);
+                e.target.classList.toggle('text-blue-700', hero3D.exploded);
+            });
+
+            document.getElementById('btn-autorotate').addEventListener('click', (e) => {
+                if (!hero3D) return;
+                hero3D.autoRotate = !hero3D.autoRotate;
+                e.target.textContent = hero3D.autoRotate ? 'Auto-Spin: ON' : 'Auto-Spin: OFF';
+            });
+
+            document.getElementById('btn-reset-cam').addEventListener('click', () => {
+                if (hero3D) hero3D.resetCamera();
+            });
+
+            // Filter Kategori & Search Katalog
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.cat;
+                    document.querySelectorAll('.cat-btn').forEach(b => {
+                        b.classList.remove('bg-slate-900', 'text-white', 'dark:bg-sky-500/20', 'dark:text-sky-200', 'border-slate-900', 'dark:border-sky-400');
+                        b.classList.add('bg-white', 'dark:bg-cad-darkCard', 'text-slate-700', 'dark:text-slate-300', 'border-slate-300', 'dark:border-slate-700');
+                    });
+                    btn.classList.remove('bg-white', 'dark:bg-cad-darkCard', 'text-slate-700', 'dark:text-slate-300', 'border-slate-300', 'dark:border-slate-700');
+                    btn.classList.add('bg-slate-900', 'text-white', 'dark:bg-sky-500/20', 'dark:text-sky-200', 'border-slate-900', 'dark:border-sky-400');
+                    renderCatalog();
+                });
+            });
+
+            document.getElementById('product-search').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderCatalog();
+            });
+
+            document.getElementById('reset-filter-btn').addEventListener('click', () => {
+                activeCategory = 'all';
+                searchQuery = '';
+                document.getElementById('product-search').value = '';
+                renderCatalog();
+            });
+
+            // Simulator Pembiayaan Listeners
+            document.getElementById('sim-price').addEventListener('input', recalcFinancing);
+            document.getElementById('sim-dp').addEventListener('input', recalcFinancing);
+            document.querySelectorAll('.tenor-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedTenor = Number(btn.dataset.tenor);
+                    document.querySelectorAll('.tenor-btn').forEach(b => {
+                        b.className = 'tenor-btn py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-700 dark:text-slate-300';
+                    });
+                    btn.className = 'tenor-btn py-2 rounded-xl border border-slate-900 dark:border-sky-400 bg-slate-900 dark:bg-sky-500/20 font-mono text-xs text-white dark:text-sky-200';
+                    recalcFinancing();
+                });
+            });
+
+            // Drawer RFQ Cart Controls
+            const cartBackdrop = document.getElementById('cart-drawer-backdrop');
+            const openCart = () => cartBackdrop.classList.remove('hidden');
+            const closeCart = () => cartBackdrop.classList.add('hidden');
+
+            document.getElementById('open-cart-btn').addEventListener('click', openCart);
+            document.getElementById('hero-quick-rfq').addEventListener('click', () => {
+                if (rfqCart.length === 0) addToCart('aem-1080q');
+                openCart();
+            });
+            document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+            cartBackdrop.addEventListener('click', (e) => { if (e.target === cartBackdrop) closeCart(); });
+
+            // Submit Form RFQ
+            document.getElementById('rfq-checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const company = document.getElementById('rfq-company').value;
+                const email = document.getElementById('rfq-email').value;
+                const ticket = 'RFQ-EMM-' + Math.floor(100000 + Math.random() * 900000);
+
+                document.getElementById('rfq-checkout-form').classList.add('hidden');
+                document.getElementById('cart-items-list').classList.add('hidden');
+                document.getElementById('rfq-success-desc').textContent =
+                    `Terima kasih ${company}. Permintaan penawaran untuk ${rfqCart.reduce((a, b) => a + b.qty, 0)} unit mesin telah dicatat. Tim sales kami akan mengirimkan Surat Penawaran resmi ke ${email}.`;
+                document.getElementById('rfq-ticket-id').textContent = `NOMOR TIKET: ${ticket}`;
+                document.getElementById('rfq-success-box').classList.remove('hidden');
+
+                rfqCart = [];
+                document.getElementById('cart-count-badge').textContent = '0';
+                showToast(`RFQ ${ticket} berhasil dikirim!`, 'success');
+            });
+
+            document.getElementById('rfq-reset-btn').addEventListener('click', () => {
+                document.getElementById('rfq-success-box').classList.add('hidden');
+                document.getElementById('cart-items-list').classList.remove('hidden');
+                document.getElementById('rfq-checkout-form').reset();
+                updateCartUI();
+            });
+
+            // Product Modal Controls
+            document.getElementById('close-product-modal').addEventListener('click', closeProductModal);
+            document.getElementById('product-modal-backdrop').addEventListener('click', (e) => {
+                if (e.target.id === 'product-modal-backdrop') closeProductModal();
+            });
+            document.getElementById('modal-add-rfq').addEventListener('click', () => {
+                if (currentModalProductId) {
+                    addToCart(currentModalProductId);
+                    closeProductModal();
+                }
+            });
+
+            // Audit Modal Controls
+            const auditModal = document.getElementById('audit-modal-backdrop');
+            document.getElementById('open-audit-btn').addEventListener('click', () => {
+                auditModal.classList.remove('hidden');
+                auditModal.classList.add('flex');
+            });
+            document.getElementById('close-audit-modal').addEventListener('click', () => {
+                auditModal.classList.add('hidden');
+                auditModal.classList.remove('flex');
+            });
+            auditModal.addEventListener('click', (e) => {
+                if (e.target === auditModal) {
+                    auditModal.classList.add('hidden');
+                    auditModal.classList.remove('flex');
+                }
+            });
+
+            // Distribution Inquiry Modal
+            const distModal = document.getElementById('dist-modal-backdrop');
+            document.getElementById('open-dist-btn').addEventListener('click', () => {
+                distModal.classList.remove('hidden');
+                distModal.classList.add('flex');
+            });
+            document.getElementById('close-dist-modal').addEventListener('click', () => {
+                distModal.classList.add('hidden');
+                distModal.classList.remove('flex');
+            });
+            document.getElementById('dist-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                e.target.reset();
+                distModal.classList.add('hidden');
+                distModal.classList.remove('flex');
+                showToast('Distribution inquiry diterima tim partnership!', 'success');
+            });
+
+            // Form Kontak & Tombol Copy
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                e.target.reset();
+                showToast('Pesan konsultasi terkirim ke sales-emm@ekamaju.co.id', 'success');
+            });
+
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => copyTextSafe(btn.dataset.copy));
+            });
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,398 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Local Poppins Font Family (public/poppins) */
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-ThinItalic.ttf') format('truetype');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-ExtraLight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-ExtraLightItalic.ttf') format('truetype');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-LightItalic.ttf') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-MediumItalic.ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-SemiBoldItalic.ttf') format('truetype');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-BoldItalic.ttf') format('truetype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-ExtraBoldItalic.ttf') format('truetype');
+    font-weight: 800;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('/poppins/Poppins-BlackItalic.ttf') format('truetype');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    /* Primary (theme.ts) */
+    --color-primary: #9e0b0f;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #f4c4c5;
+    --color-on-primary-container: #600608;
+    --color-off-primary-container: #e0e0e0;
+
+    /* Secondary (theme.ts) */
+    --color-secondary: #5e2129;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #d69399;
+    --color-on-secondary-container: #3c1116;
+
+    /* Tertiary / Accent (theme.ts) */
+    --color-tertiary: #b3475b;
+    --color-on-tertiary: #ffffff;
+
+    /* Background & Surface (theme.ts) */
+    --color-background: #f5f5f5;
+    --color-on-background: #2e2e2e;
+    --color-surface: #ffffff;
+    --color-on-surface: #3d1c20;
+    --color-surface-variant: #e0e0e0;
+    --color-on-surface-variant: #5a2d32;
+
+    /* Outline & Border (theme.ts) */
+    --color-outline: #7a3e42;
+    --color-outline-variant: #bfa5a7;
+    --color-border: #cccccc;
+
+    /* Inverse / Dark CAD Surface */
+    --color-inverse-surface: #2c2c2c;
+    --color-inverse-on-surface: #f5f5f5;
+    --color-inverse-primary: #f4c4c5;
+    --color-cad-dark-bg: #110b0c;
+    --color-cad-dark-card: #1a1113;
+    --color-cad-dark-line: #342125;
+
+    /* Elevation (theme.ts) */
+    --color-elevation-0: #ffffff;
+    --color-elevation-1: #f8f8f8;
+    --color-elevation-2: #f2f2f2;
+    --color-elevation-3: #ececec;
+    --color-elevation-4: #e6e6e6;
+    --color-elevation-5: #dfdfdf;
+
+    /* Disabled & Overlay (theme.ts) */
+    --color-surface-disabled: rgba(46, 46, 46, 0.12);
+    --color-on-surface-disabled: rgba(46, 46, 46, 0.38);
+    --color-backdrop: rgba(28, 28, 28, 0.5);
+
+    /* Misc (theme.ts) */
+    --color-card: #ffffff;
+    --color-text: #2e2e2e;
+    --color-notification: #e63946;
+}
+
+@layer base {
+    html,
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-background);
+        color: var(--color-text);
+    }
+
+    html.dark,
+    html.dark body {
+        background-color: var(--color-cad-dark-bg);
+        color: var(--color-inverse-on-surface);
+    }
+}
+
+/* Pola grid arsitektural/blueprint tipis untuk estetika wireframe minimalis */
+.wireframe-grid {
+    background-size: 32px 32px;
+    background-image:
+        linear-gradient(to right, rgba(94, 33, 41, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(94, 33, 41, 0.055) 1px, transparent 1px);
+}
+
+.dark .wireframe-grid {
+    background-image:
+        linear-gradient(to right, rgba(244, 196, 197, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 196, 197, 0.06) 1px, transparent 1px);
+}
+
+/* Scroll Reveal Animations (Bi-Directional: Scroll Bawah & Scroll Atas) */
+.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-ready [data-reveal='down'] {
+    transform: translate3d(0, -32px, 0);
+}
+
+.reveal-ready [data-reveal='left'] {
+    transform: translate3d(32px, 0, 0);
+}
+
+.reveal-ready [data-reveal='right'] {
+    transform: translate3d(-32px, 0, 0);
+}
+
+.reveal-ready [data-reveal='zoom'] {
+    transform: scale(0.94);
+}
+
+/* Saat elemen keluar lewat atas layar, masuk kembali dari arah atas ketika user scroll ke atas */
+.reveal-ready [data-reveal].reveal-from-top {
+    transform: translate3d(0, -32px, 0);
+}
+
+.reveal-ready [data-reveal='zoom'].reveal-from-top {
+    transform: translate3d(0, -24px, 0) scale(0.94);
+}
+
+.reveal-ready [data-reveal='left'].reveal-from-top {
+    transform: translate3d(28px, -16px, 0);
+}
+
+.reveal-ready [data-reveal='right'].reveal-from-top {
+    transform: translate3d(-28px, -16px, 0);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* Skeleton Screen Shimmer Effect */
+@keyframes shimmer-wave {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton-shimmer {
+    background: linear-gradient(
+        100deg,
+        #dbd5d6 20%,
+        #f4f1f1 40%,
+        #ffffff 50%,
+        #f4f1f1 60%,
+        #dbd5d6 80%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-wave 1.3s linear infinite;
+}
+
+.dark .skeleton-shimmer {
+    background: linear-gradient(
+        100deg,
+        #26191c 20%,
+        #3d282d 45%,
+        #4e333a 50%,
+        #3d282d 55%,
+        #26191c 80%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-wave 1.3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-shimmer,
+    .dark .skeleton-shimmer {
+        animation: none;
+    }
+}
+
+/* Animated Theme Toggle (Circular View Transition + Smooth Color Fallback) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 9999;
+}
+
+.theme-transitioning,
+.theme-transitioning * {
+    transition:
+        background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Company Profile 3D Scroll Logo Animation (EMM 3D depan & Belakang) */
+.emm-3d-scene {
+    perspective: 1200px;
+    -webkit-perspective: 1200px;
+}
+
+.emm-3d-coin {
+    position: relative;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.emm-3d-face,
+.emm-3d-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.emm-3d-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.emm-3d-front {
+    transform: translateZ(12px);
+}
+
+.emm-3d-back {
+    transform: rotateY(180deg) translateZ(12px);
+}
+
+/* Scrollbar minimalis */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(122, 62, 66, 0.35);
+    border-radius: 9999px;
+}
