@@ -10,11 +10,12 @@
     },
     "routes": [
         {
-            "src": "/index.php",
-            "dest": "/api/index.php"
+            "src": "/(build|css|js|images|fonts|poppins)/(.*)",
+            "dest": "/$1/$2"
         },
         {
-            "handle": "filesystem"
+            "src": "/(favicon\\.ico|robots\\.txt)",
+            "dest": "/$1"
         },
         {
             "src": "/(.*)",
