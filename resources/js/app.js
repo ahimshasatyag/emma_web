@@ -259,10 +259,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!list) return;
 
         if (rfqCart.length === 0) {
+            const productUrl = list.dataset.productUrl || '/product';
             list.innerHTML = `
-                <div class="p-6 rounded-2xl border border-dashed border-outline-variant dark:border-cad-dark-line text-center space-y-2">
+                <div class="p-6 rounded-2xl border border-dashed border-outline-variant dark:border-cad-dark-line text-center space-y-3">
                     <div class="font-mono text-xs text-outline dark:text-outline-variant">KERANJANG MASIH KOSONG</div>
                     <p class="text-xs text-on-surface-variant dark:text-outline-variant">Pilih mesin yang Anda inginkan.</p>
+                    <div class="pt-1">
+                        <a href="${productUrl}"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
+                            <span>Product</span>
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             `;
             if (form) form.classList.add('hidden');
@@ -523,8 +533,20 @@ document.addEventListener('DOMContentLoaded', () => {
             touchDeltaX: 0,
         };
 
+        const heroDots = Array.from(heroCarousel.querySelectorAll('[data-hero-dot]'));
+
         const updateHeroBanner = () => {
             if (heroTrack) heroTrack.style.transform = `translateX(-${heroState.current * 100}%)`;
+            heroDots.forEach((dot, idx) => {
+                const isActive = idx === heroState.current;
+                dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                dot.classList.toggle('w-7', isActive);
+                dot.classList.toggle('bg-primary', isActive);
+                dot.classList.toggle('shadow-sm', isActive);
+                dot.classList.toggle('w-2.5', !isActive);
+                dot.classList.toggle('bg-white/70', !isActive);
+                dot.classList.toggle('hover:bg-white', !isActive);
+            });
         };
 
         const goToHeroSlide = (index) => {
@@ -535,6 +557,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.getElementById('hero-carousel-prev')?.addEventListener('click', () => goToHeroSlide(heroState.current - 1));
         document.getElementById('hero-carousel-next')?.addEventListener('click', () => goToHeroSlide(heroState.current + 1));
+        heroDots.forEach((dot) => {
+            dot.addEventListener('click', () => goToHeroSlide(Number(dot.dataset.heroDot || 0)));
+        });
 
         heroCarousel.addEventListener('mouseenter', () => { heroState.isHovered = true; });
         heroCarousel.addEventListener('mouseleave', () => { heroState.isHovered = false; });
@@ -812,13 +837,69 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileSearchPanel = document.getElementById('mobile-search-panel');
-    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-        mobileSearchPanel?.classList.add('hidden');
-        mobileMenu?.classList.toggle('hidden');
+    let mobileSearchOpen = false;
+
+    const setMobileSearchOpen = (open) => {
+        if (!mobileSearchPanel) return;
+        mobileSearchOpen = open;
+        mobileSearchPanel.classList.toggle('opacity-100', open);
+        mobileSearchPanel.classList.toggle('translate-y-0', open);
+        mobileSearchPanel.classList.toggle('scale-100', open);
+        mobileSearchPanel.classList.toggle('opacity-0', !open);
+        mobileSearchPanel.classList.toggle('invisible', !open);
+        mobileSearchPanel.classList.toggle('-translate-y-2', !open);
+        mobileSearchPanel.classList.toggle('scale-95', !open);
+        mobileSearchPanel.classList.toggle('pointer-events-none', !open);
+    };
+
+    const setMobileMenuOpen = (open) => {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenuBtn.setAttribute('aria-label', open ? 'Tutup Menu' : 'Buka Menu');
+        mobileMenu.classList.toggle('opacity-100', open);
+        mobileMenu.classList.toggle('translate-y-0', open);
+        mobileMenu.classList.toggle('scale-100', open);
+        mobileMenu.classList.toggle('opacity-0', !open);
+        mobileMenu.classList.toggle('invisible', !open);
+        mobileMenu.classList.toggle('-translate-y-2', !open);
+        mobileMenu.classList.toggle('scale-95', !open);
+        mobileMenu.classList.toggle('pointer-events-none', !open);
+    };
+
+    mobileMenuBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        setMobileSearchOpen(false);
+        setMobileMenuOpen(!isOpen);
     });
     document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+    document.addEventListener('click', (e) => {
+        if (
+            mobileMenuBtn?.getAttribute('aria-expanded') === 'true'
+            && mobileMenu
+            && !mobileMenu.contains(e.target)
+            && !mobileMenuBtn.contains(e.target)
+        ) {
+            setMobileMenuOpen(false);
+        }
+        if (
+            mobileSearchOpen
+            && mobileSearchPanel
+            && !mobileSearchPanel.contains(e.target)
+            && !document.getElementById('mobile-search-btn')?.contains(e.target)
+        ) {
+            setMobileSearchOpen(false);
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (mobileMenuBtn?.getAttribute('aria-expanded') === 'true') setMobileMenuOpen(false);
+            if (mobileSearchOpen) setMobileSearchOpen(false);
+        }
     });
 
     // Dropdown Desktop: Perusahaan (klik + hover + tutup saat klik di luar / Escape)
@@ -1014,11 +1095,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    mobileSearchBtn?.addEventListener('click', () => {
-        mobileMenu?.classList.add('hidden');
-        const isHidden = mobileSearchPanel?.classList.toggle('hidden');
-        if (!isHidden) {
-            setTimeout(() => mobileSearchInput?.focus(), 50);
+    mobileSearchBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenuOpen(false);
+        const nextOpen = !mobileSearchOpen;
+        setMobileSearchOpen(nextOpen);
+        if (nextOpen) {
+            setTimeout(() => mobileSearchInput?.focus(), 80);
         }
     });
 
@@ -1029,7 +1112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileSearchInput?.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             e.preventDefault();
-            mobileSearchPanel?.classList.add('hidden');
+            setMobileSearchOpen(false);
             document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
         }
     });

@@ -86,17 +86,29 @@
 
                 <!-- Tombol Prev / Next -->
                 <button id="hero-carousel-prev" type="button" aria-label="Banner Sebelumnya"
-                    class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-outline-variant/80 bg-surface/90 text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary shadow-lg flex items-center justify-center transition">
+                    class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-outline-variant/80 bg-surface/90 text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary shadow-lg flex items-center justify-center transition-all duration-200 ease-out hover:scale-105 active:scale-110">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
                     </svg>
                 </button>
                 <button id="hero-carousel-next" type="button" aria-label="Banner Berikutnya"
-                    class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-outline-variant/80 bg-surface/90 text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary shadow-lg flex items-center justify-center transition">
+                    class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-outline-variant/80 bg-surface/90 text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary shadow-lg flex items-center justify-center transition-all duration-200 ease-out hover:scale-105 active:scale-110">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </button>
+
+                <!-- Indikator Titik-Titik (Dots) Carousel -->
+                <div id="hero-carousel-dots" role="tablist" aria-label="Navigasi Banner"
+                    class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/25 backdrop-blur-sm">
+                    @foreach ($heroBanners as $idx => $banner)
+                        <button type="button" data-hero-dot="{{ $idx }}"
+                            aria-label="Slide {{ $idx + 1 }}: {{ $banner['brand'] }}"
+                            aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
+                            class="hero-dot h-2.5 rounded-full transition-all duration-300 ease-out cursor-pointer {{ $idx === 0 ? 'w-7 bg-primary shadow-sm' : 'w-2.5 bg-white/70 hover:bg-white' }}">
+                        </button>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>

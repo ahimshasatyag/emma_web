@@ -19,7 +19,7 @@
 
         <!-- Body Drawer: Daftar Item & Form RFQ -->
         <div class="flex-1 overflow-y-auto p-5 space-y-5">
-            <div id="cart-items-list" class="space-y-3"></div>
+            <div id="cart-items-list" data-product-url="{{ route('product') }}" class="space-y-3"></div>
 
             <!-- Form Pengajuan Penawaran -->
             <form id="rfq-checkout-form"

@@ -132,19 +132,21 @@
                     </span>
                 </button>
 
-                <!-- Mobile Hamburger -->
-                <button id="mobile-menu-btn" type="button" aria-label="Buka Menu"
-                    class="lg:hidden p-2.5 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:scale-105 active:scale-110 transition-all duration-200 ease-out">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
-                    </svg>
+                <!-- Mobile Hamburger (Animated 3-line -> X morph) -->
+                <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobile-menu"
+                    class="group lg:hidden p-2.5 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary hover:scale-105 active:scale-110 transition-all duration-200 ease-out">
+                    <span class="relative block w-5 h-5" aria-hidden="true">
+                        <span class="absolute left-0 top-1/2 -mt-px block w-5 h-0.5 rounded-full bg-current -translate-y-1.5 group-aria-expanded:translate-y-0 group-aria-expanded:rotate-45 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+                        <span class="absolute left-0 top-1/2 -mt-px block w-5 h-0.5 rounded-full bg-current group-aria-expanded:opacity-0 group-aria-expanded:scale-x-0 transition-all duration-200 ease-out"></span>
+                        <span class="absolute left-0 top-1/2 -mt-px block w-5 h-0.5 rounded-full bg-current translate-y-1.5 group-aria-expanded:translate-y-0 group-aria-expanded:-rotate-45 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+                    </span>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Search Panel (Hanya tampil saat tombol ikon search diklik) -->
+        <!-- Mobile Floating Search Panel (Melayang di atas konten saat tombol ikon search diklik) -->
         <div id="mobile-search-panel"
-            class="hidden md:hidden pb-4 pt-3 border-t border-outline-variant/60 dark:border-cad-dark-line text-sm">
+            class="md:hidden absolute inset-x-4 top-full mt-2 z-50 rounded-2xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface/95 dark:bg-cad-dark-card/95 backdrop-blur-xl shadow-2xl shadow-on-surface/15 dark:shadow-black/50 p-3 text-sm origin-top opacity-0 invisible -translate-y-2 scale-95 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
             <div class="relative">
                 <svg class="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none"
                     viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -153,27 +155,27 @@
                 </svg>
                 <input id="mobile-search-input" type="text" autocomplete="off"
                     placeholder="Cari kode / nama mesin..."
-                    class="w-full pl-9 pr-3 py-2 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary" />
+                    class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition" />
             </div>
         </div>
 
-        <!-- Mobile Dropdown Menu (Khusus Navigasi Hamburger, rata tengah) -->
+        <!-- Mobile Floating Dropdown Menu (Melayang di atas konten, rata tengah + animasi halus) -->
         <div id="mobile-menu"
-            class="hidden lg:hidden pb-4 pt-2 border-t border-outline-variant/60 dark:border-cad-dark-line space-y-1 text-sm text-center">
+            class="lg:hidden absolute inset-x-4 top-full mt-2 z-50 rounded-2xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface/95 dark:bg-cad-dark-card/95 backdrop-blur-xl shadow-2xl shadow-on-surface/15 dark:shadow-black/50 p-2 space-y-1 text-sm text-center origin-top opacity-0 invisible -translate-y-2 scale-95 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
             <a href="{{ route('company.profile') }}"
-                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-center {{ request()->routeIs('company.profile') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }} transition-all duration-200 ease-out active:scale-[1.03]">
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-center {{ request()->routeIs('company.profile') ? 'bg-primary-container/50 dark:bg-cad-dark-bg text-primary dark:text-inverse-primary font-semibold' : 'text-on-surface dark:text-inverse-on-surface hover:bg-primary-container/40 dark:hover:bg-cad-dark-bg' }} transition-all duration-200 ease-out active:scale-[1.03]">
                 Company
             </a>
             <a href="{{ route('product') }}"
-                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-center {{ request()->routeIs('product*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }} transition-all duration-200 ease-out active:scale-[1.03]">
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-center {{ request()->routeIs('product*') ? 'bg-primary-container/50 dark:bg-cad-dark-bg text-primary dark:text-inverse-primary font-semibold' : 'text-on-surface dark:text-inverse-on-surface hover:bg-primary-container/40 dark:hover:bg-cad-dark-bg' }} transition-all duration-200 ease-out active:scale-[1.03]">
                 Product
             </a>
             <a href="{{ route('media') }}"
-                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-center {{ request()->routeIs('media*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }} transition-all duration-200 ease-out active:scale-[1.03]">
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-center {{ request()->routeIs('media*') ? 'bg-primary-container/50 dark:bg-cad-dark-bg text-primary dark:text-inverse-primary font-semibold' : 'text-on-surface dark:text-inverse-on-surface hover:bg-primary-container/40 dark:hover:bg-cad-dark-bg' }} transition-all duration-200 ease-out active:scale-[1.03]">
                 Media
             </a>
             <a href="{{ route('contact') }}"
-                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-center {{ request()->routeIs('contact') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }} transition-all duration-200 ease-out active:scale-[1.03]">
+                class="mobile-nav-link block px-4 py-2.5 rounded-xl text-center {{ request()->routeIs('contact') ? 'bg-primary-container/50 dark:bg-cad-dark-bg text-primary dark:text-inverse-primary font-semibold' : 'text-on-surface dark:text-inverse-on-surface hover:bg-primary-container/40 dark:hover:bg-cad-dark-bg' }} transition-all duration-200 ease-out active:scale-[1.03]">
                 Contact
             </a>
         </div>
