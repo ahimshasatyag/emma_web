@@ -148,21 +148,9 @@
                 <!-- Pilar 02: Icon Teknisi -->
                 <div data-reveal="up" data-reveal-delay="120" class="p-6 rounded-2xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card hover:border-primary dark:hover:border-inverse-primary transition flex flex-col justify-between">
                     <div>
-                        <div class="mb-5 h-12 flex items-center">
-                            <div class="w-12 h-12 rounded-xl border border-primary/25 dark:border-inverse-primary/30 bg-primary-container/50 dark:bg-secondary/40 text-primary dark:text-inverse-primary flex items-center justify-center">
-                                <!-- Icon Teknisi (Helm & Kunci Inggris) -->
-                                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                                    <!-- Helm Teknisi -->
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 10a6 6 0 0112 0v1H6v-1z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 11h15" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v3" />
-                                    <!-- Wajah & Bahu -->
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 11v1.5a3.5 3.5 0 007 0V11" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 20a7 7 0 0114 0" />
-                                    <!-- Aksen Wrench / Kunci -->
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v4" />
-                                </svg>
-                            </div>
+                        <div class="mb-5 h-14 flex items-center">
+                            <img src="{{ asset('images/teknisi.png') }}" alt="Bantuan Teknis & Purna Jual PT. Eka Maju Mesinindo"
+                                class="h-16 sm:h-[72px] w-auto object-contain" />
                         </div>
                         <h3 class="text-lg font-semibold text-on-surface dark:text-white mb-2">Bantuan Teknis &amp; Purna Jual</h3>
                         <p class="text-sm text-on-surface-variant dark:text-outline-variant leading-relaxed">
