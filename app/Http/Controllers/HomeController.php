@@ -25,8 +25,8 @@ class HomeController extends Controller
         ];
 
         $seo = [
-            'title' => 'PT. Eka Maju Mesinindo — Distribusi Mesin Industri Grafika, Pengemas & Plastik',
-            'description' => 'Sejak 1982, PT. Eka Maju Mesinindo menghadirkan mesin grafika, pengemasan, dus karton, dan plastik injeksi berstandar ISO 9001:2015 dengan dukungan purna jual nasional.',
+            'title' => 'Eka Maju Mesinindo',
+            'description' => 'Eka Maju Mesinindo menghadirkan mesin grafika, pengemasan, dus karton, dan plastik injeksi berstandar ISO 9001:2015 dengan dukungan purna jual nasional.',
         ];
 
         return view('pages.home.home', compact(
