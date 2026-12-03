@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
 
-    <x-home.seo-meta
+    <x-seo-meta
         :title="$seo['title'] ?? 'Eka Maju Mesinindo'"
         :description="$seo['description'] ?? 'Distribusi mesin grafika, pengemasan, dus karton, dan plastik injeksi berstandar ISO 9001:2015 sejak 1982.'"
     />
@@ -33,7 +33,7 @@
         class="fixed top-0 left-0 z-[200] h-[3px] w-0 bg-gradient-to-r from-primary via-notification to-primary opacity-0 pointer-events-none transition-[width,opacity] duration-300 ease-out">
     </div>
 
-    @include('welcome')
+    <x-welcome-splash />
 
     <!-- Toast Notification Container -->
     <div id="toast-container"
@@ -48,7 +48,7 @@
 
     <x-footer />
 
-    <x-home.rfq-modal />
+    <x-rfq-modal />
 
     @stack('scripts')
 </body>

@@ -59,7 +59,7 @@
                     </p>
                 </div>
 
-                <form id="contact-form" class="space-y-4">
+                <form id="contact-form" class="space-y-4" novalidate>
                     <!-- Nama Kontak -->
                     <div>
                         <label for="contact-name" class="block text-xs font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5">
@@ -67,6 +67,7 @@
                         </label>
                         <input id="contact-name" name="nama_kontak" type="text" required placeholder="Masukkan nama lengkap Anda"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-background/60 dark:bg-cad-dark-bg text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition" />
+                        <p data-error-for="contact-name" class="hidden mt-1.5 text-xs font-medium text-notification dark:text-inverse-primary"></p>
                     </div>
 
                     <!-- Nomor Telephone & Nomor Handphone -->
@@ -84,6 +85,7 @@
                             </label>
                             <input id="contact-handphone" name="nomor_handphone" type="tel" required placeholder="08xxxxxxxxxx"
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-background/60 dark:bg-cad-dark-bg text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition" />
+                            <p data-error-for="contact-handphone" class="hidden mt-1.5 text-xs font-medium text-notification dark:text-inverse-primary"></p>
                         </div>
                     </div>
 
@@ -95,6 +97,7 @@
                             </label>
                             <input id="contact-email" name="email" type="email" required placeholder="nama@perusahaan.co.id"
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-background/60 dark:bg-cad-dark-bg text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition" />
+                            <p data-error-for="contact-email" class="hidden mt-1.5 text-xs font-medium text-notification dark:text-inverse-primary"></p>
                         </div>
                         <div>
                             <label for="contact-company" class="block text-xs font-semibold text-on-surface dark:text-inverse-on-surface mb-1.5">
@@ -102,6 +105,7 @@
                             </label>
                             <input id="contact-company" name="nama_perusahaan" type="text" required placeholder="PT / CV Anda"
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-background/60 dark:bg-cad-dark-bg text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition" />
+                            <p data-error-for="contact-company" class="hidden mt-1.5 text-xs font-medium text-notification dark:text-inverse-primary"></p>
                         </div>
                     </div>
 
@@ -167,6 +171,7 @@
                                     class="w-4 h-4 rounded border-outline-variant dark:border-cad-dark-line text-primary focus:ring-primary accent-primary" />
                                 <span>Solusi Pembiayaan</span>
                             </label>
+                            <p data-error-for="perihal" class="hidden text-xs font-medium text-notification dark:text-inverse-primary"></p>
                         </div>
                     </div>
 
