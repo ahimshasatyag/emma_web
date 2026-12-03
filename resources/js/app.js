@@ -261,8 +261,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (rfqCart.length === 0) {
             list.innerHTML = `
                 <div class="p-6 rounded-2xl border border-dashed border-outline-variant dark:border-cad-dark-line text-center space-y-2">
-                    <div class="font-mono text-xs text-outline dark:text-outline-variant">KERANJANG RFQ MASIH KOSONG</div>
-                    <p class="text-xs text-on-surface-variant dark:text-outline-variant">Pilih mesin dari katalog atau carousel untuk meminta Surat Penawaran resmi.</p>
+                    <div class="font-mono text-xs text-outline dark:text-outline-variant">KERANJANG MASIH KOSONG</div>
+                    <p class="text-xs text-on-surface-variant dark:text-outline-variant">Pilih mesin yang Anda inginkan.</p>
                 </div>
             `;
             if (form) form.classList.add('hidden');
@@ -1074,8 +1074,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const cartBackdrop = document.getElementById('cart-drawer-backdrop');
-    const openCart = () => cartBackdrop?.classList.remove('hidden');
-    const closeCart = () => cartBackdrop?.classList.add('hidden');
+    const cartDrawer = document.getElementById('cart-drawer');
+    let cartOpen = false;
+
+    const openCart = () => {
+        if (!cartBackdrop || !cartDrawer) return;
+        cartOpen = true;
+        cartBackdrop.classList.remove('invisible', 'pointer-events-none', 'opacity-0');
+        requestAnimationFrame(() => {
+            cartDrawer.classList.remove('translate-x-full', 'opacity-90');
+        });
+    };
+
+    const closeCart = () => {
+        if (!cartBackdrop || !cartDrawer) return;
+        cartOpen = false;
+        cartBackdrop.classList.add('opacity-0', 'pointer-events-none', 'invisible');
+        cartDrawer.classList.add('translate-x-full', 'opacity-90');
+    };
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cartOpen) {
+            closeCart();
+        }
+    });
 
     document.getElementById('open-cart-btn')?.addEventListener('click', openCart);
     document.getElementById('hero-quick-rfq')?.addEventListener('click', () => {

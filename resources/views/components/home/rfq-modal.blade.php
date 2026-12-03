@@ -1,7 +1,8 @@
 <!-- SLIDE-OVER DRAWER: KERANJANG PERMINTAAN PENAWARAN (RFQ CART) -->
-<div id="cart-drawer-backdrop" class="fixed inset-0 z-50 bg-backdrop backdrop-blur-sm hidden">
+<div id="cart-drawer-backdrop"
+    class="fixed inset-0 z-50 bg-backdrop backdrop-blur-sm opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
     <div id="cart-drawer"
-        class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-surface dark:bg-cad-dark-card border-l border-outline-variant dark:border-cad-dark-line shadow-2xl flex flex-col">
+        class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-surface dark:bg-cad-dark-card border-l border-outline-variant dark:border-cad-dark-line shadow-2xl flex flex-col transform-gpu will-change-transform translate-x-full opacity-90 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
         <!-- Header Drawer -->
         <div class="p-5 border-b border-outline-variant/70 dark:border-cad-dark-line flex items-center justify-between">
             <div>
@@ -9,7 +10,7 @@
                 <h3 class="font-semibold text-lg text-on-surface dark:text-white">Keranjang Penawaran</h3>
             </div>
             <button id="close-cart-btn" type="button" aria-label="Tutup Keranjang"
-                class="p-2 rounded-lg border border-outline-variant dark:border-cad-dark-line hover:bg-elevation-2 dark:hover:bg-cad-dark-bg transition">
+                class="p-2 rounded-lg border border-outline-variant dark:border-cad-dark-line hover:bg-elevation-2 dark:hover:bg-cad-dark-bg hover:scale-105 active:scale-110 transition-all duration-200 ease-out">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
