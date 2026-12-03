@@ -74,7 +74,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-8">
                     @foreach ($heroPillars as $index => $pillarText)
                         <div data-reveal="up" data-reveal-delay="{{ $index * 90 }}"
-                            class="rounded-2xl bg-on-secondary-container/85 dark:bg-cad-dark-card/90 border border-primary-container/25 dark:border-cad-dark-line hover:border-inverse-primary/60 dark:hover:border-inverse-primary/50 px-5 py-5 sm:px-6 sm:py-6 lg:px-7 lg:py-8 text-center flex items-center justify-center shadow-2xl shadow-on-secondary-container/40 dark:shadow-black/50 backdrop-blur-md transition-colors duration-300">
+                            class="cursor-pointer rounded-2xl bg-on-secondary-container/85 dark:bg-cad-dark-card/90 border border-primary-container/25 dark:border-cad-dark-line hover:border-inverse-primary/60 dark:hover:border-inverse-primary/50 px-5 py-5 sm:px-6 sm:py-6 lg:px-7 lg:py-8 text-center flex items-center justify-center shadow-2xl shadow-on-secondary-container/40 dark:shadow-black/50 backdrop-blur-md transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                             <p class="text-xs sm:text-[13px] lg:text-sm text-on-primary/95 dark:text-inverse-on-surface/90 leading-relaxed font-normal">
                                 {{ $pillarText }}
                             </p>
@@ -225,7 +225,7 @@
                         <!-- Tombol Solusi Leasing (Desktop & Tablet di kolom kiri) -->
                         <div data-reveal="up" data-reveal-delay="150" data-emm-text-block class="hidden md:block">
                             <a href="{{ route('home') }}#pembiayaan"
-                                class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm lg:text-base font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-lg shadow-primary/30 transition-all duration-300">
+                                class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm lg:text-base font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-lg shadow-primary/30 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                                 <span>Solusi Leasing</span>
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -252,7 +252,7 @@
                     <!-- Tombol Solusi Leasing (Khusus Handphone di bawah daftar 01-03) -->
                     <div data-reveal="up" data-reveal-delay="200" data-emm-text-block class="md:hidden pt-2">
                         <a href="{{ route('home') }}#pembiayaan"
-                            class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary shadow-lg shadow-primary/30 transition-all duration-300">
+                            class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary shadow-lg shadow-primary/30 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                             <span>Solusi Leasing</span>
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />

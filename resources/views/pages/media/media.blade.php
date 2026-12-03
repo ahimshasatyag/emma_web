@@ -43,7 +43,7 @@
                     @foreach ($categories as $idx => $cat)
                         <button type="button"
                             data-media-filter="{{ $cat['slug'] }}"
-                            class="media-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition
+                            class="media-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200 ease-out hover:scale-105 active:scale-110
                                 {{ $idx === 0
                                     ? 'border-primary bg-primary text-on-primary shadow-sm'
                                     : 'border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary' }}">
@@ -105,7 +105,7 @@
                                 <!-- Tombol Lihat berita lainnya -> menuju halaman List Semua Media -->
                                 <div class="mt-5 pt-4 border-t border-primary/20 dark:border-cad-dark-line">
                                     <a href="{{ route('media.all') }}"
-                                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-primary/35 dark:border-inverse-primary/35 bg-surface dark:bg-cad-dark-card text-xs sm:text-sm font-semibold text-primary dark:text-inverse-primary hover:bg-primary hover:text-on-primary hover:border-primary dark:hover:bg-primary dark:hover:text-on-primary transition-all duration-200 shadow-sm">
+                                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-primary/35 dark:border-inverse-primary/35 bg-surface dark:bg-cad-dark-card text-xs sm:text-sm font-semibold text-primary dark:text-inverse-primary hover:bg-primary hover:text-on-primary hover:border-primary dark:hover:bg-primary dark:hover:text-on-primary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110 shadow-sm">
                                         <span>Lihat berita lainnya</span>
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />

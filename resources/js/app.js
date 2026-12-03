@@ -236,48 +236,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 4C. Modal Detail Produk
-    const modalProductImg = document.getElementById('modal-product-image');
-
+    // 4C. Navigasi ke Halaman Detail Produk (Modal Detail Produk sudah dihapus)
     function openMachineModal(machineId) {
         const machine = machines.find((m) => m.id === machineId);
         if (!machine) return;
-
-        currentModalMachineId = machine.id;
-        document.getElementById('modal-code').textContent = `${machine.code} // ${machine.brand}`;
-        document.getElementById('modal-title').textContent = machine.name;
-        document.getElementById('modal-desc').textContent = machine.shortDesc;
-
-        if (modalProductImg && machine.image) {
-            modalProductImg.src = `/${machine.image.replace(/^\/+/, '')}`;
-            modalProductImg.alt = machine.name;
-        }
-
-        document.getElementById('modal-badges').innerHTML = `
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border border-outline-variant dark:border-cad-dark-line text-on-surface dark:text-inverse-on-surface">${machine.categoryLabel}</span>
-            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border border-emerald-400/70 text-emerald-700 dark:text-emerald-300">ISO 9001:2015 READY</span>
-            ${machine.isPromo ? `<span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-notification/15 text-primary dark:text-inverse-primary">${machine.promoTag}</span>` : ''}
-        `;
-
-        document.getElementById('modal-specs').innerHTML = Object.entries(machine.specs || {})
-            .map(([k, v]) => `
-                <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
-                    <span class="text-outline dark:text-outline-variant">${k}</span>
-                    <span class="text-on-surface dark:text-inverse-on-surface font-medium text-right">${v}</span>
-                </div>
-            `)
-            .join('');
-
-        const backdrop = document.getElementById('product-modal-backdrop');
-        backdrop.classList.remove('hidden');
-        backdrop.classList.add('flex');
+        const slug = machine.slug || machine.id;
+        window.location.href = `/product/${machine.category}/${slug}`;
     }
 
     function closeMachineModal() {
-        const backdrop = document.getElementById('product-modal-backdrop');
-        if (!backdrop) return;
-        backdrop.classList.add('hidden');
-        backdrop.classList.remove('flex');
+        // Modal detail produk telah dihapus; detail dibuka di halaman /product/{category}/{slug}
     }
 
     // 4D. Keranjang Permintaan Penawaran (RFQ Cart)
@@ -348,8 +316,145 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast(`+ ${machine.code} ditambahkan ke Keranjang RFQ`, 'success');
     }
 
-    // Delegasi klik global untuk tombol machine modal, RFQ cart, & slide secondary action
+    // Delegasi klik global untuk tombol kembali, machine modal, RFQ cart, & slide secondary action
+    const pageMain = document.getElementById('page-main');
+    const pageBar = document.getElementById('page-transition-bar');
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let isNavigating = false;
+
+    const getScrollStorageKey = () => `ekamaju_scroll_${window.location.pathname}${window.location.search}`;
+
+    const saveCurrentScrollPosition = () => {
+        try {
+            sessionStorage.setItem(getScrollStorageKey(), String(Math.round(window.scrollY)));
+        } catch {
+            // Abaikan jika sessionStorage tidak tersedia
+        }
+    };
+
+    const restorePreviousScrollIfRequested = () => {
+        try {
+            if (sessionStorage.getItem('ekamaju_restore_scroll') !== '1') return;
+            sessionStorage.removeItem('ekamaju_restore_scroll');
+
+            const rawY = sessionStorage.getItem(getScrollStorageKey());
+            const savedY = rawY !== null ? Number(rawY) : NaN;
+            if (!Number.isFinite(savedY) || savedY <= 0) return;
+
+            const applyScroll = () => {
+                const html = document.documentElement;
+                const hadSmooth = html.classList.contains('scroll-smooth');
+                if (hadSmooth) html.classList.remove('scroll-smooth');
+                window.scrollTo(0, savedY);
+                if (hadSmooth) {
+                    requestAnimationFrame(() => html.classList.add('scroll-smooth'));
+                }
+            };
+
+            // Terapkan segera di balik skeleton screen & ulangi setelah layout/gambar selesai
+            applyScroll();
+            requestAnimationFrame(applyScroll);
+            setTimeout(applyScroll, 180);
+            window.addEventListener('load', applyScroll, { once: true });
+        } catch {
+            // Abaikan jika sessionStorage tidak tersedia
+        }
+    };
+
+    restorePreviousScrollIfRequested();
+    window.addEventListener('pagehide', saveCurrentScrollPosition);
+
+    const resetPageTransition = () => {
+        isNavigating = false;
+        pageMain?.classList.remove('page-leaving');
+        if (pageBar) {
+            pageBar.style.opacity = '0';
+            pageBar.style.width = '0%';
+        }
+    };
+
+    const navigateSmoothly = (action) => {
+        if (isNavigating) return;
+        isNavigating = true;
+        saveCurrentScrollPosition();
+
+        if (pageBar) {
+            pageBar.style.opacity = '1';
+            pageBar.style.width = '75%';
+        }
+
+        // Langsung berpindah agar hanya 1 skeleton screen milik halaman tujuan yang tampil
+        action();
+    };
+
+    // Reset state saat halaman dikembalikan dari bfcache (tombol Back/Forward browser)
+    window.addEventListener('pageshow', resetPageTransition);
+
     document.addEventListener('click', (e) => {
+        const backBtn = e.target.closest('[data-history-back]');
+        if (backBtn) {
+            e.preventDefault();
+            let targetUrl = backBtn.href;
+            try {
+                const hasSameOriginReferrer = Boolean(document.referrer)
+                    && new URL(document.referrer).origin === window.location.origin
+                    && document.referrer !== window.location.href;
+                if (hasSameOriginReferrer) {
+                    targetUrl = document.referrer;
+                }
+                sessionStorage.setItem('ekamaju_restore_scroll', '1');
+            } catch {
+                // Fallback ke href bawaan jika referrer tidak valid
+            }
+            if (targetUrl) {
+                navigateSmoothly(() => {
+                    window.location.href = targetUrl;
+                });
+            }
+            return;
+        }
+
+        // Smooth page transition untuk semua tautan internal antar-halaman
+        const anchor = e.target.closest('a[href]');
+        if (
+            anchor
+            && !e.defaultPrevented
+            && e.button === 0
+            && !e.metaKey
+            && !e.ctrlKey
+            && !e.shiftKey
+            && !e.altKey
+            && !anchor.hasAttribute('download')
+            && anchor.target !== '_blank'
+            && !anchor.hasAttribute('data-nav-filter')
+        ) {
+            const rawHref = anchor.getAttribute('href') || '';
+            if (
+                rawHref
+                && !rawHref.startsWith('#')
+                && !rawHref.startsWith('mailto:')
+                && !rawHref.startsWith('tel:')
+                && !rawHref.startsWith('javascript:')
+            ) {
+                try {
+                    const targetUrl = new URL(anchor.href, window.location.href);
+                    const sameOrigin = targetUrl.origin === window.location.origin;
+                    const samePageHash = targetUrl.pathname === window.location.pathname
+                        && targetUrl.search === window.location.search;
+
+                    if (sameOrigin && !samePageHash) {
+                        e.preventDefault();
+                        navigateSmoothly(() => {
+                            window.location.href = targetUrl.href;
+                        });
+                        return;
+                    }
+                } catch {
+                    // Abaikan jika URL tidak valid
+                }
+            }
+        }
+
         const openBtn = e.target.closest('[data-open-machine]');
         if (openBtn) {
             openMachineModal(openBtn.dataset.openMachine);

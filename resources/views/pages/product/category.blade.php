@@ -39,7 +39,7 @@
             <div class="flex flex-wrap items-center gap-2">
                 @foreach ($categoryGroups as $cat)
                     <a href="{{ route('product.category', $cat['slug']) }}"
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 ease-out hover:scale-105 active:scale-110
                             {{ $cat['slug'] === $currentCategory['slug']
                                 ? 'border-primary bg-primary text-on-primary shadow-sm'
                                 : 'border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-on-surface-variant dark:text-inverse-on-surface/80 hover:border-primary dark:hover:border-inverse-primary hover:text-primary dark:hover:text-inverse-primary' }}">
@@ -72,13 +72,13 @@
                         </svg>
                         <input id="product-cat-search" type="text" autocomplete="off"
                             placeholder="Cari tipe atau kode mesin..."
-                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition" />
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary focus:scale-[1.02] focus:shadow-md transition-all duration-200 ease-out" />
                     </div>
 
                     <!-- Dropdown Jenis Mesin (Sejajar Horizontal di Sebelah Search) -->
                     <div class="relative w-full sm:w-80">
                         <select id="product-cat-sub-select" aria-label="Pilih Jenis {{ $currentCategory['name'] }}"
-                            class="w-full appearance-none pl-4 pr-10 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm font-medium text-on-surface dark:text-white focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition cursor-pointer">
+                            class="w-full appearance-none pl-4 pr-10 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm font-medium text-on-surface dark:text-white hover:border-primary dark:hover:border-inverse-primary focus:outline-none focus:border-primary dark:focus:border-inverse-primary focus:scale-[1.02] focus:shadow-md transition-all duration-200 ease-out cursor-pointer">
                             <option value="all" {{ $activeSub === 'all' || $activeSub === '' ? 'selected' : '' }}>
                                 Semua ({{ count($machines) }})
                             </option>

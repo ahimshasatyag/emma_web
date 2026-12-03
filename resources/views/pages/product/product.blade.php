@@ -85,11 +85,11 @@
 
                 <div class="flex flex-wrap items-center gap-3 shrink-0">
                     <a href="{{ route('home') }}#katalog"
-                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-on-surface dark:text-white text-sm font-semibold hover:border-primary dark:hover:border-inverse-primary hover:text-primary dark:hover:text-inverse-primary transition">
+                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-on-surface dark:text-white text-sm font-semibold hover:border-primary dark:hover:border-inverse-primary hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                         Lihat Hot Products
                     </a>
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition">
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                         Hubungi Tim Penjualan
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />

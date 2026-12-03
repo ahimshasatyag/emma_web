@@ -66,52 +66,6 @@
     </div>
 </div>
 
-<!-- MODAL: DETAIL PRODUK -->
-<div id="product-modal-backdrop"
-    class="fixed inset-0 z-50 bg-backdrop backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card shadow-2xl">
-        <div class="px-5 py-4 border-b border-outline-variant/70 dark:border-cad-dark-line flex items-center justify-between sticky top-0 bg-surface/95 dark:bg-cad-dark-card/95 backdrop-blur z-10">
-            <div>
-                <div id="modal-code" class="font-mono text-xs text-primary dark:text-inverse-primary"></div>
-                <h3 id="modal-title" class="font-semibold text-base sm:text-lg text-on-surface dark:text-white"></h3>
-            </div>
-            <button id="close-product-modal" type="button" aria-label="Tutup Detail"
-                class="p-2 rounded-lg border border-outline-variant dark:border-cad-dark-line hover:bg-elevation-2 dark:hover:bg-cad-dark-bg transition">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
-        </div>
-
-        <div class="p-5 grid grid-cols-1 md:grid-cols-12 gap-6">
-            <!-- Foto Produk -->
-            <div class="md:col-span-6">
-                <div class="relative h-64 sm:h-72 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-white overflow-hidden p-4 flex items-center justify-center">
-                    <img id="modal-product-image" src="" alt=""
-                        class="max-h-full max-w-full object-contain" />
-                </div>
-            </div>
-
-            <!-- Spesifikasi Rinci -->
-            <div class="md:col-span-6 flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                    <div id="modal-badges" class="flex flex-wrap gap-2"></div>
-                    <p id="modal-desc" class="text-sm text-on-surface-variant dark:text-inverse-on-surface/80 leading-relaxed"></p>
-                    <div id="modal-specs"
-                        class="rounded-xl border border-outline-variant/70 dark:border-cad-dark-line divide-y divide-outline-variant/50 dark:divide-cad-dark-line text-xs font-mono">
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 pt-2">
-                    <button id="modal-add-rfq" type="button"
-                        class="flex-1 py-3 rounded-xl bg-primary text-on-primary font-semibold text-sm hover:bg-secondary transition">
-                        + Tambahkan ke Keranjang RFQ
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- MODAL: DISTRIBUTION INQUIRY FORM -->
 <div id="dist-modal-backdrop"
     class="fixed inset-0 z-50 bg-backdrop backdrop-blur-sm hidden items-center justify-center p-4">

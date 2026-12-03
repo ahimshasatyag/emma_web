@@ -2,7 +2,7 @@
 <div class="border-b border-outline-variant/60 dark:border-cad-dark-line bg-surface/95 dark:bg-cad-dark-card/95 backdrop-blur-md text-[11px] font-mono">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 sm:gap-4 dark:bg-white/95 dark:px-2.5 dark:py-1 dark:rounded-lg">
-            <a href="{{ route('home') }}#beranda" class="shrink-0 flex items-center">
+            <a href="{{ rtrim(route('home'), '/') }}" class="shrink-0 flex items-center">
                 <img src="{{ asset('images/logo-eka.png') }}" alt="PT. Eka Maju Mesinindo"
                     class="h-8 sm:h-9 w-auto object-contain" />
             </a>
@@ -14,12 +14,12 @@
         </div>
         <div class="flex items-center gap-3">
             <a href="tel:0216602665"
-                class="text-on-surface-variant dark:text-inverse-on-surface/80 hover:text-primary dark:hover:text-inverse-primary transition">
+                class="inline-block text-on-surface-variant dark:text-inverse-on-surface/80 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 ease-out active:scale-105">
                 (021) 6602665 / 6618255
             </a>
             <span class="hidden sm:inline text-outline-variant dark:text-cad-dark-line">|</span>
             <a href="mailto:sales-emm@ekamaju.co.id"
-                class="hidden sm:inline text-on-surface-variant dark:text-inverse-on-surface/80 hover:text-primary dark:hover:text-inverse-primary transition">
+                class="hidden sm:inline-block text-on-surface-variant dark:text-inverse-on-surface/80 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 ease-out active:scale-105">
                 sales-emm@ekamaju.co.id
             </a>
         </div>
@@ -31,7 +31,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="h-16 flex items-center justify-between gap-4">
             <!-- Brand Name -->
-            <a href="{{ route('home') }}#beranda" class="flex items-center group">
+            <a href="{{ rtrim(route('home'), '/') }}" class="flex items-center group transition-transform duration-200 ease-out active:scale-105">
                 <span class="font-semibold tracking-tight text-sm sm:text-base text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-inverse-primary transition">
                     EKA MAJU MESININDO
                 </span>
@@ -40,19 +40,19 @@
             <!-- Desktop Navigation -->
             <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-on-surface-variant dark:text-inverse-on-surface/80">
                 <a href="{{ route('company.profile') }}"
-                    class="px-3 py-2 rounded-lg {{ request()->routeIs('company.profile') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card hover:text-primary dark:hover:text-inverse-primary' }} transition">
+                    class="px-3 py-2 rounded-lg {{ request()->routeIs('company.profile') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card hover:text-primary dark:hover:text-inverse-primary' }} transition-all duration-200 ease-out hover:scale-105 active:scale-110">
                     Company
                 </a>
                 <a href="{{ route('product') }}"
-                    class="px-3 py-2 rounded-lg {{ request()->routeIs('product*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card hover:text-primary dark:hover:text-inverse-primary' }} transition">
+                    class="px-3 py-2 rounded-lg {{ request()->routeIs('product*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card hover:text-primary dark:hover:text-inverse-primary' }} transition-all duration-200 ease-out hover:scale-105 active:scale-110">
                     Product
                 </a>
                 <a href="{{ route('media') }}"
-                    class="px-3 py-2 rounded-lg {{ request()->routeIs('media*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card hover:text-primary dark:hover:text-inverse-primary' }} transition">
+                    class="px-3 py-2 rounded-lg {{ request()->routeIs('media*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card hover:text-primary dark:hover:text-inverse-primary' }} transition-all duration-200 ease-out hover:scale-105 active:scale-110">
                     Media
                 </a>
                 <a href="{{ route('contact') }}"
-                    class="px-3 py-2 rounded-lg {{ request()->routeIs('contact') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card hover:text-primary dark:hover:text-inverse-primary' }} transition">
+                    class="px-3 py-2 rounded-lg {{ request()->routeIs('contact') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card hover:text-primary dark:hover:text-inverse-primary' }} transition-all duration-200 ease-out hover:scale-105 active:scale-110">
                     Contact
                 </a>
             </nav>
@@ -78,64 +78,17 @@
                         </button>
                     </div>
 
-                    <!-- Live Search & Category Filter Panel -->
+                    <!-- Live Search Results Panel -->
                     <div id="nav-search-panel"
                         class="hidden absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card shadow-2xl overflow-hidden z-50">
-                        <!-- Quick Category Filter Chips -->
-                        <div class="p-3 border-b border-outline-variant/60 dark:border-cad-dark-line bg-elevation-1/70 dark:bg-cad-dark-bg/60">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-[10px] font-semibold uppercase tracking-wider text-outline dark:text-outline-variant">
-                                    Filter Kategori
-                                </span>
-                                <span id="nav-search-count" class="text-[10px] text-primary dark:text-inverse-primary font-medium">
-                                    0 unit
-                                </span>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5">
-                                <button type="button" data-nav-search-cat="all"
-                                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-primary bg-primary text-on-primary transition">
-                                    Semua
-                                </button>
-                                <button type="button" data-nav-search-cat="grafika"
-                                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary transition">
-                                    Grafika
-                                </button>
-                                <button type="button" data-nav-search-cat="pengemas"
-                                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary transition">
-                                    Pengemas
-                                </button>
-                                <button type="button" data-nav-search-cat="karton"
-                                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary transition">
-                                    Karton
-                                </button>
-                                <button type="button" data-nav-search-cat="plastik"
-                                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary transition">
-                                    Plastik
-                                </button>
-                                <button type="button" data-nav-search-cat="promo"
-                                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary transition">
-                                    Promo
-                                </button>
-                            </div>
-                        </div>
-
                         <!-- Live Results List -->
                         <div id="nav-search-results" class="max-h-72 overflow-y-auto divide-y divide-outline-variant/40 dark:divide-cad-dark-line"></div>
-
-                        <!-- Footer Action -->
-                        <div class="px-3 py-2.5 border-t border-outline-variant/60 dark:border-cad-dark-line bg-elevation-1/50 dark:bg-cad-dark-bg/50 flex items-center justify-between text-xs">
-                            <span class="text-[11px] text-outline dark:text-outline-variant">Tekan Enter ke katalog</span>
-                            <button id="nav-search-go-catalog" type="button"
-                                class="font-medium text-primary dark:text-inverse-primary hover:underline">
-                                Lihat di Katalog &rarr;
-                            </button>
-                        </div>
                     </div>
                 </div>
 
                 <!-- Mobile Search Trigger -->
                 <button id="mobile-search-btn" type="button" aria-label="Cari Mesin"
-                    class="md:hidden p-2.5 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary transition">
+                    class="md:hidden p-2.5 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary hover:scale-105 active:scale-110 transition-all duration-200 ease-out">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
@@ -144,7 +97,7 @@
 
                 <!-- Animated Theme Toggle (Light <-> Dark) -->
                 <button id="theme-toggle" type="button" aria-label="Ganti Tema Terang / Gelap" aria-pressed="false"
-                    class="relative p-2.5 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-amber-300 hover:border-primary dark:hover:border-inverse-primary active:scale-90 transition-all duration-300 overflow-hidden"
+                    class="relative p-2.5 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-amber-300 hover:border-primary dark:hover:border-inverse-primary hover:scale-105 active:scale-110 transition-all duration-200 ease-out overflow-hidden"
                     title="Ganti Mode Terang / Gelap">
                     <span class="relative block w-4 h-4">
                         <!-- Ikon Matahari (Berputar masuk saat Dark Mode) -->
@@ -167,7 +120,7 @@
 
                 <!-- Tombol Keranjang Penawaran (Icon Only + Badge) -->
                 <button id="open-cart-btn" type="button" aria-label="Keranjang RFQ" title="Keranjang RFQ"
-                    class="relative p-2.5 rounded-lg border border-primary dark:border-inverse-primary bg-primary dark:bg-primary/90 text-on-primary hover:bg-secondary dark:hover:bg-tertiary transition">
+                    class="relative p-2.5 rounded-lg border border-primary dark:border-inverse-primary bg-primary dark:bg-primary/90 text-on-primary hover:bg-secondary dark:hover:bg-tertiary hover:scale-105 active:scale-110 transition-all duration-200 ease-out">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
@@ -181,7 +134,7 @@
 
                 <!-- Mobile Hamburger -->
                 <button id="mobile-menu-btn" type="button" aria-label="Buka Menu"
-                    class="lg:hidden p-2.5 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface">
+                    class="lg:hidden p-2.5 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:scale-105 active:scale-110 transition-all duration-200 ease-out">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
                     </svg>
@@ -191,7 +144,7 @@
 
         <!-- Mobile Search Panel (Hanya tampil saat tombol ikon search diklik) -->
         <div id="mobile-search-panel"
-            class="hidden md:hidden pb-4 pt-3 border-t border-outline-variant/60 dark:border-cad-dark-line space-y-2.5 text-sm">
+            class="hidden md:hidden pb-4 pt-3 border-t border-outline-variant/60 dark:border-cad-dark-line text-sm">
             <div class="relative">
                 <svg class="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none"
                     viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -202,52 +155,26 @@
                     placeholder="Cari kode / nama mesin..."
                     class="w-full pl-9 pr-3 py-2 rounded-lg border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary" />
             </div>
-            <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-nav-search-cat="all"
-                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-primary bg-primary text-on-primary transition">
-                    Semua
-                </button>
-                <button type="button" data-nav-search-cat="grafika"
-                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface">
-                    Grafika
-                </button>
-                <button type="button" data-nav-search-cat="pengemas"
-                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface">
-                    Pengemas
-                </button>
-                <button type="button" data-nav-search-cat="karton"
-                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface">
-                    Karton
-                </button>
-                <button type="button" data-nav-search-cat="plastik"
-                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface">
-                    Plastik
-                </button>
-                <button type="button" data-nav-search-cat="promo"
-                    class="nav-search-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface">
-                    Promo
-                </button>
-            </div>
         </div>
 
-        <!-- Mobile Dropdown Menu (Khusus Navigasi Hamburger, tanpa Filter Search) -->
+        <!-- Mobile Dropdown Menu (Khusus Navigasi Hamburger, rata tengah) -->
         <div id="mobile-menu"
-            class="hidden lg:hidden pb-4 pt-2 border-t border-outline-variant/60 dark:border-cad-dark-line space-y-1 text-sm">
+            class="hidden lg:hidden pb-4 pt-2 border-t border-outline-variant/60 dark:border-cad-dark-line space-y-1 text-sm text-center">
             <a href="{{ route('company.profile') }}"
-                class="mobile-nav-link block px-3 py-2.5 rounded-lg {{ request()->routeIs('company.profile') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }}">
-                01 // Company
+                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-center {{ request()->routeIs('company.profile') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }} transition-all duration-200 ease-out active:scale-[1.03]">
+                Company
             </a>
             <a href="{{ route('product') }}"
-                class="mobile-nav-link block px-3 py-2.5 rounded-lg {{ request()->routeIs('product*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }}">
-                02 // Product
+                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-center {{ request()->routeIs('product*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }} transition-all duration-200 ease-out active:scale-[1.03]">
+                Product
             </a>
             <a href="{{ route('media') }}"
-                class="mobile-nav-link block px-3 py-2.5 rounded-lg {{ request()->routeIs('media*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }}">
-                03 // Media
+                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-center {{ request()->routeIs('media*') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }} transition-all duration-200 ease-out active:scale-[1.03]">
+                Media
             </a>
             <a href="{{ route('contact') }}"
-                class="mobile-nav-link block px-3 py-2.5 rounded-lg {{ request()->routeIs('contact') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }}">
-                04 // Contact
+                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-center {{ request()->routeIs('contact') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card' }} transition-all duration-200 ease-out active:scale-[1.03]">
+                Contact
             </a>
         </div>
     </div>

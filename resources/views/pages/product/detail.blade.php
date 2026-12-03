@@ -23,20 +23,13 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <a href="{{ route('product.category', $currentCategory['slug']) }}"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-xs font-medium text-on-surface dark:text-white hover:border-primary dark:hover:border-inverse-primary transition">
+                <a href="{{ route('product.category', $currentCategory['slug']) }}" data-history-back
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-xs font-semibold text-on-surface dark:text-white hover:border-primary dark:hover:border-inverse-primary hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
-                    Kembali ke {{ $currentCategory['name'] }}
+                    <span>Kembali</span>
                 </a>
-                <button id="copy-product-link-btn" type="button"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-xs font-medium text-on-surface-variant dark:text-outline-variant hover:border-primary hover:text-primary dark:hover:text-inverse-primary transition">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    <span id="copy-product-link-label">Salin Link</span>
-                </button>
             </div>
         </div>
     </div>
@@ -137,21 +130,14 @@
                     @endif
 
                     <!-- Tombol Aksi Utama -->
-                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                    <div class="pt-1">
                         <button type="button" data-add-rfq="{{ $machine['id'] }}"
-                            class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition">
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                             </svg>
                             + Tambah ke Keranjang RFQ
                         </button>
-                        <a href="{{ route('contact', ['kode' => $machine['code']]) }}"
-                            class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-primary dark:border-inverse-primary text-primary dark:text-inverse-primary text-sm font-semibold hover:bg-primary hover:text-on-primary transition">
-                            Minta Penawaran Resmi
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                            </svg>
-                        </a>
                     </div>
                 </div>
             </div>
@@ -205,8 +191,9 @@
                         </h2>
                     </div>
                     <a href="{{ route('product.category', $currentCategory['slug']) }}"
-                        class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary dark:text-inverse-primary hover:underline">
-                        Lihat Semua {{ $currentCategory['name'] }} &rarr;
+                        class="group relative inline-flex items-center gap-1.5 pb-1 text-sm font-semibold text-primary dark:text-inverse-primary after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-primary dark:after:bg-inverse-primary after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:ease-out">
+                        <span>Lihat Semua {{ $currentCategory['name'] }}</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
 

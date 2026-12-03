@@ -20,22 +20,22 @@
         </div>
     </div>
 
-    <!-- Navbar Skeleton -->
-    <div class="border-b border-outline-variant/60 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card">
+    <!-- Main Sticky Navbar Skeleton (4 Menu) -->
+    <div class="border-b border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <div class="h-5 w-40 sm:w-48 rounded-md skeleton-shimmer"></div>
-            <div class="hidden lg:flex items-center gap-4">
-                <div class="h-4 w-20 rounded-md skeleton-shimmer"></div>
-                <div class="h-4 w-24 rounded-md skeleton-shimmer"></div>
-                <div class="h-4 w-24 rounded-md skeleton-shimmer"></div>
-                <div class="h-4 w-16 rounded-md skeleton-shimmer"></div>
-                <div class="h-4 w-20 rounded-md skeleton-shimmer"></div>
+            <div class="h-5 w-40 sm:w-44 rounded-md skeleton-shimmer"></div>
+            <div class="hidden lg:flex items-center gap-2">
+                <div class="h-8 w-20 rounded-lg skeleton-shimmer"></div>
+                <div class="h-8 w-20 rounded-lg skeleton-shimmer"></div>
+                <div class="h-8 w-16 rounded-lg skeleton-shimmer"></div>
+                <div class="h-8 w-20 rounded-lg skeleton-shimmer"></div>
             </div>
             <div class="flex items-center gap-2">
-                <div class="hidden md:block h-9 w-44 rounded-xl skeleton-shimmer"></div>
-                <div class="h-9 w-9 rounded-xl skeleton-shimmer"></div>
-                <div class="h-9 w-9 rounded-xl skeleton-shimmer"></div>
-                <div class="lg:hidden h-9 w-9 rounded-xl skeleton-shimmer"></div>
+                <div class="hidden md:block h-9 w-40 xl:w-52 rounded-lg skeleton-shimmer"></div>
+                <div class="md:hidden h-9 w-9 rounded-lg skeleton-shimmer"></div>
+                <div class="h-9 w-9 rounded-lg skeleton-shimmer"></div>
+                <div class="h-9 w-9 rounded-lg skeleton-shimmer"></div>
+                <div class="lg:hidden h-9 w-9 rounded-lg skeleton-shimmer"></div>
             </div>
         </div>
     </div>

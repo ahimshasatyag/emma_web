@@ -71,11 +71,11 @@
     <!-- Tombol Aksi -->
     <div class="px-5 pb-5 pt-1 flex items-center gap-2">
         <a href="{{ $detailUrl }}"
-            class="flex-1 py-2.5 px-3 rounded-xl border border-outline-variant dark:border-cad-dark-line text-center text-xs font-mono font-medium text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary hover:text-primary dark:hover:text-inverse-primary transition">
+            class="flex-1 py-2.5 px-3 rounded-xl border border-outline-variant dark:border-cad-dark-line text-center text-xs font-mono font-medium text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
             Lihat Detail
         </a>
         <button type="button" data-add-rfq="{{ $machine['id'] }}"
-            class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary text-xs font-mono font-semibold hover:bg-secondary transition">
+            class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary text-xs font-mono font-semibold hover:bg-secondary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
             + Keranjang RFQ
         </button>
     </div>

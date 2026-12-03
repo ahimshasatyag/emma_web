@@ -8,7 +8,7 @@ use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/profil-perusahaan', [CompanyProfileController::class, 'index'])->name('company.profile');
+Route::get('/company', [CompanyProfileController::class, 'index'])->name('company.profile');
 Route::get('/product', [ProductController::class, 'index'])->name('product');
 Route::get('/product/{category}', [ProductController::class, 'category'])->name('product.category');
 Route::get('/product/{category}/{slug}', [ProductController::class, 'show'])->name('product.detail');

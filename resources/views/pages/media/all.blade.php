@@ -11,13 +11,6 @@
             <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
                 <!-- Kiri -->
                 <div data-reveal="up" class="md:col-span-6 py-10 sm:py-12 lg:py-14 md:pr-10 flex flex-col justify-center">
-                    <a href="{{ route('media') }}"
-                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-outline dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition mb-3 w-fit">
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                        <span>Kembali ke Media</span>
-                    </a>
                     <span class="text-xs font-bold uppercase tracking-widest text-primary dark:text-inverse-primary mb-2">
                         ARSIP NEWSROOM
                     </span>
@@ -53,7 +46,7 @@
                         @endphp
                         <button type="button"
                             data-media-all-filter="{{ $cat['slug'] }}"
-                            class="media-all-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition
+                            class="media-all-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-200 ease-out hover:scale-105 active:scale-110
                                 {{ $isActive
                                     ? 'border-primary bg-primary text-on-primary shadow-sm'
                                     : 'border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary' }}">
@@ -68,7 +61,7 @@
                         </svg>
                         <input id="media-all-search" type="text" autocomplete="off"
                             placeholder="Cari berita atau mesin..."
-                            class="w-full pl-10 pr-3.5 py-2 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition" />
+                            class="w-full pl-10 pr-3.5 py-2 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary focus:scale-[1.02] focus:shadow-md transition-all duration-200 ease-out" />
                     </div>
                 </div>
 

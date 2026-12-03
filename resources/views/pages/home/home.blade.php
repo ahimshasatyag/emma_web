@@ -23,22 +23,22 @@
             </div>
         </div>
 
-        <!-- Navbar Skeleton -->
-        <div class="border-b border-outline-variant/60 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card">
+        <!-- Main Sticky Navbar Skeleton (4 Menu) -->
+        <div class="border-b border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-                <div class="h-5 w-40 sm:w-48 rounded-md skeleton-shimmer"></div>
-                <div class="hidden lg:flex items-center gap-4">
-                    <div class="h-4 w-20 rounded-md skeleton-shimmer"></div>
-                    <div class="h-4 w-24 rounded-md skeleton-shimmer"></div>
-                    <div class="h-4 w-24 rounded-md skeleton-shimmer"></div>
-                    <div class="h-4 w-16 rounded-md skeleton-shimmer"></div>
-                    <div class="h-4 w-20 rounded-md skeleton-shimmer"></div>
+                <div class="h-5 w-40 sm:w-44 rounded-md skeleton-shimmer"></div>
+                <div class="hidden lg:flex items-center gap-2">
+                    <div class="h-8 w-20 rounded-lg skeleton-shimmer"></div>
+                    <div class="h-8 w-20 rounded-lg skeleton-shimmer"></div>
+                    <div class="h-8 w-16 rounded-lg skeleton-shimmer"></div>
+                    <div class="h-8 w-20 rounded-lg skeleton-shimmer"></div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <div class="hidden md:block h-9 w-44 rounded-xl skeleton-shimmer"></div>
-                    <div class="h-9 w-9 rounded-xl skeleton-shimmer"></div>
-                    <div class="h-9 w-9 rounded-xl skeleton-shimmer"></div>
-                    <div class="lg:hidden h-9 w-9 rounded-xl skeleton-shimmer"></div>
+                    <div class="hidden md:block h-9 w-40 xl:w-52 rounded-lg skeleton-shimmer"></div>
+                    <div class="md:hidden h-9 w-9 rounded-lg skeleton-shimmer"></div>
+                    <div class="h-9 w-9 rounded-lg skeleton-shimmer"></div>
+                    <div class="h-9 w-9 rounded-lg skeleton-shimmer"></div>
+                    <div class="lg:hidden h-9 w-9 rounded-lg skeleton-shimmer"></div>
                 </div>
             </div>
         </div>
@@ -253,7 +253,7 @@
                 <div id="category-filters" class="flex flex-wrap items-center gap-2">
                     @foreach ($categories as $idx => $cat)
                         <button data-cat="{{ $cat['slug'] }}" type="button"
-                            class="cat-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium border transition {{ $idx === 0 ? 'border-primary bg-primary text-on-primary' : ($cat['is_promo'] ? 'border-notification/60 bg-notification/10 text-primary dark:text-inverse-primary hover:border-primary' : 'border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary') }}">
+                            class="cat-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 ease-out hover:scale-105 active:scale-110 {{ $idx === 0 ? 'border-primary bg-primary text-on-primary' : ($cat['is_promo'] ? 'border-notification/60 bg-notification/10 text-primary dark:text-inverse-primary hover:border-primary' : 'border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary') }}">
                             {{ $cat['label'] }}
                         </button>
                     @endforeach
@@ -281,7 +281,7 @@
             <!-- Tombol Lihat Semua Produk (Menuju Halaman Product) -->
             <div data-reveal="up" class="mt-10 text-center">
                 <a href="{{ route('product') }}"
-                    class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200">
+                    class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                     <span>Lihat Semua Produk</span>
                     <svg class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -522,8 +522,8 @@
                 Temukan Produk Promosi.
             </p>
             <div class="mt-7">
-                <a href="#katalog" data-nav-filter="promo"
-                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-surface text-primary text-sm font-semibold shadow-md hover:bg-primary-container hover:text-on-primary-container transition">
+                <a href="{{ route('media') }}"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-surface text-primary text-sm font-semibold shadow-md hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                     <span>Temukan Produk Promosi</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
@@ -568,13 +568,13 @@
                 Contact us we would be happy to hear from you!
             </p>
             <div class="mt-7">
-                <button id="open-dist-btn" type="button"
-                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-secondary transition">
+                <a href="{{ route('contact') }}"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-secondary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                     <span>Distribution Inquiry</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                     </svg>
-                </button>
+                </a>
             </div>
         </div>
     </section>

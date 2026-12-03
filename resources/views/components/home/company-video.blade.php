@@ -19,14 +19,14 @@
 
                 <div class="pt-2 flex flex-wrap items-center gap-3">
                     <a href="{{ route('company.profile') }}"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs sm:text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition">
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs sm:text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                         <span>Profil Perusahaan</span>
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                         </svg>
                     </a>
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm font-semibold text-on-surface dark:text-white hover:border-primary dark:hover:border-inverse-primary transition">
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm font-semibold text-on-surface dark:text-white hover:border-primary dark:hover:border-inverse-primary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
                         <span>Hubungi Kami</span>
                     </a>
                 </div>

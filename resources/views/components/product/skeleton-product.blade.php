@@ -41,31 +41,47 @@
         </div>
     </div>
 
-    <!-- Full-Width Banner Header Skeleton -->
-    <div class="w-full min-h-[240px] sm:min-h-[300px] lg:min-h-[340px] flex items-center bg-surface dark:bg-cad-dark-card/60 border-b border-outline-variant/60 dark:border-cad-dark-line">
+    <!-- Full-Width Banner Header Skeleton (Sesuai Header Produk tanpa eyebrow) -->
+    <div class="w-full min-h-[240px] sm:min-h-[300px] lg:min-h-[340px] flex items-center bg-elevation-2/80 dark:bg-cad-dark-card/80 border-b border-outline-variant/60 dark:border-cad-dark-line">
         <div class="w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16">
-            <div class="max-w-3xl mx-auto flex flex-col items-center space-y-3">
-                <div class="h-3.5 w-36 rounded skeleton-shimmer"></div>
-                <div class="h-10 sm:h-12 w-60 sm:w-80 rounded-xl skeleton-shimmer"></div>
-                <div class="h-4 w-full max-w-xl rounded skeleton-shimmer"></div>
-                <div class="h-4 w-4/5 max-w-lg rounded skeleton-shimmer"></div>
+            <div class="max-w-3xl mx-auto flex flex-col items-center space-y-3.5">
+                <div class="h-10 sm:h-12 w-36 sm:w-48 rounded-xl skeleton-shimmer"></div>
+                <div class="h-4 w-full max-w-2xl rounded skeleton-shimmer"></div>
+                <div class="h-4 w-4/5 max-w-xl rounded skeleton-shimmer"></div>
             </div>
         </div>
     </div>
 
     <!-- 4-Column Category Grid Skeleton -->
-    <div class="bg-surface dark:bg-cad-dark-bg h-full">
+    <div class="bg-surface dark:bg-cad-dark-bg border-b border-outline-variant/60 dark:border-cad-dark-line">
         <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
                 @for ($col = 0; $col < 4; $col++)
                     <div class="rounded-2xl border border-outline-variant/50 dark:border-cad-dark-line overflow-hidden bg-surface dark:bg-cad-dark-card">
                         <div class="w-full aspect-square skeleton-shimmer"></div>
-                        <div class="px-4 py-3.5 flex items-center justify-between">
+                        <div class="px-4 py-3.5 flex items-center justify-between gap-2">
                             <div class="h-3.5 w-24 rounded skeleton-shimmer"></div>
                             <div class="h-3.5 w-20 rounded skeleton-shimmer"></div>
                         </div>
                     </div>
                 @endfor
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Konsultasi Skeleton -->
+    <div class="bg-background dark:bg-cad-dark-bg wireframe-grid h-full">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="rounded-2xl border border-outline-variant/60 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="flex-1 max-w-2xl space-y-2.5">
+                    <div class="h-3.5 w-44 rounded skeleton-shimmer"></div>
+                    <div class="h-7 w-4/5 rounded-lg skeleton-shimmer"></div>
+                    <div class="h-4 w-full rounded skeleton-shimmer"></div>
+                </div>
+                <div class="flex flex-wrap gap-3 shrink-0">
+                    <div class="h-11 w-40 rounded-xl skeleton-shimmer"></div>
+                    <div class="h-11 w-48 rounded-xl skeleton-shimmer"></div>
+                </div>
             </div>
         </div>
     </div>

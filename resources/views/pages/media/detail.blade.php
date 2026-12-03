@@ -15,28 +15,41 @@
     @endphp
 
     <!-- ===================================================================
+         BREADCRUMB & NAVIGATION BAR (MIRIP PRODUCT DETAIL: KEMBALI DI KANAN)
+    =================================================================== -->
+    <div class="bg-surface dark:bg-cad-dark-card border-b border-outline-variant/60 dark:border-cad-dark-line">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-outline dark:text-outline-variant">
+                <a href="{{ route('media') }}" class="hover:text-primary dark:hover:text-inverse-primary transition">
+                    Media
+                </a>
+                <span>/</span>
+                <a href="{{ route('media.all', ['kategori' => $article['category']]) }}" class="hover:text-primary dark:hover:text-inverse-primary transition">
+                    {{ $article['categoryLabel'] }}
+                </a>
+                <span>/</span>
+                <span class="font-semibold text-on-surface dark:text-white line-clamp-1 max-w-[200px] sm:max-w-xs">
+                    {{ $article['title'] }}
+                </span>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="{{ route('media') }}" data-history-back
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-xs font-semibold text-on-surface dark:text-white hover:border-primary dark:hover:border-inverse-primary hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>Kembali</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
          DETAIL MEDIA ARTICLE
     =================================================================== -->
     <article class="bg-surface dark:bg-cad-dark-bg">
         <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-20">
-            <!-- Navigasi Kembali -->
-            <div data-reveal="up" class="flex flex-wrap items-center justify-between gap-3 mb-7">
-                <a href="{{ route('media.all') }}"
-                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-outline dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                    </svg>
-                    <span>Semua Media &amp; Berita</span>
-                </a>
-
-                <button type="button" data-copy="{{ url()->current() }}"
-                    class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant/60 dark:border-cad-dark-line bg-elevation-1/70 dark:bg-cad-dark-card text-xs font-medium text-on-surface-variant dark:text-outline-variant hover:border-primary hover:text-primary dark:hover:border-inverse-primary dark:hover:text-inverse-primary transition">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    <span>Salin Link</span>
-                </button>
-            </div>
 
             <!-- Header Artikel -->
             <header data-reveal="up" class="space-y-4 mb-8 sm:mb-10">
@@ -97,20 +110,6 @@
                             </ul>
                         </div>
                     @endif
-
-                    <div class="pt-4 border-t border-outline-variant/50 dark:border-cad-dark-line space-y-2.5">
-                        <a href="{{ url($article['ctaUrl']) }}"
-                            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-on-primary text-xs sm:text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition">
-                            <span>{{ $article['ctaLabel'] }}</span>
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                            </svg>
-                        </a>
-                        <a href="{{ route('media') }}"
-                            class="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-xs sm:text-sm font-medium text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary transition">
-                            Kembali ke Media
-                        </a>
-                    </div>
                 </aside>
             </div>
         </div>
@@ -133,9 +132,9 @@
                     </div>
 
                     <a href="{{ route('media.all') }}"
-                        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary dark:text-inverse-primary hover:underline">
+                        class="group relative inline-flex items-center gap-1.5 pb-1 text-xs sm:text-sm font-semibold text-primary dark:text-inverse-primary after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-primary dark:after:bg-inverse-primary after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:ease-out">
                         <span>Lihat Semua Berita</span>
-                        <span>&rarr;</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
 

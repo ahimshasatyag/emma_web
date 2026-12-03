@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}" />
 
     <x-home.seo-meta
-        :title="$seo['title'] ?? 'PT. Eka Maju Mesinindo — Industrial Machinery'"
+        :title="$seo['title'] ?? 'Eka Maju Mesinindo'"
         :description="$seo['description'] ?? 'Distribusi mesin grafika, pengemasan, dus karton, dan plastik injeksi berstandar ISO 9001:2015 sejak 1982.'"
     />
 
@@ -28,6 +28,11 @@
 </head>
 
 <body class="font-sans antialiased bg-background text-text dark:bg-cad-dark-bg dark:text-inverse-on-surface overflow-x-clip transition-colors duration-300 wireframe-grid">
+    <!-- Top Progress Bar untuk Transisi Pindah Halaman -->
+    <div id="page-transition-bar" aria-hidden="true"
+        class="fixed top-0 left-0 z-[200] h-[3px] w-0 bg-gradient-to-r from-primary via-notification to-primary opacity-0 pointer-events-none transition-[width,opacity] duration-300 ease-out">
+    </div>
+
     @include('welcome')
 
     <!-- Toast Notification Container -->
@@ -37,7 +42,7 @@
 
     <x-navbar />
 
-    <main>
+    <main id="page-main">
         @yield('content')
     </main>
 

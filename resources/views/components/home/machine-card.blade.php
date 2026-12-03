@@ -3,6 +3,7 @@
 @php
     $specEntries = array_slice($machine['specs'] ?? [], 0, 2, true);
     $category = $machine['category'] ?? 'karton';
+    $detailUrl = route('product.detail', [$category, $machine['slug'] ?? $machine['id']]);
 @endphp
 
 <article
@@ -31,7 +32,7 @@
         </div>
 
         <!-- Preview Gambar Produk (fallback ke Blueprint SVG jika belum ada foto) -->
-        <div class="px-4 py-4 bg-white border-b border-outline-variant/60 dark:border-cad-dark-line relative overflow-hidden">
+        <a href="{{ $detailUrl }}" class="block px-4 py-4 bg-white border-b border-outline-variant/60 dark:border-cad-dark-line relative overflow-hidden">
             <img src="{{ asset('images/hotsale.png') }}" alt="Hot Sale"
                 class="absolute top-2 left-2 z-10 w-14 h-14 object-contain pointer-events-none select-none drop-shadow-sm" />
             @if (!empty($machine['image']))
@@ -46,12 +47,14 @@
             <span class="absolute bottom-2 right-3 text-[10px] font-medium uppercase px-2 py-0.5 rounded bg-surface/90 text-outline border border-outline-variant/50">
                 {{ $machine['categoryLabel'] }}
             </span>
-        </div>
+        </a>
 
         <!-- Deskripsi & 2 Spesifikasi Kunci -->
         <div class="p-5 space-y-3">
             <h3 class="font-semibold text-base text-on-surface dark:text-white leading-snug group-hover:text-primary dark:group-hover:text-inverse-primary transition">
-                {{ $machine['name'] }}
+                <a href="{{ $detailUrl }}" class="hover:underline">
+                    {{ $machine['name'] }}
+                </a>
             </h3>
             <p class="text-xs text-on-surface-variant dark:text-outline-variant leading-relaxed line-clamp-2">
                 {{ $machine['shortDesc'] }}
@@ -69,12 +72,12 @@
 
     <!-- Tombol Aksi -->
     <div class="px-5 pb-5 pt-1 flex items-center gap-2">
-        <button type="button" data-open-machine="{{ $machine['id'] }}"
-            class="flex-1 py-2.5 px-3 rounded-xl border border-outline-variant dark:border-cad-dark-line text-xs font-mono font-medium text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary transition">
+        <a href="{{ $detailUrl }}"
+            class="flex-1 py-2.5 px-3 rounded-xl border border-outline-variant dark:border-cad-dark-line text-center text-xs font-mono font-medium text-on-surface dark:text-inverse-on-surface hover:border-primary dark:hover:border-inverse-primary hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
             Lihat Detail
-        </button>
+        </a>
         <button type="button" data-add-rfq="{{ $machine['id'] }}"
-            class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary text-xs font-mono font-semibold hover:bg-secondary transition">
+            class="flex-1 py-2.5 px-3 rounded-xl bg-primary text-on-primary text-xs font-mono font-semibold hover:bg-secondary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
             + Keranjang RFQ
         </button>
     </div>
