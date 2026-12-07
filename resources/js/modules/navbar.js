@@ -9,6 +9,8 @@ export function initNavbar({ machines = [], onSearchChange = null } = {}) {
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileSearchPanel = document.getElementById('mobile-search-panel');
     const mobileSearchInput = document.getElementById('mobile-search-input');
+    const mobileSearchClear = document.getElementById('mobile-search-clear');
+    const mobileSearchResults = document.getElementById('mobile-search-results');
     const mobileSearchBtn = document.getElementById('mobile-search-btn');
 
     const navSearchWrapper = document.getElementById('nav-search-wrapper');
@@ -52,7 +54,8 @@ export function initNavbar({ machines = [], onSearchChange = null } = {}) {
     };
 
     const renderNavSearchResults = () => {
-        if (!navSearchResults) return;
+        const targets = [navSearchResults, mobileSearchResults].filter(Boolean);
+        if (!targets.length) return;
         const query = searchQuery.trim().toLowerCase();
 
         const matched = machines.filter((m) => {
@@ -60,36 +63,37 @@ export function initNavbar({ machines = [], onSearchChange = null } = {}) {
             return !query || haystack.includes(query);
         });
 
-        if (matched.length === 0) {
-            navSearchResults.innerHTML = `
+        const html = matched.length === 0
+            ? `
                 <div class="p-4 text-center text-xs text-outline dark:text-outline-variant">
                     Tidak ada mesin yang cocok dengan pencarian Anda.
                 </div>
-            `;
-            return;
-        }
+            `
+            : matched
+                .slice(0, 6)
+                .map((m) => {
+                    const detailHref = `/product/${m.category}/${m.slug || m.id}`;
+                    return `
+                        <div class="px-3 py-2.5 hover:bg-elevation-1 dark:hover:bg-cad-dark-bg/70 flex items-center justify-between gap-2 transition">
+                            <a href="${detailHref}" class="min-w-0 flex-1 text-left">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[11px] font-semibold text-primary dark:text-inverse-primary">${m.code}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-elevation-2 dark:bg-cad-dark-bg text-on-surface-variant dark:text-outline-variant">${m.categoryLabel}</span>
+                                </div>
+                                <div class="text-xs font-medium text-on-surface dark:text-white truncate mt-0.5">${m.name}</div>
+                            </a>
+                            <button type="button" data-add-rfq="${m.id}"
+                                class="shrink-0 px-2 py-1 rounded-lg bg-primary text-on-primary text-[10px] font-semibold hover:bg-secondary transition">
+                                + RFQ
+                            </button>
+                        </div>
+                    `;
+                })
+                .join('');
 
-        navSearchResults.innerHTML = matched
-            .slice(0, 6)
-            .map((m) => {
-                const detailHref = `/product/${m.category}/${m.slug || m.id}`;
-                return `
-                    <div class="px-3 py-2.5 hover:bg-elevation-1 dark:hover:bg-cad-dark-bg/70 flex items-center justify-between gap-2 transition">
-                        <a href="${detailHref}" class="min-w-0 flex-1 text-left">
-                            <div class="flex items-center gap-1.5">
-                                <span class="text-[11px] font-semibold text-primary dark:text-inverse-primary">${m.code}</span>
-                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-elevation-2 dark:bg-cad-dark-bg text-on-surface-variant dark:text-outline-variant">${m.categoryLabel}</span>
-                            </div>
-                            <div class="text-xs font-medium text-on-surface dark:text-white truncate mt-0.5">${m.name}</div>
-                        </a>
-                        <button type="button" data-add-rfq="${m.id}"
-                            class="shrink-0 px-2 py-1 rounded-lg bg-primary text-on-primary text-[10px] font-semibold hover:bg-secondary transition">
-                            + RFQ
-                        </button>
-                    </div>
-                `;
-            })
-            .join('');
+        targets.forEach((el) => {
+            el.innerHTML = html;
+        });
     };
 
     const syncSearchValue = (value, source) => {
@@ -97,6 +101,7 @@ export function initNavbar({ machines = [], onSearchChange = null } = {}) {
         if (navSearchInput && source !== navSearchInput) navSearchInput.value = value;
         if (mobileSearchInput && source !== mobileSearchInput) mobileSearchInput.value = value;
         if (navSearchClear) navSearchClear.classList.toggle('hidden', value.length === 0);
+        if (mobileSearchClear) mobileSearchClear.classList.toggle('hidden', value.length === 0);
         if (typeof onSearchChange === 'function') onSearchChange(value);
         renderNavSearchResults();
     };
@@ -116,10 +121,16 @@ export function initNavbar({ machines = [], onSearchChange = null } = {}) {
         e.stopPropagation();
         setMobileMenuOpen(false);
         const nextOpen = !mobileSearchOpen;
+        if (nextOpen) renderNavSearchResults();
         setMobileSearchOpen(nextOpen);
         if (nextOpen) {
             setTimeout(() => mobileSearchInput?.focus(), 80);
         }
+    });
+
+    mobileSearchClear?.addEventListener('click', () => {
+        syncSearchValue('', null);
+        mobileSearchInput?.focus();
     });
 
     mobileSearchInput?.addEventListener('input', (e) => {

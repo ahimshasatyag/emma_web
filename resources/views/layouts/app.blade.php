@@ -50,6 +50,25 @@
 
     <x-rfq-modal />
 
+    @php
+        $globalSearchMachines = array_map(
+            fn (array $m): array => [
+                'id' => $m['id'],
+                'slug' => $m['slug'] ?? $m['id'],
+                'code' => $m['code'],
+                'name' => $m['name'],
+                'brand' => $m['brand'] ?? '',
+                'category' => $m['category'],
+                'categoryLabel' => $m['categoryLabel'] ?? '',
+                'shortDesc' => $m['shortDesc'] ?? '',
+            ],
+            app(\App\Services\MachineCatalogService::class)->allMachines(),
+        );
+    @endphp
+    <script>
+        window.__EKAMAJU_SEARCH_MACHINES__ = @json($globalSearchMachines);
+    </script>
+
     @stack('scripts')
 </body>
 

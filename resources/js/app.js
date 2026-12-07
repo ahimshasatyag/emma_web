@@ -15,7 +15,12 @@ import { initContactPage } from './modules/contact';
 
 document.addEventListener('DOMContentLoaded', () => {
     const serverData = window.__EKAMAJU_DATA__ || {};
-    const machines = Array.isArray(serverData.machines) ? serverData.machines : [];
+    const searchMachines = Array.isArray(window.__EKAMAJU_SEARCH_MACHINES__)
+        ? window.__EKAMAJU_SEARCH_MACHINES__
+        : (Array.isArray(serverData.machines) ? serverData.machines : []);
+    const machines = Array.isArray(serverData.machines) && serverData.machines.length
+        ? serverData.machines
+        : searchMachines;
 
     // Core UI & Global Navigation
     initPageSkeleton();
@@ -24,11 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initCopyButtons();
     initScrollReveal();
 
-    // Global Cart & Navbar
-    initCart(machines);
+    // Global Cart & Navbar (memakai seluruh katalog mesin di semua halaman)
+    initCart(searchMachines.length ? searchMachines : machines);
     let homeApi = null;
     const navbarApi = initNavbar({
-        machines,
+        machines: searchMachines,
         onSearchChange: (q) => homeApi?.setSearchQuery(q),
     });
 

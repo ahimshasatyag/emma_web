@@ -147,15 +147,25 @@
         <!-- Mobile Floating Search Panel (Melayang di atas konten saat tombol ikon search diklik) -->
         <div id="mobile-search-panel"
             class="md:hidden absolute inset-x-4 top-full mt-2 z-50 rounded-2xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface/95 dark:bg-cad-dark-card/95 backdrop-blur-xl shadow-2xl shadow-on-surface/15 dark:shadow-black/50 p-3 text-sm origin-top opacity-0 invisible -translate-y-2 scale-95 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
-            <div class="relative">
-                <svg class="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none"
+            <div class="relative flex items-center">
+                <svg class="w-4 h-4 text-outline absolute left-3 pointer-events-none" fill="none"
                     viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
                 </svg>
                 <input id="mobile-search-input" type="text" autocomplete="off"
                     placeholder="Cari kode / nama mesin..."
-                    class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition" />
+                    class="w-full pl-9 pr-8 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition" />
+                <button id="mobile-search-clear" type="button" aria-label="Hapus pencarian"
+                    class="hidden absolute right-2.5 p-0.5 text-outline hover:text-primary transition">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Live Results List (Mobile) -->
+            <div id="mobile-search-results"
+                class="mt-2.5 max-h-64 overflow-y-auto divide-y divide-outline-variant/40 dark:divide-cad-dark-line rounded-xl border border-outline-variant/50 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg">
             </div>
         </div>
 
