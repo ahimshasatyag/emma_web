@@ -118,14 +118,15 @@ return [
     ],
 
     'media' => [
-        'eyebrow' => 'NEWSROOM & PEMBARUAN',
+        'eyebrow' => 'RUANG BERITA & PEMBARUAN',
+        'eyebrow_short' => 'BERITA & INFORMASI',
         'title' => 'Media & Berita',
         'subtitle' => 'Ikuti kabar terbaru seputar jadwal Pameran, pembaruan Mesin, serta Informasi perusahaan untuk pelanggan kami di seluruh Indonesia.',
         'showing_info' => 'Menampilkan :count informasi',
         'more_news' => 'Lihat berita lainnya',
         'empty_title' => 'Belum ada informasi pada kategori ini',
         'empty_desc' => 'Pilih kategori lain untuk melihat berita pameran, mesin, atau informasi.',
-        'all_eyebrow' => 'ARSIP NEWSROOM',
+        'all_eyebrow' => 'ARSIP BERITA',
         'all_title' => 'Semua Media',
         'all_subtitle' => 'Jelajahi daftar lengkap berita Pameran, pembaruan Mesin, dan Informasi resmi dari PT. Eka Maju Mesinindo.',
         'search_placeholder' => 'Cari berita atau mesin...',

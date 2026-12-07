@@ -252,12 +252,29 @@ class MachineCatalogService
             }
         }
 
-        return array_map(function (array $m) use ($catNames, $subNames): array {
+        $enPack = trans('machines');
+        $enItems = is_array($enPack['items'] ?? null) ? $enPack['items'] : [];
+        $enSpecKeys = is_array($enPack['spec_keys'] ?? null) ? $enPack['spec_keys'] : [];
+
+        return array_map(function (array $m) use ($catNames, $subNames, $enItems, $enSpecKeys): array {
             if (isset($catNames[$m['category']])) {
                 $m['categoryLabel'] = $catNames[$m['category']];
             }
             if (! empty($m['subcategory']) && isset($subNames[$m['subcategory']])) {
                 $m['subcategoryLabel'] = $subNames[$m['subcategory']];
+            }
+            if (isset($enItems[$m['id']])) {
+                $m = array_merge($m, $enItems[$m['id']]);
+            }
+            if (! empty($m['specs']) && is_array($m['specs'])) {
+                $translatedSpecs = [];
+                foreach ($m['specs'] as $k => $v) {
+                    $newKey = $enSpecKeys[$k] ?? $k;
+                    $translatedSpecs[$newKey] = is_string($v)
+                        ? str_replace(['lbr/jam', 'pcs/menit', 'm/menit', 'botol/jam', 'siklus/menit', 'Tersedia'], ['sheets/hr', 'pcs/min', 'm/min', 'bottles/hr', 'cycles/min', 'Available'], $v)
+                        : $v;
+                }
+                $m['specs'] = $translatedSpecs;
             }
 
             return $m;

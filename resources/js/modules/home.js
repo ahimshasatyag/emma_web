@@ -127,9 +127,16 @@ function initCatalogFilter(onResetExternalSearch) {
         });
 
         if (countEl) {
-            countEl.textContent = matchedCount > visibleCount
-                ? `MENAMPILKAN ${visibleCount} DARI ${matchedCount} UNIT`
-                : `MENAMPILKAN ${visibleCount} UNIT`;
+            const isEn = window.__EKAMAJU_I18N__?.locale === 'en';
+            if (isEn) {
+                countEl.textContent = matchedCount > visibleCount
+                    ? `SHOWING ${visibleCount} OF ${matchedCount} UNITS`
+                    : `SHOWING ${visibleCount} UNITS`;
+            } else {
+                countEl.textContent = matchedCount > visibleCount
+                    ? `MENAMPILKAN ${visibleCount} DARI ${matchedCount} UNIT`
+                    : `MENAMPILKAN ${visibleCount} UNIT`;
+            }
         }
         if (emptyState) {
             emptyState.classList.toggle('hidden', matchedCount > 0);

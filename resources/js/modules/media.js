@@ -87,10 +87,15 @@ export function initMediaPage() {
         `;
     };
 
+    const isEn = window.__EKAMAJU_I18N__?.locale === 'en';
     const applyMediaFilter = (slug) => {
         const matched = slug === 'all' ? articles : articles.filter((a) => a.category === slug);
 
-        if (countLabel) countLabel.textContent = `Menampilkan ${matched.length} informasi`;
+        if (countLabel) {
+            countLabel.textContent = isEn
+                ? `Showing ${matched.length} articles`
+                : `Menampilkan ${matched.length} informasi`;
+        }
 
         if (matched.length === 0) {
             featuredLayout?.classList.add('hidden');
@@ -155,6 +160,7 @@ export function initMediaAllPage() {
     const countEl = document.getElementById('media-all-count');
     const resetBtn = document.getElementById('media-all-reset');
 
+    const isEn = window.__EKAMAJU_I18N__?.locale === 'en';
     const perPage = Math.max(1, Number(allGrid.dataset.perPage || 6));
     let activeSlug = 'all';
     let query = '';
@@ -186,9 +192,13 @@ export function initMediaAllPage() {
         const activeBtn = 'border-primary bg-primary text-on-primary shadow-sm';
 
         const tokens = buildPageTokens(currentPage, totalPages);
+        const lblFirst = isEn ? 'First Page' : 'Halaman Pertama';
+        const lblPrev = isEn ? 'Previous Page' : 'Halaman Sebelumnya';
+        const lblNext = isEn ? 'Next Page' : 'Halaman Berikutnya';
+        const lblLast = isEn ? 'Last Page' : 'Halaman Terakhir';
         const parts = [
-            `<button type="button" data-page="1" ${isFirst ? 'disabled' : ''} aria-label="Halaman Pertama" title="Halaman Pertama" class="${baseBtn} ${isFirst ? disabledBtn : idleBtn}">&laquo;</button>`,
-            `<button type="button" data-page="${Math.max(1, currentPage - 1)}" ${isFirst ? 'disabled' : ''} aria-label="Halaman Sebelumnya" title="Halaman Sebelumnya" class="${baseBtn} ${isFirst ? disabledBtn : idleBtn}">&lsaquo;</button>`,
+            `<button type="button" data-page="1" ${isFirst ? 'disabled' : ''} aria-label="${lblFirst}" title="${lblFirst}" class="${baseBtn} ${isFirst ? disabledBtn : idleBtn}">&laquo;</button>`,
+            `<button type="button" data-page="${Math.max(1, currentPage - 1)}" ${isFirst ? 'disabled' : ''} aria-label="${lblPrev}" title="${lblPrev}" class="${baseBtn} ${isFirst ? disabledBtn : idleBtn}">&lsaquo;</button>`,
         ];
 
         tokens.forEach((tok) => {
@@ -201,8 +211,8 @@ export function initMediaAllPage() {
         });
 
         parts.push(
-            `<button type="button" data-page="${Math.min(totalPages, currentPage + 1)}" ${isLast ? 'disabled' : ''} aria-label="Halaman Berikutnya" title="Halaman Berikutnya" class="${baseBtn} ${isLast ? disabledBtn : idleBtn}">&rsaquo;</button>`,
-            `<button type="button" data-page="${totalPages}" ${isLast ? 'disabled' : ''} aria-label="Halaman Terakhir" title="Halaman Terakhir" class="${baseBtn} ${isLast ? disabledBtn : idleBtn}">&raquo;</button>`,
+            `<button type="button" data-page="${Math.min(totalPages, currentPage + 1)}" ${isLast ? 'disabled' : ''} aria-label="${lblNext}" title="${lblNext}" class="${baseBtn} ${isLast ? disabledBtn : idleBtn}">&rsaquo;</button>`,
+            `<button type="button" data-page="${totalPages}" ${isLast ? 'disabled' : ''} aria-label="${lblLast}" title="${lblLast}" class="${baseBtn} ${isLast ? disabledBtn : idleBtn}">&raquo;</button>`,
         );
 
         paginationNav.innerHTML = parts.join('');
@@ -237,9 +247,15 @@ export function initMediaAllPage() {
         });
 
         if (countEl) {
-            countEl.textContent = totalItems === 0
-                ? 'Menampilkan 0 informasi'
-                : `Menampilkan ${startIdx + 1}–${Math.min(totalItems, endIdx)} dari ${totalItems} informasi`;
+            if (isEn) {
+                countEl.textContent = totalItems === 0
+                    ? 'Showing 0 articles'
+                    : `Showing ${startIdx + 1}–${Math.min(totalItems, endIdx)} of ${totalItems} articles`;
+            } else {
+                countEl.textContent = totalItems === 0
+                    ? 'Menampilkan 0 informasi'
+                    : `Menampilkan ${startIdx + 1}–${Math.min(totalItems, endIdx)} dari ${totalItems} informasi`;
+            }
         }
         if (emptyBox) emptyBox.classList.toggle('hidden', totalItems > 0);
 

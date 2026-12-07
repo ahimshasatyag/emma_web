@@ -124,7 +124,7 @@
                 <div data-reveal="up" class="flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <span class="text-[11px] font-bold uppercase tracking-widest text-primary dark:text-inverse-primary">
-                            NEWSROOM
+                            {{ __('pages.media.eyebrow_short') }}
                         </span>
                         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-on-surface dark:text-white mt-1">
                             {{ __('pages.media.other_news') }}

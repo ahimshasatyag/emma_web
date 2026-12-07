@@ -1,0 +1,208 @@
+<?php
+
+return [
+    'allprint-indonesia-2026' => [
+        'date' => 'October 18, 2026',
+        'readTime' => '3 min read',
+        'meta' => 'JIExpo Kemayoran, Jakarta',
+        'title' => 'PT. Eka Maju Mesinindo Exhibits at AllPrint & AllPack Indonesia',
+        'excerpt' => 'Visit our booth to watch live demonstrations of automatic die-cutting machines, folder gluers, and consult directly with our technical team.',
+        'highlights' => [
+            'Live demo of high-speed automatic die-cutting & folder gluer units',
+            'On-site trial with your carton and packaging material samples',
+            'Production line efficiency consultation & leasing solution simulation',
+        ],
+        'content' => [
+            'PT. Eka Maju Mesinindo is once again participating in Indonesia’s largest printing and packaging exhibition at JIExpo Kemayoran, Jakarta. On this occasion, we showcase live operational units from our high-speed graphic, carton box, and packaging machinery lines.',
+            'Visitors and clients can observe real machine performance, bring production material samples for brief trials, and discuss production line efficiency and financing options directly with our sales team and senior technicians.',
+            'We invite all industry partners across Indonesia to visit the PT. Eka Maju Mesinindo booth and enjoy special promotional offers throughout the exhibition period.',
+        ],
+    ],
+    'mesin-baru-aem-1080q' => [
+        'date' => 'November 05, 2026',
+        'readTime' => '4 min read',
+        'meta' => 'Graphic & Carton Division',
+        'title' => 'New Release: Automatic Die Cutting With Waste Clearance AEM-1080Q',
+        'excerpt' => 'The latest generation high-speed automatic die-cutting machine with integrated waste stripping to boost precision and packaging factory output.',
+        'highlights' => [
+            'High-precision servo registration system for folding cartons',
+            'Integrated automatic waste clearance (stripping) mechanism',
+            'Backed by official warranty & spare parts stock in Jakarta & East Java',
+        ],
+        'content' => [
+            'Addressing the folding carton industry’s demand for high speed and minimal downtime, PT. Eka Maju Mesinindo introduces the latest AEM-1080Q Automatic Die Cutting With Waste Clearance.',
+            'Equipped with a high-precision servo registration system, integrated automatic waste stripping, and an intuitive touchscreen control panel, this machine significantly reduces job setup time.',
+            'Every unit purchase includes on-site installation, operator training at the customer’s factory, and full support from our certified technicians in Jakarta and East Java.',
+        ],
+    ],
+    'ekspansi-gudang-sirie-sidoarjo' => [
+        'date' => 'September 22, 2026',
+        'readTime' => '3 min read',
+        'meta' => 'National Customer Service',
+        'title' => 'Optimizing After-Sales Service & East Java Branch Warehouse at SIRIE Sidoarjo',
+        'excerpt' => 'Accelerating spare parts delivery and technician response times for manufacturing clients in East Java and Eastern Indonesia.',
+        'highlights' => [
+            'Strategic location at SIRIE Warehouse Estate No. F8, Sidoarjo',
+            'Faster spare parts dispatch for East Java & Eastern Indonesia',
+            'Consistent ISO 9001:2015 quality management standards nationwide',
+        ],
+        'content' => [
+            'As part of our service commitment since 1982 under ISO 9001:2015 quality management standards, PT. Eka Maju Mesinindo continues to strengthen its branch office and warehouse facilities at SIRIE Industrial Warehouse, Sidoarjo, East Java.',
+            'Combined with our 5,000 sqm main warehouse in Jakarta and authorized national agents, customers benefit from faster technician response times, ready-to-ship machine stock, and guaranteed genuine spare parts.',
+            'Customers in East Java can also reach our Technical Support WhatsApp channels directly to schedule technician visits or preventive maintenance consultations.',
+        ],
+    ],
+    'mesin-baru-plastik-injeksi-servo' => [
+        'date' => 'November 12, 2026',
+        'readTime' => '4 min read',
+        'meta' => 'Plastic Machinery Division',
+        'title' => 'Introducing Energy-Saving Servo-Driven Plastic Injection Molding Series',
+        'excerpt' => 'Advanced servo pump technology that helps plastic factories cut electricity consumption by up to 40% with superior molding cycle stability.',
+        'highlights' => [
+            'Up to 40% electricity savings compared to conventional hydraulic systems',
+            'High pressure stability & cycle precision for industrial plastic parts',
+            'Compatible with take-out robots and factory auxiliary equipment',
+        ],
+        'content' => [
+            'Energy efficiency is a critical factor in modern plastic manufacturing. PT. Eka Maju Mesinindo now offers the latest plastic injection molding series powered by high-precision servo motors.',
+            'In addition to significantly lowering power consumption compared to conventional hydraulics, this series features quieter operation, rapid pressure response, and seamless integration with take-out robots and auxiliary equipment.',
+            'Our consultation team is ready to help calculate clamping tonnage and mold specifications so your machinery investment aligns with factory production targets.',
+        ],
+    ],
+    'penghargaan-partner-distribusi-eksklusif' => [
+        'date' => 'August 03, 2026',
+        'readTime' => '3 min read',
+        'meta' => 'Global Partnerships',
+        'title' => 'Exclusive Distributor Recognition from International Manufacturing Partners',
+        'excerpt' => 'PT. Eka Maju Mesinindo once again receives recognition as a top official distribution partner for the Indonesian market from leading machinery manufacturers.',
+        'highlights' => [
+            'Over 30,000 successful machinery installations across Indonesia',
+            'Official principal network from China, Hong Kong, Taiwan, and India',
+            'Guaranteed genuine units & factory-standard operator training',
+        ],
+        'content' => [
+            'Backed by a track record of over 30,000 machine installations across Indonesia, PT. Eka Maju Mesinindo has once again been honored by international principals for dedication in distribution and after-sales excellence.',
+            'This trust ensures our customers always receive genuine machinery, the latest technological upgrades from China, Hong Kong, Taiwan, and India, and factory-standard operator training.',
+            'Guided by strong business ethics, we continue to welcome strategic partnerships to bring top manufacturing technologies to Indonesia.',
+        ],
+    ],
+    'open-house-demo-mesin-packaging' => [
+        'date' => 'November 29, 2026',
+        'readTime' => '3 min read',
+        'meta' => 'North Jakarta Workshop',
+        'title' => 'Customer Gathering & Live Demo of Packaging & Graphic Machinery in Jakarta',
+        'excerpt' => 'Dedicated consultation sessions to observe semi-automatic to fully automatic machinery workflows along with year-end promotional offers.',
+        'highlights' => [
+            'Live demonstrations of manual, semi-automatic, and fully automatic units',
+            'One-on-one consultation sessions with sales and technical engineers',
+            'Exclusive promotional pricing & leasing solution simulations',
+        ],
+        'content' => [
+            'PT. Eka Maju Mesinindo invites printing, food & beverage, pharmaceutical, and carton packaging industry players to attend our Customer Gathering & Live Demo at our Jakarta facility.',
+            'During this event, our team helps analyze each company’s production capacity requirements—from SMEs to large-scale factories—while providing flexible leasing solution simulations.',
+            'Register your team via our Contact page to schedule a private demonstration tailored to your target machinery line.',
+        ],
+    ],
+    'mesin-folder-gluer-kecepatan-tinggi' => [
+        'date' => 'December 02, 2026',
+        'readTime' => '3 min read',
+        'meta' => 'Carton Box Division',
+        'title' => 'Launch of High-Speed Automatic Folder Gluer Series for Precision Packaging',
+        'excerpt' => 'High-speed carton folding and gluing solution with consistent folding accuracy for food, pharmaceutical, and cosmetic packaging industries.',
+        'highlights' => [
+            'Supports straight-line, crash-lock bottom, and 4/6-corner boxes',
+            'Clean, glue-saving automatic gluing system',
+            'Fast box size changeover with digital setup memory',
+        ],
+        'content' => [
+            'To help carton packaging factories boost daily output without sacrificing folding precision, PT. Eka Maju Mesinindo introduces the latest Automatic Folder Gluer lineup.',
+            'Engineered to handle diverse box styles—from straight-line and lock-bottom to specialty cartons—it delivers high-speed belt stability and accurate gluing.',
+            'Contact our sales team for the complete technical catalog and to schedule a trial with your carton samples.',
+        ],
+    ],
+    'pameran-surabaya-printing-packaging-expo' => [
+        'date' => 'July 14, 2026',
+        'readTime' => '3 min read',
+        'meta' => 'Grand City Convex, Surabaya',
+        'title' => 'PT. Eka Maju Mesinindo Participates in Surabaya Printing & Packaging Expo',
+        'excerpt' => 'Bringing the latest graphic and packaging machinery solutions closer to industrial players in East Java and Eastern Indonesia.',
+        'highlights' => [
+            'Directly supported by our East Java Branch team (SIRIE Sidoarjo)',
+            'Leasing financing consultations and production line upgrade packages',
+            'Special spare parts and preventive maintenance offers for visitors',
+        ],
+        'content' => [
+            'Continuing our commitment to bringing leading machinery technology closer to regional industries, PT. Eka Maju Mesinindo participated in the Surabaya Printing & Packaging Expo at Grand City Convex.',
+            'Together with our East Java Branch team, we showcased innovations in laminating, paper cutting, and automatic packaging machinery trusted by thousands of factories across Indonesia.',
+            'Thank you to all partners and customers who visited and discussed their production goals with our team during the exhibition.',
+        ],
+    ],
+    'program-pelatihan-operator-iso-9001' => [
+        'date' => 'June 19, 2026',
+        'readTime' => '3 min read',
+        'meta' => 'Technical Support Division',
+        'title' => 'ISO 9001:2015 Operator Training & Preventive Maintenance Program',
+        'excerpt' => 'Practical tips and scheduled technical training programs to extend industrial machine lifespan and minimize factory downtime risks.',
+        'highlights' => [
+            'Operational & workplace safety training for factory operators',
+            'Daily inspection guides and scheduled preventive maintenance plans',
+            'Priority fast consultation via official Technical Support WhatsApp',
+        ],
+        'content' => [
+            'Optimal machine performance depends not only on equipment build quality, but also on operator skill and disciplined periodic maintenance.',
+            'Through our experienced engineering team, PT. Eka Maju Mesinindo provides structured operator training and preventive maintenance services aligned with ISO 9001:2015 quality standards.',
+            'Customers can schedule technician visits or technical consultations anytime via our official Technical Support channels on the Contact page.',
+        ],
+    ],
+    'mesin-laminasi-thermal-otomatis-gmb' => [
+        'date' => 'May 25, 2026',
+        'readTime' => '4 min read',
+        'meta' => 'Graphic Machinery Division',
+        'title' => 'Automatic Thermal Laminating Technology for Premium Packaging Finishing',
+        'excerpt' => 'Smoother, faster glossy, matte, and soft-touch lamination results powered by high-precision roller temperature control.',
+        'highlights' => [
+            'Rapid roller heating with uniform heat distribution',
+            'High-precision automatic sheet separation (sheeter) system',
+            'Ideal for premium packaging, books, calendars, and commercial labels',
+        ],
+        'content' => [
+            'Finishing quality plays a decisive role in retail shelf appeal. PT. Eka Maju Mesinindo presents its automatic Thermal Laminating series featuring superior roller temperature and pressure stability.',
+            'Equipped with a high-speed auto-feeder and automatic sheet separator, this unit helps printing companies meet tight high-volume deadlines with minimal reject rates.',
+            'Consult your working width and paper GSM requirements with our sales team for the best model recommendation.',
+        ],
+    ],
+    'pameran-indoplas-plastics-machinery' => [
+        'date' => 'April 10, 2026',
+        'readTime' => '3 min read',
+        'meta' => 'JIExpo Kemayoran, Jakarta',
+        'title' => 'Plastic Automation Technology Highlights at Indoplas Jakarta',
+        'excerpt' => 'Introducing integrated servo injection molding machines, automatic robotic arms, and energy-saving chiller systems for modern plastic plants.',
+        'highlights' => [
+            'Full integration of plastic injection machines with automation robots',
+            'Live demonstration of energy savings and cycle time stability',
+            'Direct discussions with international principal representatives',
+        ],
+        'content' => [
+            'At Indoplas Jakarta, PT. Eka Maju Mesinindo showcased a complete plastic factory automation ecosystem—from servo plastic injection machines to auxiliary equipment such as auto-loaders, hopper dryers, and take-out robots.',
+            'This integrated solution helps plastic manufacturers improve product consistency while reducing labor and electricity operating costs.',
+            'If you missed the exhibition, our team is ready to present our catalog and energy-efficiency case studies directly at your factory.',
+        ],
+    ],
+    'solusi-pembiayaan-leasing-fleksibel-2026' => [
+        'date' => 'March 08, 2026',
+        'readTime' => '3 min read',
+        'meta' => 'Financing Solutions',
+        'title' => 'Seamless Factory Expansion Through Flexible Financing & Leasing Programs',
+        'excerpt' => 'PT. Eka Maju Mesinindo partners with trusted financing institutions to help clients upgrade machinery with flexible payment schemes.',
+        'highlights' => [
+            'Flexible installment & tenor schemes tailored to company cash flow',
+            'Fast and transparent documentation assistance',
+            'Available for graphic, packaging, carton box, and plastic machinery',
+        ],
+        'content' => [
+            'Understanding the importance of healthy cash flow during factory expansion or machinery upgrades, PT. Eka Maju Mesinindo offers Financing & Leasing assistance for our customers.',
+            'In partnership with leading national leasing institutions, clients can select down-payment and installment tenors that best match their production projections.',
+            'Submit a quotation request by checking the Financing Solutions option on our Contact page to receive a tailored simulation from our team.',
+        ],
+    ],
+];

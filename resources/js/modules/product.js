@@ -11,6 +11,7 @@ export function initProductCategoryPage() {
     const resetBtn = document.getElementById('product-cat-reset');
     const skeleton = document.getElementById('product-cat-skeleton');
 
+    const isEn = window.__EKAMAJU_I18N__?.locale === 'en';
     let activeSub = subSelect?.value || root.dataset.initialSub || 'all';
     let query = '';
     let timer = null;
@@ -33,7 +34,11 @@ export function initProductCategoryPage() {
             }
         });
 
-        if (countLabel) countLabel.textContent = `MENAMPILKAN ${visible} UNIT`;
+        if (countLabel) {
+            countLabel.textContent = isEn
+                ? `SHOWING ${visible} UNITS`
+                : `MENAMPILKAN ${visible} UNIT`;
+        }
         if (emptyBox) emptyBox.classList.toggle('hidden', visible > 0);
     };
 

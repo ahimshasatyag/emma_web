@@ -119,6 +119,7 @@ return [
 
     'media' => [
         'eyebrow' => 'NEWSROOM & UPDATES',
+        'eyebrow_short' => 'NEWSROOM',
         'title' => 'Media & News',
         'subtitle' => 'Stay updated with the latest Exhibition schedules, Machinery updates, and Company Information for our customers across Indonesia.',
         'showing_info' => 'Showing :count articles',

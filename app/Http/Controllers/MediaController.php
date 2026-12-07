@@ -89,11 +89,35 @@ class MediaController extends Controller
     }
 
     /**
-     * Daftar artikel Media (siap diganti query Eloquent saat tabel media/articles dibuat).
+     * Daftar artikel Media (multi-bahasa ID & EN).
      *
      * @return array<int, array<string, mixed>>
      */
     private function defaultArticles(): array
+    {
+        $isEn = app()->getLocale() === 'en';
+        $enMap = $isEn ? trans('media_articles') : [];
+        $categoryLabels = $isEn
+            ? ['pameran' => 'Exhibitions', 'mesin-baru' => 'Machinery', 'perusahaan' => 'Information']
+            : ['pameran' => 'Pameran', 'mesin-baru' => 'Mesin', 'perusahaan' => 'Informasi'];
+
+        $articles = $this->rawArticles();
+
+        return array_map(function (array $article) use ($isEn, $enMap, $categoryLabels): array {
+            $article['categoryLabel'] = $categoryLabels[$article['category']] ?? $article['categoryLabel'];
+
+            if ($isEn && is_array($enMap) && isset($enMap[$article['id']])) {
+                $article = array_merge($article, $enMap[$article['id']]);
+            }
+
+            return $article;
+        }, $articles);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function rawArticles(): array
     {
         return [
             [
