@@ -12,6 +12,14 @@ import { initCompanyProfile3D, initStatCounters } from './modules/company';
 import { initProductCategoryPage } from './modules/product';
 import { initMediaAllPage, initMediaPage } from './modules/media';
 import { initContactPage } from './modules/contact';
+import {
+    initInstantPrefetch,
+    initMicroInteractions,
+    initSmoothImages,
+} from './modules/performance';
+import { initBrowserPerfAudit } from './modules/perf-audit';
+import { initClientMonitoring } from './modules/monitoring';
+import { initAccessibility } from './modules/accessibility';
 
 document.addEventListener('DOMContentLoaded', () => {
     const serverData = window.__EKAMAJU_DATA__ || {};
@@ -28,6 +36,14 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmoothNavigation();
     initCopyButtons();
     initScrollReveal();
+
+    // Performa 60fps, Micro-interactions, Perceived Performance, Monitoring & Aksesibilitas
+    initClientMonitoring();
+    initAccessibility();
+    initInstantPrefetch();
+    initSmoothImages();
+    initMicroInteractions();
+    initBrowserPerfAudit();
 
     // Global Cart & Navbar (memakai seluruh katalog mesin di semua halaman)
     initCart(searchMachines.length ? searchMachines : machines);

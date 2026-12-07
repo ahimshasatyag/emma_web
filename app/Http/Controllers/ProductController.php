@@ -20,8 +20,8 @@ class ProductController extends Controller
         $categoryGroups = $this->catalog->categoryGroupsWithCounts();
 
         $seo = [
-            'title' => 'Produk & Kategori Mesin — PT. Eka Maju Mesinindo',
-            'description' => 'Pilih kategori Mesin Grafika, Mesin Pengemasan, Mesin Karton Box, dan Mesin Plastik dari PT. Eka Maju Mesinindo.',
+            'title' => __('pages.product.title') . ' — PT. Eka Maju Mesinindo',
+            'description' => __('pages.product.subtitle'),
         ];
 
         return view('pages.product.product', compact(

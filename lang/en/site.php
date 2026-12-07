@@ -1,0 +1,65 @@
+<?php
+
+return [
+    'skip_to_content' => 'Skip to main content',
+    'default_description' => 'PT. Eka Maju Mesinindo distributes ISO 9001:2015 certified graphic, packaging, corrugated carton box, and plastic injection machinery since 1982.',
+
+    'nav' => [
+        'company' => 'Company',
+        'product' => 'Product',
+        'media' => 'Media',
+        'contact' => 'Contact',
+        'search_placeholder' => 'Search machines...',
+        'search_mobile_placeholder' => 'Search machine code / name...',
+        'clear_search' => 'Clear search',
+        'search_machine' => 'Search Machine',
+        'toggle_theme' => 'Toggle Light / Dark Theme',
+        'rfq_cart' => 'RFQ Cart',
+        'open_menu' => 'Open Menu',
+        'language_label' => 'Select Language',
+    ],
+
+    'footer' => [
+        'contact_us' => 'CONTACT US',
+        'head_office' => 'Head Office',
+        'east_java_branch' => 'East Java Branch',
+        'company' => 'COMPANY',
+        'company_profile' => 'Company Profile',
+        'partners_brands' => 'Partners & Brands',
+        'financing_solutions' => 'Financing Solutions',
+        'contact_link' => 'Contact Us',
+        'products' => 'PRODUCTS',
+        'graphic_machines' => 'Graphic Machinery',
+        'packaging_machines' => 'Packaging Machinery',
+        'carton_box_machines' => 'Carton Box Machinery',
+        'plastic_machines' => 'Plastic Machinery',
+        'media' => 'MEDIA',
+        'news_events' => 'News & Events',
+        'tutorial' => 'Tutorials',
+        'rights' => 'All Rights Reserved.',
+    ],
+
+    'cart' => [
+        'subtitle' => 'REQUEST FOR QUOTATION',
+        'title' => 'Quotation Cart',
+        'close' => 'Close Cart',
+        'total_selected' => 'TOTAL SELECTED UNITS',
+        'unit' => 'units',
+        'request_quote' => 'Request Quotation',
+        'empty_title' => 'Your quotation cart is empty',
+        'empty_desc' => 'Select the industrial machines you need to request an official quotation.',
+        'browse_products' => 'Browse Products',
+        'opened_sr' => 'Quotation Cart opened.',
+        'closed_sr' => 'Quotation Cart closed.',
+        'removed_toast' => 'removed from Quotation Cart.',
+        'quote_saved_toast' => 'Product codes prepared for the Quotation Request form.',
+    ],
+
+    'errors' => [
+        '404_badge' => 'Error 404',
+        '404_title' => 'Page Not Found',
+        '404_desc' => 'Sorry, the page or machine product you are looking for is unavailable or has been moved.',
+        'back_home' => 'Back to Home',
+        'view_catalog' => 'View Product Catalog',
+    ],
+];

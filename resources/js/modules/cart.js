@@ -2,12 +2,6 @@ import { showToast } from './ui';
 
 const CART_STORAGE_KEY = 'ekamaju_rfq_cart';
 const QUOTE_CODES_KEY = 'ekamaju_quote_codes';
-
-/**
- * Keranjang Permintaan Penawaran (RFQ Cart Drawer)
- * - Tersimpan di localStorage agar tetap konsisten lintas halaman
- * - Tombol "Minta Penawaran" otomatis mengisi Kode Produk pada halaman Contact
- */
 export function initCart(machines = []) {
     const loadCart = () => {
         try {
@@ -92,6 +86,11 @@ export function initCart(machines = []) {
         return codes;
     };
 
+    const i18n = window.__EKAMAJU_I18N__ || {};
+    const isEn = i18n.locale === 'en';
+    const cartText = i18n.cart || {};
+    const unitLabel = cartText.unit || (isEn ? 'units' : 'unit');
+
     const updateCartUI = () => {
         saveCart(rfqCart);
 
@@ -100,19 +99,22 @@ export function initCart(machines = []) {
 
         const totalUnits = rfqCart.reduce((acc, item) => acc + item.qty, 0);
         if (badge) badge.textContent = String(totalUnits);
-        if (cartFooterTotal) cartFooterTotal.textContent = `${totalUnits} unit`;
+        if (cartFooterTotal) cartFooterTotal.textContent = `${totalUnits} ${unitLabel}`;
         if (!list) return;
 
         if (rfqCart.length === 0) {
             const productUrl = list.dataset.productUrl || '/product';
+            const emptyTitle = (cartText.empty_title || (isEn ? 'Your quotation cart is empty' : 'Keranjang masih kosong')).toUpperCase();
+            const emptyDesc = cartText.empty_desc || (isEn ? 'Select the machines you need.' : 'Pilih mesin yang Anda inginkan.');
+            const browseLabel = cartText.browse_products || (isEn ? 'Browse Products' : 'Lihat Produk');
             list.innerHTML = `
                 <div class="p-6 rounded-2xl border border-dashed border-outline-variant dark:border-cad-dark-line text-center space-y-3">
-                    <div class="font-mono text-xs text-outline dark:text-outline-variant">KERANJANG MASIH KOSONG</div>
-                    <p class="text-xs text-on-surface-variant dark:text-outline-variant">Pilih mesin yang Anda inginkan.</p>
+                    <div class="font-mono text-xs text-outline dark:text-outline-variant">${emptyTitle}</div>
+                    <p class="text-xs text-on-surface-variant dark:text-outline-variant">${emptyDesc}</p>
                     <div class="pt-1">
                         <a href="${productUrl}"
                             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
-                            <span>Product</span>
+                            <span>${browseLabel}</span>
                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                             </svg>
@@ -167,7 +169,12 @@ export function initCart(machines = []) {
         }
 
         updateCartUI();
-        showToast(`+ ${machine.code} ditambahkan ke Keranjang RFQ`, 'success');
+        showToast(
+            isEn
+                ? `+ ${machine.code} added to Quotation Cart`
+                : `+ ${machine.code} ditambahkan ke Keranjang RFQ`,
+            'success',
+        );
     };
 
     document.addEventListener('click', (e) => {
@@ -182,11 +189,11 @@ export function initCart(machines = []) {
             const item = rfqCart.find((i) => i.id === decBtn.dataset.cartDec);
             if (item) {
                 item.qty -= 1;
-                if (item.qty <= 0) rfqCart = rfqCart.filter((i) => i.id !== item.id);
                 if (item.qty <= 0) {
                     const m = resolveMachine(item);
                     rfqCart = rfqCart.filter((i) => i.id !== item.id);
-                    showToast(`${m?.code || 'Produk'} dihapus dari Keranjang Penawaran.`, 'warn');
+                    const removedSuffix = cartText.removed_toast || (isEn ? 'removed from Quotation Cart.' : 'dihapus dari Keranjang Penawaran.');
+                    showToast(`${m?.code || (isEn ? 'Product' : 'Produk')} ${removedSuffix}`, 'warn');
                 }
                 updateCartUI();
                 syncQuoteCodesToContact(false);
@@ -212,7 +219,8 @@ export function initCart(machines = []) {
             rfqCart = rfqCart.filter((i) => i.id !== remBtn.dataset.cartRem);
             updateCartUI();
             syncQuoteCodesToContact(false);
-            showToast(`${m?.code || 'Produk'} dihapus dari Keranjang Penawaran.`, 'warn');
+            const removedSuffix = cartText.removed_toast || (isEn ? 'removed from Quotation Cart.' : 'dihapus dari Keranjang Penawaran.');
+            showToast(`${m?.code || (isEn ? 'Product' : 'Produk')} ${removedSuffix}`, 'warn');
         }
     });
 
@@ -231,7 +239,12 @@ export function initCart(machines = []) {
         if (!codes) return;
 
         closeCart();
-        showToast(`Kode produk (${codes}) disimpan untuk Permintaan Penawaran.`, 'success');
+        showToast(
+            isEn
+                ? `Product codes (${codes}) saved for Quotation Request.`
+                : `Kode produk (${codes}) disimpan untuk Permintaan Penawaran.`,
+            'success',
+        );
     });
 
     updateCartUI();

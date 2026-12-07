@@ -4,7 +4,7 @@
  * - Smooth Stat Counter Animation
  */
 
-// 4K. Company Profile Single 3D Logo Responsive (Handphone, Tablet, Laptop/Desktop)
+// Company Profile Single 3D Logo Responsive (Handphone, Tablet, Laptop/Desktop)
 export function initCompanyProfile3D() {
     const stageRoot = document.getElementById('company-profile-stage');
     const heroSection = document.getElementById('company-hero');

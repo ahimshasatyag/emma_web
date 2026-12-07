@@ -19,7 +19,7 @@
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
-                    Kembali ke Kategori Produk
+                    {{ __('pages.product.back_to_categories') }}
                 </a>
                 <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-tight">
                     {{ $currentCategory['name'] }}
@@ -48,7 +48,7 @@
                 @endforeach
             </div>
             <div id="product-cat-count" class="font-mono text-xs text-outline dark:text-outline-variant">
-                MENAMPILKAN {{ count($machines) }} UNIT
+                {{ __('pages.product.showing_count', ['count' => count($machines)]) }}
             </div>
         </div>
     </div>
@@ -61,7 +61,7 @@
             <!-- Bar Filter: Search di Kiri + Dropdown Jenis Mesin Sejajar Horizontal -->
             <div data-reveal="up" class="space-y-3">
                 <span class="block text-xs font-bold uppercase tracking-wider text-outline dark:text-outline-variant">
-                    Jenis {{ $currentCategory['name'] }}
+                    {{ __('pages.product.type_prefix', ['category' => $currentCategory['name']]) }}
                 </span>
 
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -71,16 +71,16 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
                         </svg>
                         <input id="product-cat-search" type="text" autocomplete="off"
-                            placeholder="Cari tipe atau kode mesin..."
+                            placeholder="{{ __('pages.product.search_placeholder') }}"
                             class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary focus:scale-[1.02] focus:shadow-md transition-all duration-200 ease-out" />
                     </div>
 
                     <!-- Dropdown Jenis Mesin (Sejajar Horizontal di Sebelah Search) -->
                     <div class="relative w-full sm:w-80">
-                        <select id="product-cat-sub-select" aria-label="Pilih Jenis {{ $currentCategory['name'] }}"
+                        <select id="product-cat-sub-select" aria-label="{{ __('pages.product.type_prefix', ['category' => $currentCategory['name']]) }}"
                             class="w-full appearance-none pl-4 pr-10 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm font-medium text-on-surface dark:text-white hover:border-primary dark:hover:border-inverse-primary focus:outline-none focus:border-primary dark:focus:border-inverse-primary focus:scale-[1.02] focus:shadow-md transition-all duration-200 ease-out cursor-pointer">
                             <option value="all" {{ $activeSub === 'all' || $activeSub === '' ? 'selected' : '' }}>
-                                Semua ({{ count($machines) }})
+                                {{ __('pages.product.all_option', ['count' => count($machines)]) }}
                             </option>
                             @foreach ($currentCategory['subcategories'] as $sub)
                                 <option value="{{ $sub['slug'] }}" {{ $activeSub === $sub['slug'] ? 'selected' : '' }}>
@@ -113,19 +113,19 @@
             <div id="product-cat-empty"
                 class="hidden text-center py-14 px-6 rounded-2xl border border-dashed border-outline-variant dark:border-cad-dark-line bg-surface/80 dark:bg-cad-dark-card/80">
                 <p class="text-sm font-semibold text-on-surface dark:text-white mb-1.5">
-                    Unit untuk filter ini tersedia berdasarkan permintaan (indent / katalog lengkap)
+                    {{ __('pages.product.empty_title') }}
                 </p>
                 <p class="text-xs text-on-surface-variant dark:text-outline-variant max-w-md mx-auto mb-5">
-                    Hubungi tim penjualan kami untuk mendapatkan brosur teknis dan penawaran unit terbaru pada sub-kategori ini.
+                    {{ __('pages.product.empty_desc') }}
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-3">
                     <button id="product-cat-reset" type="button"
                         class="px-4 py-2 rounded-xl border border-outline-variant dark:border-cad-dark-line text-xs font-semibold text-on-surface dark:text-white hover:border-primary transition">
-                        Tampilkan Semua {{ $currentCategory['name'] }}
+                        {{ __('pages.product.show_all_category', ['category' => $currentCategory['name']]) }}
                     </button>
                     <a href="{{ route('contact') }}"
                         class="px-5 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-secondary transition">
-                        Minta Katalog &amp; Penawaran &rarr;
+                        {{ __('pages.product.request_catalog') }} &rarr;
                     </a>
                 </div>
             </div>

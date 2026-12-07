@@ -12,10 +12,10 @@
                 <!-- Kiri: Eyebrow NEWSROOM & UPDATES + Judul Media & Berita -->
                 <div data-reveal="up" class="md:col-span-6 py-10 sm:py-12 lg:py-14 md:pr-10 flex flex-col justify-center">
                     <span class="text-xs font-bold uppercase tracking-widest text-primary dark:text-inverse-primary mb-2">
-                        NEWSROOM &amp; UPDATES
+                        {{ __('pages.media.eyebrow') }}
                     </span>
                     <h1 class="text-3xl sm:text-4xl lg:text-[50px] font-extrabold tracking-tight text-on-surface dark:text-white leading-none">
-                        Media &amp; Berita
+                        {{ __('pages.media.title') }}
                     </h1>
                 </div>
 
@@ -24,7 +24,7 @@
                     class="relative md:col-span-6 py-6 md:py-12 lg:py-14 md:pl-10 border-t md:border-t-0 border-outline-variant/50 dark:border-cad-dark-line flex items-center bg-surface dark:bg-cad-dark-bg">
                     <span class="hidden md:block pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-1/2 w-px bg-outline-variant/70 dark:bg-cad-dark-line" aria-hidden="true"></span>
                     <p class="text-sm sm:text-base lg:text-[17px] text-on-surface-variant dark:text-inverse-on-surface/90 leading-relaxed max-w-xl">
-                        Ikuti kabar terbaru seputar jadwal <strong class="text-on-surface dark:text-white">Pameran</strong>, pembaruan <strong class="text-on-surface dark:text-white">Mesin</strong>, serta <strong class="text-on-surface dark:text-white">Information</strong> perusahaan untuk pelanggan kami di seluruh Indonesia.
+                        {{ __('pages.media.subtitle') }}
                     </p>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                 </div>
 
                 <div id="media-count-label" class="text-xs font-medium text-outline dark:text-outline-variant">
-                    Menampilkan {{ count($articles) }} informasi
+                    {{ __('pages.media.showing_info', ['count' => count($articles)]) }}
                 </div>
             </div>
 
@@ -106,7 +106,7 @@
                                 <div class="mt-5 pt-4 border-t border-primary/20 dark:border-cad-dark-line">
                                     <a href="{{ route('media.all') }}"
                                         class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-primary/35 dark:border-inverse-primary/35 bg-surface dark:bg-cad-dark-card text-xs sm:text-sm font-semibold text-primary dark:text-inverse-primary hover:bg-primary hover:text-on-primary hover:border-primary dark:hover:bg-primary dark:hover:text-on-primary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110 shadow-sm">
-                                        <span>Lihat berita lainnya</span>
+                                        <span>{{ __('pages.media.more_news') }}</span>
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                         </svg>
@@ -120,8 +120,8 @@
 
             <!-- Empty State -->
             <div id="media-empty" class="hidden rounded-2xl border border-dashed border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card p-10 text-center space-y-2">
-                <div class="text-sm font-semibold text-on-surface dark:text-white">Belum ada informasi pada kategori ini</div>
-                <p class="text-xs text-outline dark:text-outline-variant">Pilih kategori lain untuk melihat berita pameran, mesin, atau information.</p>
+                <div class="text-sm font-semibold text-on-surface dark:text-white">{{ __('pages.media.empty_title') }}</div>
+                <p class="text-xs text-outline dark:text-outline-variant">{{ __('pages.media.empty_desc') }}</p>
             </div>
         </div>
     </section>

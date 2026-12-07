@@ -12,10 +12,10 @@
                 <!-- Kiri -->
                 <div data-reveal="up" class="md:col-span-6 py-10 sm:py-12 lg:py-14 md:pr-10 flex flex-col justify-center">
                     <span class="text-xs font-bold uppercase tracking-widest text-primary dark:text-inverse-primary mb-2">
-                        ARSIP NEWSROOM
+                        {{ __('pages.media.all_eyebrow') }}
                     </span>
                     <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-on-surface dark:text-white leading-none">
-                        Semua Media
+                        {{ __('pages.media.all_title') }}
                     </h1>
                 </div>
 
@@ -24,7 +24,7 @@
                     class="relative md:col-span-6 py-6 md:py-12 lg:py-14 md:pl-10 border-t md:border-t-0 border-outline-variant/50 dark:border-cad-dark-line flex items-center bg-surface dark:bg-cad-dark-bg">
                     <span class="hidden md:block pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-1/2 w-px bg-outline-variant/70 dark:bg-cad-dark-line" aria-hidden="true"></span>
                     <p class="text-sm sm:text-base lg:text-[17px] text-on-surface-variant dark:text-inverse-on-surface/90 leading-relaxed max-w-xl">
-                        Jelajahi daftar lengkap berita <strong class="text-on-surface dark:text-white">Pameran</strong>, pembaruan <strong class="text-on-surface dark:text-white">Mesin</strong>, dan <strong class="text-on-surface dark:text-white">Information</strong> resmi dari PT. Eka Maju Mesinindo.
+                        {{ __('pages.media.all_subtitle') }}
                     </p>
                 </div>
             </div>
@@ -60,14 +60,14 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
                         </svg>
                         <input id="media-all-search" type="text" autocomplete="off"
-                            placeholder="Cari berita atau mesin..."
+                            placeholder="{{ __('pages.media.search_placeholder') }}"
                             class="w-full pl-10 pr-3.5 py-2 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card text-xs sm:text-sm text-on-surface dark:text-white placeholder-outline focus:outline-none focus:border-primary dark:focus:border-inverse-primary focus:scale-[1.02] focus:shadow-md transition-all duration-200 ease-out" />
                     </div>
                 </div>
 
                 <!-- Counter -->
                 <div id="media-all-count" class="text-xs font-medium text-outline dark:text-outline-variant whitespace-nowrap">
-                    Menampilkan {{ count($articles) }} informasi
+                    {{ __('pages.media.showing_info', ['count' => count($articles)]) }}
                 </div>
             </div>
 
@@ -97,11 +97,11 @@
 
             <!-- Empty State -->
             <div id="media-all-empty" class="hidden rounded-2xl border border-dashed border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card p-10 text-center space-y-3">
-                <div class="text-sm font-semibold text-on-surface dark:text-white">Berita tidak ditemukan</div>
-                <p class="text-xs text-outline dark:text-outline-variant">Coba ubah kata kunci pencarian atau pilih kategori lainnya.</p>
+                <div class="text-sm font-semibold text-on-surface dark:text-white">{{ __('pages.media.not_found_title') }}</div>
+                <p class="text-xs text-outline dark:text-outline-variant">{{ __('pages.media.not_found_desc') }}</p>
                 <button id="media-all-reset" type="button"
                     class="inline-flex items-center px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-secondary transition">
-                    Reset Filter
+                    {{ __('pages.media.reset_filter') }}
                 </button>
             </div>
         </div>

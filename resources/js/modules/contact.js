@@ -1,11 +1,22 @@
 import { showToast } from './ui';
-
-/**
- * Contact Page (/contact):
- * - Validasi Inline Form Permintaan Penawaran
- * - Dropdown Dinamis Provinsi -> Kab/Kota
- */
 export function initContactPage() {
+    const isEn = window.__EKAMAJU_I18N__?.locale === 'en';
+    const msg = {
+        nameReq: isEn ? 'Contact name is required.' : 'Nama kontak wajib diisi.',
+        hpReq: isEn ? 'Mobile number is required.' : 'Nomor handphone wajib diisi.',
+        hpInvalid: isEn ? 'Enter a valid mobile number (at least 8 digits).' : 'Masukkan nomor handphone yang valid (minimal 8 digit).',
+        emailReq: isEn ? 'Email address is required.' : 'Alamat email wajib diisi.',
+        emailInvalid: isEn ? 'Invalid email address format.' : 'Format alamat email tidak valid.',
+        companyReq: isEn ? 'Company name is required.' : 'Nama perusahaan wajib diisi.',
+        subjectReq: isEn ? 'Select at least one inquiry subject.' : 'Pilih minimal satu perihal permintaan.',
+        selectProvFirst: isEn ? 'Select Province First' : 'Pilih Provinsi Terlebih Dahulu',
+        selectProv: isEn ? 'Select Province' : 'Pilih Provinsi',
+        selectCity: isEn ? 'Select City / Regency' : 'Pilih Kab/Kota',
+        sentToast: isEn
+            ? 'Quotation request sent to sales-emm@ekamaju.co.id'
+            : 'Permintaan penawaran terkirim ke sales-emm@ekamaju.co.id',
+    };
+
     const contactCodeInput = document.getElementById('contact-product-code');
     if (contactCodeInput && !contactCodeInput.value.trim()) {
         try {
@@ -66,36 +77,36 @@ export function initContactPage() {
             let firstInvalid = null;
 
             if (!nameEl?.value.trim()) {
-                setFieldError('contact-name', 'Nama kontak wajib diisi.');
+                setFieldError('contact-name', msg.nameReq);
                 firstInvalid = firstInvalid || nameEl;
             }
 
             const hpRaw = hpEl?.value.trim() || '';
             const hpDigits = hpRaw.replace(/\D/g, '');
             if (!hpRaw) {
-                setFieldError('contact-handphone', 'Nomor handphone wajib diisi.');
+                setFieldError('contact-handphone', msg.hpReq);
                 firstInvalid = firstInvalid || hpEl;
             } else if (hpDigits.length < 8) {
-                setFieldError('contact-handphone', 'Masukkan nomor handphone yang valid (minimal 8 digit).');
+                setFieldError('contact-handphone', msg.hpInvalid);
                 firstInvalid = firstInvalid || hpEl;
             }
 
             const emailVal = emailEl?.value.trim() || '';
             if (!emailVal) {
-                setFieldError('contact-email', 'Alamat email wajib diisi.');
+                setFieldError('contact-email', msg.emailReq);
                 firstInvalid = firstInvalid || emailEl;
             } else if (!emailRegex.test(emailVal)) {
-                setFieldError('contact-email', 'Format alamat email tidak valid.');
+                setFieldError('contact-email', msg.emailInvalid);
                 firstInvalid = firstInvalid || emailEl;
             }
 
             if (!companyEl?.value.trim()) {
-                setFieldError('contact-company', 'Nama perusahaan wajib diisi.');
+                setFieldError('contact-company', msg.companyReq);
                 firstInvalid = firstInvalid || companyEl;
             }
 
             if (perihalChecked === 0) {
-                setFieldError('perihal', 'Pilih minimal satu perihal permintaan.');
+                setFieldError('perihal', msg.subjectReq);
                 firstInvalid = firstInvalid || contactForm.querySelector('input[name="perihal[]"]');
             }
 
@@ -108,10 +119,10 @@ export function initContactPage() {
             contactForm.reset();
             const citySelectEl = document.getElementById('contact-city');
             if (citySelectEl) {
-                citySelectEl.innerHTML = '<option value="">Pilih Provinsi Terlebih Dahulu</option>';
+                citySelectEl.innerHTML = `<option value="">${msg.selectProvFirst}</option>`;
                 citySelectEl.disabled = true;
             }
-            showToast('Permintaan penawaran terkirim ke sales-emm@ekamaju.co.id', 'success');
+            showToast(msg.sentToast, 'success');
         });
     }
 
@@ -129,7 +140,7 @@ export function initContactPage() {
             const selected = provinceSelect.value;
             const cities = regionsMap[selected] || [];
             if (!selected || !cities.length) {
-                citySelect.innerHTML = '<option value="">Pilih Provinsi</option>';
+                citySelect.innerHTML = `<option value="">${msg.selectProv}</option>`;
                 citySelect.disabled = true;
                 citySelect.classList.add('bg-elevation-2/80', 'dark:bg-cad-dark-bg/50');
                 citySelect.classList.remove('bg-background/60', 'dark:bg-cad-dark-bg');
@@ -137,7 +148,7 @@ export function initContactPage() {
             }
 
             citySelect.innerHTML =
-                '<option value="">Pilih Kab/Kota</option>' +
+                `<option value="">${msg.selectCity}</option>` +
                 cities.map((c) => `<option value="${c}">${c}</option>`).join('');
             citySelect.disabled = false;
             citySelect.classList.remove('bg-elevation-2/80', 'dark:bg-cad-dark-bg/50');

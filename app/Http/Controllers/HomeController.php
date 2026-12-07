@@ -21,17 +21,18 @@ class HomeController extends Controller
         $heroBanners = $this->defaultHeroBanners();
         $carouselSlides = $this->defaultCarouselSlides();
 
+        $isEn = app()->getLocale() === 'en';
         $categories = [
-            ['slug' => 'all', 'label' => 'SEMUA (' . count($machines) . ')', 'is_promo' => false],
-            ['slug' => 'grafika', 'label' => 'MESIN GRAFIKA', 'is_promo' => false],
-            ['slug' => 'pengemas', 'label' => 'MESIN PENGEMAS', 'is_promo' => false],
-            ['slug' => 'karton', 'label' => 'DUS KARTON', 'is_promo' => false],
-            ['slug' => 'plastik', 'label' => 'MESIN PLASTIK', 'is_promo' => false],
+            ['slug' => 'all', 'label' => ($isEn ? 'ALL' : 'SEMUA') . ' (' . count($machines) . ')', 'is_promo' => false],
+            ['slug' => 'grafika', 'label' => $isEn ? 'GRAPHIC MACHINERY' : 'MESIN GRAFIKA', 'is_promo' => false],
+            ['slug' => 'pengemas', 'label' => $isEn ? 'PACKAGING MACHINERY' : 'MESIN PENGEMAS', 'is_promo' => false],
+            ['slug' => 'karton', 'label' => $isEn ? 'CARTON BOX' : 'DUS KARTON', 'is_promo' => false],
+            ['slug' => 'plastik', 'label' => $isEn ? 'PLASTIC MACHINERY' : 'MESIN PLASTIK', 'is_promo' => false],
         ];
 
         $seo = [
             'title' => 'Eka Maju Mesinindo',
-            'description' => 'Sejak 1982, PT. Eka Maju Mesinindo menghadirkan mesin grafika, pengemasan, dus karton, dan plastik injeksi berstandar ISO 9001:2015 dengan dukungan purna jual nasional.',
+            'description' => __('site.default_description'),
         ];
 
         return view('pages.home.home', compact(

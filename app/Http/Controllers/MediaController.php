@@ -15,8 +15,8 @@ class MediaController extends Controller
         $categories = $this->defaultCategories($articles);
 
         $seo = [
-            'title' => 'Media — PT. Eka Maju Mesinindo',
-            'description' => 'Informasi terbaru seputar jadwal pameran industri, pembaruan mesin, dan information perusahaan PT. Eka Maju Mesinindo untuk pelanggan.',
+            'title' => __('pages.media.title') . ' — PT. Eka Maju Mesinindo',
+            'description' => __('pages.media.subtitle'),
         ];
 
         return view('pages.media.media', compact('seo', 'categories', 'articles'));
@@ -32,8 +32,8 @@ class MediaController extends Controller
         $activeCategory = request()->query('kategori', 'all');
 
         $seo = [
-            'title' => 'Semua Media & Berita — PT. Eka Maju Mesinindo',
-            'description' => 'Daftar lengkap seluruh berita pameran, pembaruan mesin, dan informasi perusahaan PT. Eka Maju Mesinindo.',
+            'title' => __('pages.media.all_title') . ' — PT. Eka Maju Mesinindo',
+            'description' => __('pages.media.all_subtitle'),
         ];
 
         return view('pages.media.all', compact('seo', 'categories', 'articles', 'activeCategory'));
@@ -78,11 +78,13 @@ class MediaController extends Controller
      */
     private function defaultCategories(array $articles): array
     {
+        $isEn = app()->getLocale() === 'en';
+
         return [
-            ['slug' => 'all', 'label' => 'Semua (' . count($articles) . ')'],
-            ['slug' => 'pameran', 'label' => 'Pameran'],
-            ['slug' => 'mesin-baru', 'label' => 'Mesin'],
-            ['slug' => 'perusahaan', 'label' => 'Information'],
+            ['slug' => 'all', 'label' => ($isEn ? 'All' : 'Semua') . ' (' . count($articles) . ')'],
+            ['slug' => 'pameran', 'label' => $isEn ? 'Exhibitions' : 'Pameran'],
+            ['slug' => 'mesin-baru', 'label' => $isEn ? 'Machinery' : 'Mesin'],
+            ['slug' => 'perusahaan', 'label' => $isEn ? 'Information' : 'Informasi'],
         ];
     }
 

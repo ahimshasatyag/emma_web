@@ -12,84 +12,80 @@ class CompanyProfileController extends Controller
     public function index(): View
     {
         $seo = [
-            'title' => 'Company Profile — PT. Eka Maju Mesinindo',
-            'description' => 'PT. Eka Maju Mesinindo — Incorporated in 1982, specializing in distribution and after-sales service of graphics, packaging, carton box, and plastic machinery across Indonesia.',
+            'title' => __('pages.company.seo_title'),
+            'description' => __('pages.company.seo_desc'),
         ];
 
-        $heroPillars = [
-            'Perusahaan kami telah berpengalaman melayani Indonesia sejak tahun 1982 di bidang distribusi dan layanan purna jual permesinan.',
-            'Kami memiliki tim teknis yang mumpuni dan berpengalaman untuk membantu mengoptimalkan operasi bisnis Anda.',
-            'Merupakan perusahaan yang berstandarisasi ISO9001:2015. Menjamin kualitas pelayanan kami.',
-        ];
+        $heroPillars = __('pages.company.hero_pillars');
 
         $chapters = [
             [
                 'number' => '01',
-                'align' => 'right', // Logo di Kiri (Depan), Teks di Kanan
-                'heading' => 'COMPANY PROFILE',
-                'text' => 'Incorporated in 1982, PT. EKA MAJU MESININDO specializes in the distribution and after-sales service of graphics, packaging, carton box, and plastic machinery along with auxiliary equipment. With over 36 years of industry experience and more than 30,000 successful installations across Indonesia, we offer complete procurement consultation and technical support. Understanding that every manufacturing business—big or small—has unique efficiency goals, we tailor our supply to fit exact client needs, ranging from manual and semi-automatic to fully automatic machinery.',
+                'align' => 'right',
+                'heading' => __('pages.company.chapters.01.heading'),
+                'text' => __('pages.company.chapters.01.text'),
             ],
             [
                 'number' => '02',
-                'align' => 'left', // Teks di Kiri, Logo di Kanan (Depan)
+                'align' => 'left',
                 'heading' => null,
-                'text' => "Backed by strong distribution expertise and an extensive sales network, we have established ourselves as a market leader across Indonesia's vast market of over 250 million people. Our infrastructure includes a headquarters and a 5,000 sqm main warehouse and workshop in Jakarta, a branch office and warehouse in East Java, as well as authorized agents nationwide.",
+                'text' => __('pages.company.chapters.02.text'),
             ],
             [
                 'number' => '03',
-                'align' => 'right', // Logo di Kiri (Depan), Teks di Kanan
+                'align' => 'right',
                 'heading' => null,
-                'text' => "We proudly distribute high-quality machinery from China, Hong Kong, Taiwan, and India, holding exclusive distribution rights for many trusted brands. Guided by strong business ethics as the foundation of lasting partnerships, PT. EKA MAJU MESININDO is always open to collaborating with global companies looking to expand and distribute their products in Southeast Asia's largest market.",
+                'text' => __('pages.company.chapters.03.text'),
             ],
         ];
 
         $metrics = [
             [
-                'prefix' => 'Since ',
+                'prefix' => __('pages.company.metrics.0.prefix'),
                 'target' => 1982,
                 'format' => 'year',
-                'display' => 'Since 1982',
-                'description' => 'More than 30 years serving Indonesia. We are highly experience in our field',
+                'display' => __('pages.company.metrics.0.display'),
+                'description' => __('pages.company.metrics.0.desc'),
             ],
             [
-                'prefix' => '',
+                'prefix' => __('pages.company.metrics.1.prefix'),
                 'target' => 16000,
                 'format' => 'comma',
-                'display' => '16,000',
-                'description' => 'Total facility land size in sqm',
+                'display' => __('pages.company.metrics.1.display'),
+                'description' => __('pages.company.metrics.1.desc'),
             ],
             [
-                'prefix' => '',
+                'prefix' => __('pages.company.metrics.2.prefix'),
                 'target' => 30000,
                 'format' => 'comma',
-                'display' => '30,000',
-                'description' => 'Number of successful machine installation.',
+                'display' => __('pages.company.metrics.2.display'),
+                'description' => __('pages.company.metrics.2.desc'),
             ],
         ];
 
         $gallery = [
             [
                 'image' => 'images/company1.png',
-                'title' => 'Warehouse & Branch Facility',
-                'subtitle' => 'Fasilitas gudang & pusat layanan distribusi nasional',
+                'title' => __('pages.company.gallery.0.title'),
+                'subtitle' => __('pages.company.gallery.0.subtitle'),
                 'layout' => 'wide-top',
             ],
             [
                 'image' => 'images/company2.png',
-                'title' => 'Global Brand Partnership',
-                'subtitle' => 'Penghargaan distribusi resmi dari mitra manufaktur internasional',
+                'title' => __('pages.company.gallery.1.title'),
+                'subtitle' => __('pages.company.gallery.1.subtitle'),
                 'layout' => 'square-top',
             ],
             [
                 'image' => 'images/company4.png',
-                'title' => 'Exhibition & Client Consultation',
-                'subtitle' => 'Tim layanan pelanggan PT. Eka Maju Mesinindo pada pameran industri',
+                'title' => __('pages.company.gallery.2.title'),
+                'subtitle' => __('pages.company.gallery.2.subtitle'),
                 'layout' => 'portrait-bottom',
             ],
             [
                 'image' => 'images/company3.png',
-                'title' => 'Industrial Machinery Showcase',
-                'subtitle' => 'Demonstrasi langsung lini mesin grafika, pengemas, dan karton',
+                'title' => __('pages.company.gallery.3.title'),
+                'subtitle' => __('pages.company.gallery.3.subtitle'),
                 'layout' => 'wide-bottom',
             ],
         ];
@@ -98,17 +94,17 @@ class CompanyProfileController extends Controller
             [
                 'number' => '01',
                 'title' => 'Customer Solution',
-                'text' => 'We believe in providing the best solution to customer. Each customer have their own needs and such we strive to provide the best solution for our customers.',
+                'text' => __('pages.company.core_values.0'),
             ],
             [
                 'number' => '02',
                 'title' => 'Shared Expertise',
-                'text' => 'We use our expertise and knowledge to empower our customer. We like to share knowledge and grow together with our customers.',
+                'text' => __('pages.company.core_values.1'),
             ],
             [
                 'number' => '03',
                 'title' => 'Integrity & Ethics',
-                'text' => 'We integrate honesty, integrity and business ethics into all aspects of our business functioning.',
+                'text' => __('pages.company.core_values.2'),
             ],
         ];
 

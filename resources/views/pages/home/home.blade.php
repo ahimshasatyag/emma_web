@@ -85,13 +85,13 @@
                 </div>
 
                 <!-- Tombol Prev / Next -->
-                <button id="hero-carousel-prev" type="button" aria-label="Banner Sebelumnya"
+                <button id="hero-carousel-prev" type="button" aria-label="{{ __('pages.home.prev_banner') }}"
                     class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-outline-variant/80 bg-surface/90 text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary shadow-lg flex items-center justify-center transition-all duration-200 ease-out hover:scale-105 active:scale-110">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
                     </svg>
                 </button>
-                <button id="hero-carousel-next" type="button" aria-label="Banner Berikutnya"
+                <button id="hero-carousel-next" type="button" aria-label="{{ __('pages.home.next_banner') }}"
                     class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-outline-variant/80 bg-surface/90 text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary shadow-lg flex items-center justify-center transition-all duration-200 ease-out hover:scale-105 active:scale-110">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
@@ -99,7 +99,7 @@
                 </button>
 
                 <!-- Indikator Titik-Titik (Dots) Carousel -->
-                <div id="hero-carousel-dots" role="tablist" aria-label="Navigasi Banner"
+                <div id="hero-carousel-dots" role="tablist" aria-label="{{ __('pages.home.banner_nav') }}"
                     class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/25 backdrop-blur-sm">
                     @foreach ($heroBanners as $idx => $banner)
                         <button type="button" data-hero-dot="{{ $idx }}"
@@ -120,7 +120,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-6 sm:pb-8">
             <div data-reveal="up" class="mb-10 text-center">
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface dark:text-white">
-                    Mengapa Memilih PT. Eka Maju Mesinindo
+                    {{ __('pages.home.why_title') }}
                 </h2>
             </div>
 
@@ -134,14 +134,13 @@
                                     class="h-10 w-auto object-contain" />
                             </div>
                         </div>
-                        <h3 class="text-lg font-semibold text-on-surface dark:text-white mb-2">Pengalaman Sejak 1982</h3>
+                        <h3 class="text-lg font-semibold text-on-surface dark:text-white mb-2">{{ __('pages.home.pillar1_title') }}</h3>
                         <p class="text-sm text-on-surface-variant dark:text-outline-variant leading-relaxed">
-                            Lebih dari 4 dekade melayani industri manufaktur nasional di bidang distribusi dan
-                            layanan purna jual permesinan manual, semi-otomatis, hingga full-otomatis.
+                            {{ __('pages.home.pillar1_desc') }}
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-dashed border-outline-variant/70 dark:border-cad-dark-line font-mono text-xs text-outline dark:text-outline-variant">
-                        TRACK RECORD: 30.000+ INSTALASI MESIN
+                        {{ __('pages.home.pillar1_foot') }}
                     </div>
                 </div>
 
@@ -149,17 +148,16 @@
                 <div data-reveal="up" data-reveal-delay="120" class="p-6 rounded-2xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card hover:border-primary dark:hover:border-inverse-primary transition flex flex-col justify-between">
                     <div>
                         <div class="mb-5 h-14 flex items-center">
-                            <img src="{{ asset('images/teknisi.png') }}" alt="Bantuan Teknis & Purna Jual PT. Eka Maju Mesinindo"
+                            <img src="{{ asset('images/teknisi.png') }}" alt="{{ __('pages.home.pillar2_title') }}"
                                 class="h-16 sm:h-[72px] w-auto object-contain" />
                         </div>
-                        <h3 class="text-lg font-semibold text-on-surface dark:text-white mb-2">Bantuan Teknis &amp; Purna Jual</h3>
+                        <h3 class="text-lg font-semibold text-on-surface dark:text-white mb-2">{{ __('pages.home.pillar2_title') }}</h3>
                         <p class="text-sm text-on-surface-variant dark:text-outline-variant leading-relaxed">
-                            Didukung tim teknisi tersertifikasi dan ketersediaan suku cadang di Jakarta &amp;
-                            Sidoarjo untuk meminimalkan downtime serta mengoptimalkan produktivitas lini produksi Anda.
+                            {{ __('pages.home.pillar2_desc') }}
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-dashed border-outline-variant/70 dark:border-cad-dark-line font-mono text-xs text-outline dark:text-outline-variant">
-                        DUKUNGAN: INSTALASI, TRAINING &amp; MAINTENANCE
+                        {{ __('pages.home.pillar2_foot') }}
                     </div>
                 </div>
 
@@ -168,18 +166,17 @@
                     <div>
                         <div class="mb-5 h-12 flex items-center">
                             <div class="inline-flex items-center dark:bg-white/95 dark:px-2.5 dark:py-1.5 dark:rounded-lg">
-                                <img src="{{ asset('images/logo_kan.png') }}" alt="Sertifikasi KAN & Sucofindo ISO 9001:2015"
+                                <img src="{{ asset('images/logo_kan.png') }}" alt="KAN & Sucofindo ISO 9001:2015"
                                     class="h-10 w-auto object-contain" />
                             </div>
                         </div>
-                        <h3 class="text-lg font-semibold text-on-surface dark:text-white mb-2">Standarisasi ISO 9001:2015</h3>
+                        <h3 class="text-lg font-semibold text-on-surface dark:text-white mb-2">{{ __('pages.home.pillar3_title') }}</h3>
                         <p class="text-sm text-on-surface-variant dark:text-outline-variant leading-relaxed">
-                            Sistem manajemen mutu tersertifikasi internasional menjamin setiap proses konsultasi,
-                            pengadaan, inspeksi kualitas, hingga pengiriman berjalan transparan dan akurat.
+                            {{ __('pages.home.pillar3_desc') }}
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-dashed border-outline-variant/70 dark:border-cad-dark-line font-mono text-xs text-outline dark:text-outline-variant">
-                        SERTIFIKASI: QUALITY MANAGEMENT SYSTEM
+                        {{ __('pages.home.pillar3_foot') }}
                     </div>
                 </div>
             </div>
@@ -195,7 +192,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14 sm:pb-16">
             <div data-reveal="up" class="mb-8 text-center">
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface dark:text-white">
-                    Jenis Mesin Kami
+                    {{ __('pages.home.machine_types_title') }}
                 </h2>
             </div>
 
@@ -239,12 +236,10 @@
             <!-- Header Katalog -->
             <div data-reveal="up" class="mb-8">
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface dark:text-white">
-                    Hot Products
+                    {{ __('pages.home.hot_products_title') }}
                 </h2>
                 <p class="text-sm text-on-surface-variant dark:text-outline-variant mt-2 max-w-2xl">
-                    Telusuri lini mesin asli dari <span class="font-mono text-xs">ekamaju.co.id</span>. Klik
-                    <strong>Lihat Detail</strong> untuk meninjau spesifikasi lengkap atau langsung
-                    tambahkan ke <strong>Keranjang RFQ</strong>.
+                    {{ __('pages.home.hot_products_desc') }}
                 </p>
             </div>
 
@@ -260,7 +255,7 @@
                 </div>
 
                 <div id="catalog-result-count" class="font-mono text-xs text-outline dark:text-outline-variant">
-                    MENAMPILKAN {{ min(6, count($machines)) }} DARI {{ count($machines) }} UNIT
+                    {{ __('pages.home.showing_units', ['shown' => min(6, count($machines)), 'total' => count($machines)]) }}
                 </div>
             </div>
 
@@ -282,7 +277,7 @@
             <div data-reveal="up" class="mt-10 text-center">
                 <a href="{{ route('product') }}"
                     class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
-                    <span>Lihat Semua Produk</span>
+                    <span>{{ __('pages.home.view_all_products') }}</span>
                     <svg class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -293,11 +288,11 @@
             <div id="product-empty"
                 class="hidden text-center py-14 rounded-2xl border border-dashed border-outline-variant dark:border-cad-dark-line bg-surface/60 dark:bg-cad-dark-card/50">
                 <div class="font-mono text-sm text-outline dark:text-outline-variant mb-3">
-                    TIDAK ADA MESIN YANG SESUAI FILTER
+                    {{ __('pages.home.no_match') }}
                 </div>
                 <button id="reset-filter-btn" type="button"
                     class="px-4 py-2 rounded-xl border border-primary dark:border-inverse-primary text-xs font-mono text-primary dark:text-inverse-primary hover:bg-primary hover:text-on-primary transition">
-                    RESET PENCARIAN
+                    {{ __('pages.home.reset_search') }}
                 </button>
             </div>
         </div>
@@ -310,32 +305,32 @@
         $rfqSteps = [
             [
                 'num' => '1',
-                'title' => 'PILIH & BANDINGKAN',
-                'desc' => 'Filter katalog berdasarkan kategori industri dan inspeksi spesifikasi teknis setiap unit mesin.',
+                'title' => __('pages.home.rfq_steps.1.title'),
+                'desc' => __('pages.home.rfq_steps.1.desc'),
                 'color' => '#E2573E',
                 'position' => 'top',
                 'icon' => 'search',
             ],
             [
                 'num' => '2',
-                'title' => 'TAMBAH KE KERANJANG',
-                'desc' => 'Tekan tombol + Keranjang RFQ pada satu atau beberapa unit mesin beserta jumlah kebutuhannya.',
+                'title' => __('pages.home.rfq_steps.2.title'),
+                'desc' => __('pages.home.rfq_steps.2.desc'),
                 'color' => '#EEB211',
                 'position' => 'bottom',
                 'icon' => 'cart',
             ],
             [
                 'num' => '3',
-                'title' => 'DATA PERUSAHAAN',
-                'desc' => 'Buka laci Keranjang RFQ, masukkan nama PIC, nama perusahaan, dan email aktif penerima dokumen.',
+                'title' => __('pages.home.rfq_steps.3.title'),
+                'desc' => __('pages.home.rfq_steps.3.desc'),
                 'color' => '#2678A6',
                 'position' => 'top',
                 'icon' => 'building',
             ],
             [
                 'num' => '4',
-                'title' => 'SURAT PENAWARAN',
-                'desc' => 'Tim sales Eka Maju Mesinindo segera memproses dan mengirimkan Surat Penawaran resmi ke email Anda.',
+                'title' => __('pages.home.rfq_steps.4.title'),
+                'desc' => __('pages.home.rfq_steps.4.desc'),
                 'color' => '#0097A7',
                 'position' => 'bottom',
                 'icon' => 'mail',
@@ -347,11 +342,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
             <div data-reveal="up" class="mb-12 text-center">
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface dark:text-white">
-                    Cara Menggunakan Keranjang Permintaan Penawaran (RFQ)
+                    {{ __('pages.home.rfq_title') }}
                 </h2>
                 <p class="text-sm text-on-surface-variant dark:text-outline-variant mt-2 max-w-2xl mx-auto">
-                    Kami menyederhanakan proses permintaan penawaran harga resmi agar lebih cepat dan terstruktur
-                    bagi tim procurement perusahaan Anda.
+                    {{ __('pages.home.rfq_desc') }}
                 </p>
             </div>
 
@@ -516,15 +510,15 @@
         <!-- Konten Teks & Tombol -->
         <div data-reveal="zoom" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 text-center">
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
-                Obral, Cuci Gudang. Rekondisi.
+                {{ __('pages.home.promo_title') }}
             </h2>
             <p class="mt-3 text-base sm:text-lg text-primary-container font-medium">
-                Temukan Produk Promosi.
+                {{ __('pages.home.promo_subtitle') }}
             </p>
             <div class="mt-7">
                 <a href="{{ route('media') }}"
                     class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-surface text-primary text-sm font-semibold shadow-md hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
-                    <span>Temukan Produk Promosi</span>
+                    <span>{{ __('pages.home.promo_cta') }}</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                     </svg>
@@ -540,15 +534,15 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
             <div data-reveal="up" class="mb-10 text-center">
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface dark:text-white">
-                    Partner Merek Berlisensi Resmi
+                    {{ __('pages.home.partners_title') }}
                 </h2>
                 <p class="text-sm text-on-surface-variant dark:text-outline-variant mt-2 max-w-2xl mx-auto">
-                    Jaringan prinsipal global tepercaya untuk solusi mesin grafika, pengemasan, karton box, dan plastik industri.
+                    {{ __('pages.home.partners_desc') }}
                 </p>
             </div>
 
             <div data-reveal="zoom" data-reveal-delay="120" class="rounded-2xl border border-outline-variant/70 dark:border-cad-dark-line bg-white p-6 sm:p-10 shadow-sm">
-                <img src="{{ asset('images/partner.png') }}" alt="Partner Merek Berlisensi Resmi PT. Eka Maju Mesinindo"
+                <img src="{{ asset('images/partner.png') }}" alt="{{ __('pages.home.partners_title') }} PT. Eka Maju Mesinindo"
                     class="w-full h-auto object-contain mx-auto block"
                     loading="lazy" />
             </div>
@@ -561,16 +555,15 @@
     <section id="distribution-inquiry" class="relative w-full border-t border-outline-variant/60 dark:border-cad-dark-line wireframe-grid">
         <div data-reveal="up" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-on-surface dark:text-white">
-                Want to Market your Products?
+                {{ __('pages.home.dist_title') }}
             </h2>
             <p class="mt-4 text-sm sm:text-base text-on-surface-variant dark:text-outline-variant max-w-2xl mx-auto leading-relaxed">
-                Own a brand and want to promote your machines in Indonesia market?<br class="hidden sm:inline" />
-                Contact us we would be happy to hear from you!
+                {{ __('pages.home.dist_desc') }}
             </p>
             <div class="mt-7">
                 <a href="{{ route('contact') }}"
                     class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-secondary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
-                    <span>Distribution Inquiry</span>
+                    <span>{{ __('pages.home.dist_cta') }}</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                     </svg>

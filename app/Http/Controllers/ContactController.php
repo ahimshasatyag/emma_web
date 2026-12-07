@@ -12,8 +12,8 @@ class ContactController extends Controller
     public function index(): View
     {
         $seo = [
-            'title' => 'Contact — PT. Eka Maju Mesinindo',
-            'description' => 'Hubungi tim Penjualan dan Bantuan Teknis PT. Eka Maju Mesinindo melalui telepon, WhatsApp, email, atau kunjungi kantor pusat Jakarta dan cabang Jawa Timur.',
+            'title' => __('pages.contact.title') . ' — PT. Eka Maju Mesinindo',
+            'description' => __('pages.contact.subtitle'),
         ];
 
         $salesContacts = [

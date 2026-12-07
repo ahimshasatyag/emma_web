@@ -2,78 +2,103 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Facades\Cache;
+
 class MachineCatalogService
 {
+    private const CACHE_TTL_SECONDS = 3600;
+
+    /** @var array<string, array<int, array<string, mixed>>> */
+    private array $memoizedCategories = [];
+
+    /** @var array<string, array<int, array<string, mixed>>> */
+    private array $memoizedSearchIndex = [];
+
     /**
-     * Daftar 4 kategori utama beserta seluruh sub-kategori mesin.
+     * Daftar 4 kategori utama beserta seluruh sub-kategori mesin (multi-bahasa ID/EN).
      *
      * @return array<int, array<string, mixed>>
      */
     public function categoryGroups(): array
     {
-        return [
+        $locale = app()->getLocale();
+        if (isset($this->memoizedCategories[$locale])) {
+            return $this->memoizedCategories[$locale];
+        }
+
+        $isEn = $locale === 'en';
+
+        return $this->memoizedCategories[$locale] = [
             [
                 'slug' => 'grafika',
-                'name' => 'Mesin Grafika',
+                'name' => $isEn ? 'Graphic Machinery' : 'Mesin Grafika',
                 'image' => 'images/red.png',
                 'bg' => '#EF534B',
-                'description' => 'Lini mesin cetak offset, laminating, UV coating, pond/die-cutting, potong kertas, hingga finishing buku untuk percetakan komersial dan kemasan.',
+                'description' => $isEn
+                    ? 'Offset printing, laminating, UV coating, die-cutting, paper cutting, and book finishing machinery for commercial printing and packaging.'
+                    : 'Lini mesin cetak offset, laminating, UV coating, pond/die-cutting, potong kertas, hingga finishing buku untuk percetakan komersial dan kemasan.',
                 'subcategories' => [
-                    ['slug' => 'mesin-cetak-offset', 'name' => 'Mesin Cetak Offset'],
-                    ['slug' => 'mesin-coating-uv-waterbase', 'name' => 'Mesin Coating UV / Waterbase'],
-                    ['slug' => 'mesin-computer-form', 'name' => 'Mesin Computer Form'],
-                    ['slug' => 'mesin-laminating', 'name' => 'Mesin Laminating'],
-                    ['slug' => 'mesin-pembuat-kalender', 'name' => 'Mesin Pembuat Kalender'],
-                    ['slug' => 'mesin-pembuatan-buku', 'name' => 'Mesin Pembuatan Buku'],
-                    ['slug' => 'mesin-pemotong-kertas', 'name' => 'Mesin Pemotong Kertas'],
-                    ['slug' => 'mesin-polimas-hot-stamping', 'name' => 'Mesin Polimas / Hot Stamping'],
-                    ['slug' => 'mesin-pond-die-cutting', 'name' => 'Mesin Pond / Die-cutting'],
-                    ['slug' => 'mesin-proses-cetak-plat', 'name' => 'Mesin Proses Cetak Plat'],
-                    ['slug' => 'mesin-sablon-screen-printing-machine', 'name' => 'Mesin Sablon / Screen Printing Machine'],
-                    ['slug' => 'mesin-grafika-lainnya', 'name' => 'Mesin Grafika Lainnya'],
+                    ['slug' => 'mesin-cetak-offset', 'name' => $isEn ? 'Offset Printing Machine' : 'Mesin Cetak Offset'],
+                    ['slug' => 'mesin-coating-uv-waterbase', 'name' => $isEn ? 'UV / Waterbase Coating Machine' : 'Mesin Coating UV / Waterbase'],
+                    ['slug' => 'mesin-computer-form', 'name' => $isEn ? 'Computer Form Machine' : 'Mesin Computer Form'],
+                    ['slug' => 'mesin-laminating', 'name' => $isEn ? 'Laminating Machine' : 'Mesin Laminating'],
+                    ['slug' => 'mesin-pembuat-kalender', 'name' => $isEn ? 'Calendar Making Machine' : 'Mesin Pembuat Kalender'],
+                    ['slug' => 'mesin-pembuatan-buku', 'name' => $isEn ? 'Book Making Machine' : 'Mesin Pembuatan Buku'],
+                    ['slug' => 'mesin-pemotong-kertas', 'name' => $isEn ? 'Paper Cutting Machine' : 'Mesin Pemotong Kertas'],
+                    ['slug' => 'mesin-polimas-hot-stamping', 'name' => $isEn ? 'Hot Stamping / Foil Machine' : 'Mesin Polimas / Hot Stamping'],
+                    ['slug' => 'mesin-pond-die-cutting', 'name' => $isEn ? 'Die-Cutting Machine' : 'Mesin Pond / Die-cutting'],
+                    ['slug' => 'mesin-proses-cetak-plat', 'name' => $isEn ? 'Plate Making Machine' : 'Mesin Proses Cetak Plat'],
+                    ['slug' => 'mesin-sablon-screen-printing-machine', 'name' => $isEn ? 'Screen Printing Machine' : 'Mesin Sablon / Screen Printing Machine'],
+                    ['slug' => 'mesin-grafika-lainnya', 'name' => $isEn ? 'Other Graphic Machinery' : 'Mesin Grafika Lainnya'],
                 ],
             ],
             [
                 'slug' => 'pengemas',
-                'name' => 'Mesin Pengemasan',
+                'name' => $isEn ? 'Packaging Machinery' : 'Mesin Pengemasan',
                 'image' => 'images/grey.png',
                 'bg' => '#5F5B61',
-                'description' => 'Solusi mesin pembentuk kemasan makanan, paper bowl, paper cup, rigid box, casemaker, amplop, hingga mesin sealer otomatis berstandar industri.',
+                'description' => $isEn
+                    ? 'Food packaging forming, paper bowl, paper cup, rigid box, casemaker, envelope, and automatic industrial sealing machinery.'
+                    : 'Solusi mesin pembentuk kemasan makanan, paper bowl, paper cup, rigid box, casemaker, amplop, hingga mesin sealer otomatis berstandar industri.',
                 'subcategories' => [
-                    ['slug' => 'mesin-casemaker', 'name' => 'Mesin Casemaker'],
-                    ['slug' => 'mesin-high-frequency', 'name' => 'Mesin High Frequency'],
-                    ['slug' => 'mesin-lem-lipat', 'name' => 'Mesin Lem & Lipat'],
-                    ['slug' => 'mesin-lem-press', 'name' => 'Mesin Lem & Press'],
-                    ['slug' => 'mesin-pembuat-amplop-kantong-makanan', 'name' => 'Mesin Pembuat Amplop / Kantong Makanan'],
-                    ['slug' => 'mesin-pembuat-rigid-box', 'name' => 'Mesin Pembuat Rigid Box'],
-                    ['slug' => 'mesin-sealer-pembuat-kemasan', 'name' => 'Mesin Sealer / Pembuat Kemasan'],
+                    ['slug' => 'mesin-casemaker', 'name' => $isEn ? 'Casemaker Machine' : 'Mesin Casemaker'],
+                    ['slug' => 'mesin-high-frequency', 'name' => $isEn ? 'High Frequency Machine' : 'Mesin High Frequency'],
+                    ['slug' => 'mesin-lem-lipat', 'name' => $isEn ? 'Folder Gluer Machine' : 'Mesin Lem & Lipat'],
+                    ['slug' => 'mesin-lem-press', 'name' => $isEn ? 'Gluing & Pressing Machine' : 'Mesin Lem & Press'],
+                    ['slug' => 'mesin-pembuat-amplop-kantong-makanan', 'name' => $isEn ? 'Envelope / Food Bag Machine' : 'Mesin Pembuat Amplop / Kantong Makanan'],
+                    ['slug' => 'mesin-pembuat-rigid-box', 'name' => $isEn ? 'Rigid Box Making Machine' : 'Mesin Pembuat Rigid Box'],
+                    ['slug' => 'mesin-sealer-pembuat-kemasan', 'name' => $isEn ? 'Sealer / Packaging Forming Machine' : 'Mesin Sealer / Pembuat Kemasan'],
                 ],
             ],
             [
                 'slug' => 'karton',
-                'name' => 'Mesin Karton Box',
+                'name' => $isEn ? 'Carton Box Machinery' : 'Mesin Karton Box',
                 'image' => 'images/blue.png',
                 'bg' => '#276169',
-                'description' => 'Peralatan lengkap manufaktur corrugated box mulai dari flexo printer slotter, flute laminator, folder gluer, slitter scorer, hingga corrugated cardboard line.',
+                'description' => $isEn
+                    ? 'Complete corrugated box manufacturing equipment from flexo printer slotter, flute laminator, folder gluer, slitter scorer, to corrugated cardboard lines.'
+                    : 'Peralatan lengkap manufaktur corrugated box mulai dari flexo printer slotter, flute laminator, folder gluer, slitter scorer, hingga corrugated cardboard line.',
                 'subcategories' => [
-                    ['slug' => 'mesin-cetak-flexo', 'name' => 'Mesin Cetak Flexo'],
-                    ['slug' => 'mesin-jahit-lem', 'name' => 'Mesin Jahit / Lem'],
-                    ['slug' => 'mesin-laminator', 'name' => 'Mesin Laminator'],
-                    ['slug' => 'mesin-slitter-mesin-sloter', 'name' => 'Mesin Slitter / Mesin Sloter'],
-                    ['slug' => 'mesin-corrugated-cardboard-line', 'name' => 'Mesin Corrugated Cardboard Line'],
+                    ['slug' => 'mesin-cetak-flexo', 'name' => $isEn ? 'Flexo Printing Machine' : 'Mesin Cetak Flexo'],
+                    ['slug' => 'mesin-jahit-lem', 'name' => $isEn ? 'Stitcher / Gluer Machine' : 'Mesin Jahit / Lem'],
+                    ['slug' => 'mesin-laminator', 'name' => $isEn ? 'Flute Laminator Machine' : 'Mesin Laminator'],
+                    ['slug' => 'mesin-slitter-mesin-sloter', 'name' => $isEn ? 'Slitter & Slotter Machine' : 'Mesin Slitter / Mesin Sloter'],
+                    ['slug' => 'mesin-corrugated-cardboard-line', 'name' => $isEn ? 'Corrugated Cardboard Line' : 'Mesin Corrugated Cardboard Line'],
                 ],
             ],
             [
                 'slug' => 'plastik',
-                'name' => 'Mesin Plastik',
+                'name' => $isEn ? 'Plastic Machinery' : 'Mesin Plastik',
                 'image' => 'images/green.png',
                 'bg' => '#79A941',
-                'description' => 'Mesin plastic injection moulding all-electric dan servo-hydraulic, blow molding, vacuum forming, robot arm, serta peralatan auxiliary pabrik plastik.',
+                'description' => $isEn
+                    ? 'All-electric and servo-hydraulic plastic injection moulding, blow molding, vacuum forming, robot arms, and plastic factory auxiliary equipment.'
+                    : 'Mesin plastic injection moulding all-electric dan servo-hydraulic, blow molding, vacuum forming, robot arm, serta peralatan auxiliary pabrik plastik.',
                 'subcategories' => [
                     ['slug' => 'robot-arm', 'name' => 'Robot Arm'],
-                    ['slug' => 'mesin-vacuum-forming-blow-molding', 'name' => 'Mesin Vacuum Forming & Blow Molding'],
-                    ['slug' => 'mesin-plastik-lainnya', 'name' => 'Mesin Plastik Lainnya'],
-                    ['slug' => 'mesin-plastik-auxiliary', 'name' => 'Mesin Plastik Auxiliary'],
+                    ['slug' => 'mesin-vacuum-forming-blow-molding', 'name' => $isEn ? 'Vacuum Forming & Blow Molding' : 'Mesin Vacuum Forming & Blow Molding'],
+                    ['slug' => 'mesin-plastik-lainnya', 'name' => $isEn ? 'Other Plastic Machinery' : 'Mesin Plastik Lainnya'],
+                    ['slug' => 'mesin-plastik-auxiliary', 'name' => $isEn ? 'Plastic Auxiliary Equipment' : 'Mesin Plastik Auxiliary'],
                     ['slug' => 'plastic-injection-moulding-machine', 'name' => 'Plastic Injection Moulding Machine'],
                     ['slug' => 'other', 'name' => 'Other'],
                 ],
@@ -88,16 +113,74 @@ class MachineCatalogService
      */
     public function categoryGroupsWithCounts(): array
     {
-        $machines = $this->allMachines();
+        $locale = app()->getLocale();
 
-        return array_map(function (array $group) use ($machines): array {
-            $group['machineCount'] = count(array_filter(
-                $machines,
-                fn (array $m): bool => $m['category'] === $group['slug']
-            ));
+        return Cache::remember("ekamaju.catalog.categories_with_counts.{$locale}.v1", self::CACHE_TTL_SECONDS, function (): array {
+            $machines = $this->allMachines();
 
-            return $group;
-        }, $this->categoryGroups());
+            return array_map(function (array $group) use ($machines): array {
+                $group['machineCount'] = count(array_filter(
+                    $machines,
+                    fn (array $m): bool => $m['category'] === $group['slug']
+                ));
+
+                return $group;
+            }, $this->categoryGroups());
+        });
+    }
+
+    /**
+     * Indeks pencarian mesin ringkas yang di-cache per bahasa untuk navbar & RFQ global.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function searchIndex(): array
+    {
+        $locale = app()->getLocale();
+        if (isset($this->memoizedSearchIndex[$locale])) {
+            return $this->memoizedSearchIndex[$locale];
+        }
+
+        return $this->memoizedSearchIndex[$locale] = Cache::remember(
+            "ekamaju.catalog.search_index.{$locale}.v1",
+            self::CACHE_TTL_SECONDS,
+            function (): array {
+                return array_map(
+                    fn (array $m): array => [
+                        'id' => $m['id'],
+                        'slug' => $m['slug'] ?? $m['id'],
+                        'code' => $m['code'],
+                        'name' => $m['name'],
+                        'brand' => $m['brand'] ?? '',
+                        'category' => $m['category'],
+                        'categoryLabel' => $m['categoryLabel'] ?? '',
+                        'subcategory' => $m['subcategory'] ?? '',
+                        'subcategoryLabel' => $m['subcategoryLabel'] ?? '',
+                        'shortDesc' => $m['shortDesc'] ?? '',
+                        'isHot' => (bool) ($m['isHot'] ?? false),
+                        'url' => route('product.detail', [
+                            'category' => $m['category'],
+                            'slug' => $m['slug'] ?? $m['id'],
+                        ]),
+                    ],
+                    $this->allMachines()
+                );
+            }
+        );
+    }
+
+    /**
+     * Bersihkan seluruh cache katalog saat data produk diperbarui.
+     */
+    public function clearCache(): void
+    {
+        $this->memoizedCategories = [];
+        $this->memoizedSearchIndex = [];
+        foreach (['id', 'en'] as $loc) {
+            Cache::forget("ekamaju.catalog.categories_with_counts.{$loc}.v1");
+            Cache::forget("ekamaju.catalog.search_index.{$loc}.v1");
+        }
+        Cache::forget('ekamaju.sitemap.xml.v1');
     }
 
     /**
@@ -154,6 +237,37 @@ class MachineCatalogService
      * @return array<int, array<string, mixed>>
      */
     public function allMachines(): array
+    {
+        $items = $this->rawMachines();
+        if (app()->getLocale() !== 'en') {
+            return $items;
+        }
+
+        $catNames = [];
+        $subNames = [];
+        foreach ($this->categoryGroups() as $group) {
+            $catNames[$group['slug']] = $group['name'];
+            foreach ($group['subcategories'] as $sub) {
+                $subNames[$sub['slug']] = $sub['name'];
+            }
+        }
+
+        return array_map(function (array $m) use ($catNames, $subNames): array {
+            if (isset($catNames[$m['category']])) {
+                $m['categoryLabel'] = $catNames[$m['category']];
+            }
+            if (! empty($m['subcategory']) && isset($subNames[$m['subcategory']])) {
+                $m['subcategoryLabel'] = $subNames[$m['subcategory']];
+            }
+
+            return $m;
+        }, $items);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function rawMachines(): array
     {
         return [
             // ================= MESIN GRAFIKA =================

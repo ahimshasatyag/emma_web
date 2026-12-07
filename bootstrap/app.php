@@ -4,6 +4,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,11 +15,29 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
         $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\ResolveViteAssets::class,
+            \App\Http\Middleware\SecurityHeaders::class,
+            \App\Http\Middleware\CachePublicResponse::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        $exceptions->report(function (\Throwable $e): void {
+            try {
+                $request = request();
+                Log::error('[EkaMaju Monitor] Unhandled exception', [
+                    'exception' => $e::class,
+                    'message' => $e->getMessage(),
+                    'url' => $request?->fullUrl(),
+                    'method' => $request?->method(),
+                    'ip' => $request?->ip(),
+                ]);
+            } catch (\Throwable) {
+                // Pastikan logger monitoring tidak menimbulkan error sekunder
+            }
+        });
     })->create();

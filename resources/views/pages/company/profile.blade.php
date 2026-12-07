@@ -216,7 +216,7 @@
                     <div class="md:col-span-5 flex flex-col items-start justify-between">
                         <h2 data-reveal="up" data-emm-text-block
                             class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-on-surface dark:text-white leading-none">
-                            Core Values
+                            {{ __('pages.company.core_values_title') }}
                         </h2>
 
                         <!-- Ruang terbuka lega (atas & bawah tidak mepet) tempat Logo 3D tampil tajam tanpa blur -->
@@ -226,7 +226,7 @@
                         <div data-reveal="up" data-reveal-delay="150" data-emm-text-block class="hidden md:block">
                             <a href="{{ route('home') }}#pembiayaan"
                                 class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm lg:text-base font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-lg shadow-primary/30 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
-                                <span>Solusi Leasing</span>
+                                <span>{{ __('pages.company.leasing_cta') }}</span>
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                 </svg>
@@ -253,7 +253,7 @@
                     <div data-reveal="up" data-reveal-delay="200" data-emm-text-block class="md:hidden pt-2">
                         <a href="{{ route('home') }}#pembiayaan"
                             class="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary shadow-lg shadow-primary/30 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
-                            <span>Solusi Leasing</span>
+                            <span>{{ __('pages.company.leasing_cta') }}</span>
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                             </svg>
@@ -273,7 +273,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
                 <div data-reveal="up" class="text-center">
                     <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight uppercase text-on-surface dark:text-white">
-                        PARTNER MEREK BERLISENSI RESMI
+                        {{ __('pages.home.partners_title') }}
                     </h2>
                 </div>
             </div>

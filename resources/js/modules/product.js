@@ -1,7 +1,3 @@
-/**
- * Product Category Page (/product/{category}):
- * - Dropdown Sub-Kategori + Live Search + Shimmer Skeleton Transition
- */
 export function initProductCategoryPage() {
     const root = document.getElementById('product-category-page');
     const grid = document.getElementById('product-cat-grid');

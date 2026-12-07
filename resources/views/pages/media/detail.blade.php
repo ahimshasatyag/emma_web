@@ -39,7 +39,7 @@
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
-                    <span>Kembali</span>
+                    <span>{{ __('pages.media.back') }}</span>
                 </a>
             </div>
         </div>
@@ -98,7 +98,7 @@
                     @if (!empty($article['highlights']))
                         <div class="space-y-3">
                             <div class="text-[11px] font-bold uppercase tracking-widest text-primary dark:text-inverse-primary">
-                                Poin Utama
+                                {{ __('pages.media.highlights') }}
                             </div>
                             <ul class="space-y-2.5 text-xs sm:text-sm text-on-surface-variant dark:text-inverse-on-surface/85 leading-relaxed">
                                 @foreach ($article['highlights'] as $point)
@@ -127,13 +127,13 @@
                             NEWSROOM
                         </span>
                         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-on-surface dark:text-white mt-1">
-                            Berita Lainnya
+                            {{ __('pages.media.other_news') }}
                         </h2>
                     </div>
 
                     <a href="{{ route('media.all') }}"
                         class="group relative inline-flex items-center gap-1.5 pb-1 text-xs sm:text-sm font-semibold text-primary dark:text-inverse-primary after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-primary dark:after:bg-inverse-primary after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:ease-out">
-                        <span>Lihat Semua Berita</span>
+                        <span>{{ __('pages.media.view_all_news') }}</span>
                         <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>

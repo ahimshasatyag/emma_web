@@ -19,10 +19,10 @@
         <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16">
             <div data-reveal="up" class="max-w-3xl mx-auto text-center">
                 <h1 class="text-3xl sm:text-4xl lg:text-[48px] font-extrabold tracking-tight text-white leading-tight drop-shadow-sm">
-                    Produk
+                    {{ __('pages.product.title') }}
                 </h1>
                 <p class="mt-3.5 text-sm sm:text-base lg:text-[17px] text-white/90 leading-relaxed max-w-2xl mx-auto">
-                    Telusuri rangkaian lengkap <strong class="text-white">Mesin Grafika</strong>, <strong class="text-white">Mesin Pengemasan</strong>, <strong class="text-white">Mesin Karton Box</strong>, dan <strong class="text-white">Mesin Plastik</strong> untuk kebutuhan lini produksi Anda.
+                    {{ __('pages.product.subtitle') }}
                 </p>
             </div>
         </div>
@@ -49,10 +49,10 @@
                         <!-- Footer Ringkas Card -->
                         <div class="px-4 py-3.5 flex items-center justify-between gap-2 bg-surface dark:bg-cad-dark-card">
                             <span class="text-xs font-mono text-outline dark:text-outline-variant">
-                                {{ $group['machineCount'] }} Unit Tersedia
+                                {{ __('pages.product.units_available', ['count' => $group['machineCount']]) }}
                             </span>
                             <span class="inline-flex items-center gap-1 text-xs font-semibold text-primary dark:text-inverse-primary group-hover:translate-x-0.5 transition-transform">
-                                Lihat Mesin
+                                {{ __('pages.product.view_machines') }}
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                 </svg>
@@ -73,24 +73,24 @@
                 class="rounded-2xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-sm">
                 <div class="max-w-2xl">
                     <span class="text-xs font-bold uppercase tracking-widest text-primary dark:text-inverse-primary">
-                        KONSULTASI MESIN INDUSTRI
+                        {{ __('pages.product.consult_eyebrow') }}
                     </span>
                     <h2 class="mt-1.5 text-xl sm:text-2xl font-bold tracking-tight text-on-surface dark:text-white">
-                        Butuh rekomendasi mesin sesuai kapasitas produksi Anda?
+                        {{ __('pages.product.consult_title') }}
                     </h2>
                     <p class="mt-2 text-sm text-on-surface-variant dark:text-outline-variant leading-relaxed">
-                        Tim spesialis PT. Eka Maju Mesinindo siap membantu memilihkan spesifikasi unit terbaik, jadwal demo mesin di showroom, hingga skema penawaran yang paling sesuai.
+                        {{ __('pages.product.consult_desc') }}
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3 shrink-0">
                     <a href="{{ route('home') }}#katalog"
                         class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-surface dark:bg-cad-dark-bg text-on-surface dark:text-white text-sm font-semibold hover:border-primary dark:hover:border-inverse-primary hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
-                        Lihat Hot Products
+                        {{ __('pages.product.view_hot_products') }}
                     </a>
                     <a href="{{ route('contact') }}"
                         class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.03] active:scale-110">
-                        Hubungi Tim Penjualan
+                        {{ __('pages.product.contact_sales') }}
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                         </svg>

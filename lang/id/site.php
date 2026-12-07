@@ -1,0 +1,65 @@
+<?php
+
+return [
+    'skip_to_content' => 'Langsung ke konten utama',
+    'default_description' => 'PT. Eka Maju Mesinindo menghadirkan distribusi mesin grafika, pengemasan, dus karton, dan plastik injeksi berstandar ISO 9001:2015 sejak 1982.',
+
+    'nav' => [
+        'company' => 'Perusahaan',
+        'product' => 'Produk',
+        'media' => 'Media',
+        'contact' => 'Kontak',
+        'search_placeholder' => 'Cari mesin...',
+        'search_mobile_placeholder' => 'Cari kode / nama mesin...',
+        'clear_search' => 'Hapus pencarian',
+        'search_machine' => 'Cari Mesin',
+        'toggle_theme' => 'Ganti Mode Terang / Gelap',
+        'rfq_cart' => 'Keranjang RFQ',
+        'open_menu' => 'Buka Menu',
+        'language_label' => 'Pilih Bahasa',
+    ],
+
+    'footer' => [
+        'contact_us' => 'HUBUNGI KAMI',
+        'head_office' => 'Kantor Pusat',
+        'east_java_branch' => 'Cabang Jawa Timur',
+        'company' => 'PERUSAHAAN',
+        'company_profile' => 'Profil Perusahaan',
+        'partners_brands' => 'Partner & Merek',
+        'financing_solutions' => 'Solusi Pembiayaan',
+        'contact_link' => 'Hubungi Kami',
+        'products' => 'PRODUK',
+        'graphic_machines' => 'Mesin Grafika',
+        'packaging_machines' => 'Mesin Pengemas',
+        'carton_box_machines' => 'Mesin Dus Karton',
+        'plastic_machines' => 'Mesin Plastik',
+        'media' => 'MEDIA',
+        'news_events' => 'Berita & Acara',
+        'tutorial' => 'Tutorial',
+        'rights' => 'Hak Cipta Dilindungi.',
+    ],
+
+    'cart' => [
+        'subtitle' => 'PERMINTAAN PENAWARAN',
+        'title' => 'Keranjang Penawaran',
+        'close' => 'Tutup Keranjang',
+        'total_selected' => 'TOTAL UNIT DIPILIH',
+        'unit' => 'unit',
+        'request_quote' => 'Minta Penawaran',
+        'empty_title' => 'Keranjang penawaran masih kosong',
+        'empty_desc' => 'Pilih mesin industri yang Anda butuhkan untuk membuat permintaan penawaran.',
+        'browse_products' => 'Lihat Produk',
+        'opened_sr' => 'Keranjang Penawaran dibuka.',
+        'closed_sr' => 'Keranjang Penawaran ditutup.',
+        'removed_toast' => 'dihapus dari Keranjang Penawaran.',
+        'quote_saved_toast' => 'Kode produk berhasil disiapkan untuk formulir Permintaan Penawaran.',
+    ],
+
+    'errors' => [
+        '404_badge' => 'Error 404',
+        '404_title' => 'Halaman Tidak Ditemukan',
+        '404_desc' => 'Maaf, halaman atau produk mesin yang Anda cari tidak tersedia atau telah dipindahkan.',
+        'back_home' => 'Kembali ke Beranda',
+        'view_catalog' => 'Lihat Katalog Produk',
+    ],
+];

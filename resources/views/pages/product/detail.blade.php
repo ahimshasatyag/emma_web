@@ -10,7 +10,7 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-outline dark:text-outline-variant">
                 <a href="{{ route('product') }}" class="hover:text-primary dark:hover:text-inverse-primary transition">
-                    Product
+                    {{ __('site.nav.product') }}
                 </a>
                 <span>/</span>
                 <a href="{{ route('product.category', $currentCategory['slug']) }}" class="hover:text-primary dark:hover:text-inverse-primary transition">
@@ -28,7 +28,7 @@
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
-                    <span>Kembali</span>
+                    <span>{{ __('pages.product.back') }}</span>
                 </a>
             </div>
         </div>
@@ -72,14 +72,14 @@
                     <div class="grid grid-cols-3 gap-3">
                         <div class="p-3.5 rounded-xl border border-outline-variant/60 dark:border-cad-dark-line bg-background/60 dark:bg-cad-dark-card text-center">
                             <div class="text-xs font-bold text-primary dark:text-inverse-primary">ISO 9001:2015</div>
-                            <div class="text-[11px] text-outline dark:text-outline-variant mt-0.5">Standar Mutu</div>
+                            <div class="text-[11px] text-outline dark:text-outline-variant mt-0.5">{{ __('pages.product.iso_label') }}</div>
                         </div>
                         <div class="p-3.5 rounded-xl border border-outline-variant/60 dark:border-cad-dark-line bg-background/60 dark:bg-cad-dark-card text-center">
-                            <div class="text-xs font-bold text-primary dark:text-inverse-primary">Instalasi &amp; Training</div>
-                            <div class="text-[11px] text-outline dark:text-outline-variant mt-0.5">Teknisi Resmi</div>
+                            <div class="text-xs font-bold text-primary dark:text-inverse-primary">{{ __('pages.product.install_title') }}</div>
+                            <div class="text-[11px] text-outline dark:text-outline-variant mt-0.5">{{ __('pages.product.install_label') }}</div>
                         </div>
                         <div class="p-3.5 rounded-xl border border-outline-variant/60 dark:border-cad-dark-line bg-background/60 dark:bg-cad-dark-card text-center">
-                            <div class="text-xs font-bold text-primary dark:text-inverse-primary">Suku Cadang</div>
+                            <div class="text-xs font-bold text-primary dark:text-inverse-primary">{{ __('pages.product.sparepart_title') }}</div>
                             <div class="text-[11px] text-outline dark:text-outline-variant mt-0.5">Jakarta &amp; Sidoarjo</div>
                         </div>
                     </div>
@@ -108,7 +108,7 @@
                     @if (!empty($machine['features']))
                         <div class="p-5 rounded-2xl border border-outline-variant/60 dark:border-cad-dark-line bg-background/60 dark:bg-cad-dark-card space-y-3">
                             <h2 class="text-xs font-bold uppercase tracking-wider text-primary dark:text-inverse-primary">
-                                Keunggulan &amp; Fitur Utama
+                                {{ __('pages.product.features_title') }}
                             </h2>
                             <ul class="space-y-2.5">
                                 @foreach ($machine['features'] as $feature)
@@ -130,7 +130,7 @@
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                             </svg>
-                            + Tambah ke Keranjang RFQ
+                            {{ __('pages.product.add_to_rfq') }}
                         </button>
                     </div>
                 </div>
@@ -142,10 +142,10 @@
                     <div class="rounded-2xl border border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card overflow-hidden">
                         <div class="px-6 py-4 border-b border-outline-variant/60 dark:border-cad-dark-line bg-elevation-1/70 dark:bg-cad-dark-bg/60 flex items-center justify-between">
                             <h2 class="text-sm sm:text-base font-bold text-on-surface dark:text-white">
-                                Spesifikasi Teknis — {{ $machine['code'] }}
+                                {{ __('pages.product.tech_specs') }} — {{ $machine['code'] }}
                             </h2>
                             <span class="font-mono text-[11px] text-outline dark:text-outline-variant">
-                                TECHNICAL SHEET
+                                {{ __('pages.product.tech_sheet') }}
                             </span>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-outline-variant/40 dark:divide-cad-dark-line">
@@ -178,15 +178,15 @@
                 <div data-reveal="up" class="flex flex-wrap items-end justify-between gap-4">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-widest text-primary dark:text-inverse-primary">
-                            REKOMENDASI TERKAIT
+                            {{ __('pages.product.related_eyebrow') }}
                         </span>
                         <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-on-surface dark:text-white">
-                            Mesin Lainnya di {{ $currentCategory['name'] }}
+                            {{ __('pages.product.related_title', ['category' => $currentCategory['name']]) }}
                         </h2>
                     </div>
                     <a href="{{ route('product.category', $currentCategory['slug']) }}"
                         class="group relative inline-flex items-center gap-1.5 pb-1 text-sm font-semibold text-primary dark:text-inverse-primary after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-primary dark:after:bg-inverse-primary after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:ease-out">
-                        <span>Lihat Semua {{ $currentCategory['name'] }}</span>
+                        <span>{{ __('pages.product.view_all_category', ['category' => $currentCategory['name']]) }}</span>
                         <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>

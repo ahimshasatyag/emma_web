@@ -1,11 +1,3 @@
-/**
- * Core UI Utilities:
- * - Toast Notification & Safe Clipboard Copy
- * - Animated Dark/Light Theme Toggle (Circular View Transition)
- * - Bi-Directional Scroll Reveal Engine
- * - Page Skeleton Screen Dismissal
- * - Smooth Page Navigation & Back-Button Scroll Restoration
- */
 
 export function showToast(message, type = 'info') {
     const container = document.getElementById('toast-container');
@@ -208,7 +200,7 @@ export function initPageSkeleton() {
         if (pageSkeleton.dataset.dismissed) return;
         pageSkeleton.dataset.dismissed = '1';
         pageSkeleton.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => pageSkeleton.remove(), 500);
+        setTimeout(() => pageSkeleton.remove(), 320);
     };
 
     let skeletonStarted = false;
@@ -216,7 +208,7 @@ export function initPageSkeleton() {
         if (skeletonStarted) return;
         skeletonStarted = true;
 
-        const minShowTime = 750;
+        const minShowTime = 220;
         const startTime = performance.now();
 
         const scheduleHide = () => {
@@ -229,7 +221,7 @@ export function initPageSkeleton() {
             scheduleHide();
         } else {
             window.addEventListener('load', scheduleHide, { once: true });
-            setTimeout(hidePageSkeleton, 2200);
+            setTimeout(hidePageSkeleton, 1200);
         }
     };
 

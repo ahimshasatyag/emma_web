@@ -6,10 +6,10 @@
         <!-- Header Drawer -->
         <div class="p-5 border-b border-outline-variant/70 dark:border-cad-dark-line flex items-center justify-between">
             <div>
-                <div class="font-mono text-[10px] text-primary dark:text-inverse-primary uppercase">REQUEST FOR QUOTATION</div>
-                <h3 class="font-semibold text-lg text-on-surface dark:text-white">Keranjang Penawaran</h3>
+                <div class="font-mono text-[10px] text-primary dark:text-inverse-primary uppercase">{{ __('site.cart.subtitle') }}</div>
+                <h3 class="font-semibold text-lg text-on-surface dark:text-white">{{ __('site.cart.title') }}</h3>
             </div>
-            <button id="close-cart-btn" type="button" aria-label="Tutup Keranjang"
+            <button id="close-cart-btn" type="button" aria-label="{{ __('site.cart.close') }}"
                 class="p-2 rounded-lg border border-outline-variant dark:border-cad-dark-line hover:bg-elevation-2 dark:hover:bg-cad-dark-bg hover:scale-105 active:scale-110 transition-all duration-200 ease-out">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
@@ -25,12 +25,12 @@
         <!-- Footer Drawer: Ringkasan & Tombol Minta Penawaran -->
         <div id="cart-footer" class="hidden p-5 border-t border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card space-y-3">
             <div class="flex items-center justify-between text-xs font-mono">
-                <span class="text-outline dark:text-outline-variant">TOTAL UNIT DIPILIH</span>
-                <span id="cart-footer-total" class="font-semibold text-on-surface dark:text-white">0 unit</span>
+                <span class="text-outline dark:text-outline-variant">{{ __('site.cart.total_selected') }}</span>
+                <span id="cart-footer-total" class="font-semibold text-on-surface dark:text-white">0 {{ __('site.cart.unit') }}</span>
             </div>
             <button id="cart-request-quote-btn" type="button"
                 class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.02] active:scale-105">
-                <span>Minta Penawaran</span>
+                <span>{{ __('site.cart.request_quote') }}</span>
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>

@@ -1,8 +1,3 @@
-/**
- * Media Pages:
- * - /media: Filter Kategori dengan Shimmer Skeleton + Featured & Compact Layout
- * - /media/semua: Filter Kategori + Live Search + Pagination (<< < 1 2 3 ... > >>)
- */
 export function initMediaPage() {
     const mediaGrid = document.getElementById('media-grid');
     if (!mediaGrid) return;

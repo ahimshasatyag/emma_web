@@ -1,8 +1,3 @@
-/**
- * Home Page Interactions:
- * - Full-Bleed Hero Partner Banner Carousel (Autoplay, Prev/Next, Dots, Swipe, Keyboard)
- * - Real-Time Hot Products Catalog Filter (with Shimmer Skeleton Transition)
- */
 export function initHomePage({ onResetExternalSearch = null } = {}) {
     initHeroCarousel();
     return initCatalogFilter(onResetExternalSearch);
@@ -85,7 +80,7 @@ function initHeroCarousel() {
 
 function initCatalogFilter(onResetExternalSearch) {
     const gridEl = document.getElementById('product-grid');
-    if (!gridEl) return { setSearchQuery: () => {} };
+    if (!gridEl) return { setSearchQuery: () => { } };
 
     let activeCategory = 'all';
     let searchQuery = '';

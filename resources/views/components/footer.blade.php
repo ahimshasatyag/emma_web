@@ -31,14 +31,14 @@
             <!-- Kolom Kiri (6 cols): HUBUNGI KAMI (Kantor Pusat & Cabang Jawa Timur) -->
             <div class="lg:col-span-6">
                 <h3 class="text-xs font-bold tracking-wider uppercase text-primary dark:text-inverse-primary mb-5">
-                    HUBUNGI KAMI
+                    {{ __('site.footer.contact_us') }}
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[13px] leading-relaxed text-on-surface-variant dark:text-outline-variant">
                     <!-- Kantor Pusat -->
                     <div class="space-y-3">
                         <div>
-                            <div class="font-semibold text-on-surface dark:text-white mb-1.5">Kantor Pusat</div>
+                            <div class="font-semibold text-on-surface dark:text-white mb-1.5">{{ __('site.footer.head_office') }}</div>
                             <p>Jl. Terusan Bandengan Utara No.16 / B 3-4, Jakarta Utara 14450, Indonesia</p>
                         </div>
                         <div class="space-y-1.5 pt-1 text-xs">
@@ -61,7 +61,7 @@
 
                     <!-- Cabang Jawa Timur -->
                     <div class="sm:border-l sm:border-outline-variant/50 dark:sm:border-cad-dark-line sm:pl-6">
-                        <div class="font-semibold text-on-surface dark:text-white mb-1.5">Cabang Jawa Timur</div>
+                        <div class="font-semibold text-on-surface dark:text-white mb-1.5">{{ __('site.footer.east_java_branch') }}</div>
                         <p>
                             Pergudangan SIRIE (Sidoarjo Rangkah Industri Estate) Nomor F8, Jl. Raya Lingkar Timur KM 5.5,
                             Rangkah Kidul, Sidoarjo, Jawa Timur 61234
@@ -75,31 +75,31 @@
                 <!-- PERUSAHAAN -->
                 <div>
                     <h3 class="text-xs font-bold tracking-wider uppercase text-primary dark:text-inverse-primary mb-5">
-                        PERUSAHAAN
+                        {{ __('site.footer.company') }}
                     </h3>
                     <ul class="space-y-3 text-[13px] text-on-surface-variant dark:text-outline-variant">
                         <li>
                             <a href="{{ route('company.profile') }}"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Profil Perusahaan
+                                {{ __('site.footer.company_profile') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('home') }}#partner-merk"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Partner &amp; Merek
+                                {{ __('site.footer.partners_brands') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('home') }}#pembiayaan"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Solusi Pembiayaan
+                                {{ __('site.footer.financing_solutions') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('contact') }}"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Hubungi Kami
+                                {{ __('site.footer.contact_link') }}
                             </a>
                         </li>
                     </ul>
@@ -108,31 +108,31 @@
                 <!-- PRODUK -->
                 <div>
                     <h3 class="text-xs font-bold tracking-wider uppercase text-primary dark:text-inverse-primary mb-5">
-                        PRODUK
+                        {{ __('site.footer.products') }}
                     </h3>
                     <ul class="space-y-3 text-[13px] text-on-surface-variant dark:text-outline-variant">
                         <li>
                             <a href="{{ route('product.category', 'grafika') }}"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Mesin Grafika
+                                {{ __('site.footer.graphic_machines') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('product.category', 'pengemas') }}"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Mesin Pengemas
+                                {{ __('site.footer.packaging_machines') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('product.category', 'karton') }}"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Mesin Dus Karton
+                                {{ __('site.footer.carton_box_machines') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('product.category', 'plastik') }}"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Mesin Plastik
+                                {{ __('site.footer.plastic_machines') }}
                             </a>
                         </li>
                     </ul>
@@ -141,19 +141,19 @@
                 <!-- MEDIA -->
                 <div class="col-span-2 sm:col-span-1">
                     <h3 class="text-xs font-bold tracking-wider uppercase text-primary dark:text-inverse-primary mb-5">
-                        MEDIA
+                        {{ __('site.footer.media') }}
                     </h3>
                     <ul class="space-y-3 text-[13px] text-on-surface-variant dark:text-outline-variant">
                         <li>
                             <a href="{{ route('media') }}"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Berita &amp; Acara
+                                {{ __('site.footer.news_events') }}
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('home') }}#cara-rfq"
                                 class="inline-block origin-left hover:text-primary dark:hover:text-inverse-primary hover:translate-x-0.5 active:scale-110 transition-all duration-200 ease-out">
-                                Tutorial
+                                {{ __('site.footer.tutorial') }}
                             </a>
                         </li>
                     </ul>
@@ -166,7 +166,7 @@
     <!-- Bottom Copyright Bar -->
     <div class="border-t border-outline-variant/70 dark:border-cad-dark-line bg-elevation-1/60 dark:bg-cad-dark-card/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-xs text-on-surface-variant dark:text-outline-variant">
-            Copyright &copy; {{ date('Y') }} <span class="font-medium text-on-surface dark:text-white">PT. Eka Maju Mesinindo</span>. All Rights Reserved.
+            Copyright &copy; {{ date('Y') }} <span class="font-medium text-on-surface dark:text-white">PT. Eka Maju Mesinindo</span>. {{ __('site.footer.rights') }}
         </div>
     </div>
 </footer>

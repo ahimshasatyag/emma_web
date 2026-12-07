@@ -1,9 +1,4 @@
-/**
- * Navbar Interactions:
- * - Animated Floating Mobile Menu (Hamburger -> X)
- * - Floating Mobile Search Panel
- * - Desktop Live Search Results Dropdown
- */
+
 export function initNavbar({ machines = [], onSearchChange = null } = {}) {
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -35,10 +30,11 @@ export function initNavbar({ machines = [], onSearchChange = null } = {}) {
         mobileSearchPanel.classList.toggle('pointer-events-none', !open);
     };
 
+    const isEn = window.__EKAMAJU_I18N__?.locale === 'en';
     const setMobileMenuOpen = (open) => {
         if (!mobileMenu || !mobileMenuBtn) return;
         mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        mobileMenuBtn.setAttribute('aria-label', open ? 'Tutup Menu' : 'Buka Menu');
+        mobileMenuBtn.setAttribute('aria-label', open ? (isEn ? 'Close Menu' : 'Tutup Menu') : (isEn ? 'Open Menu' : 'Buka Menu'));
         mobileMenu.classList.toggle('opacity-100', open);
         mobileMenu.classList.toggle('translate-y-0', open);
         mobileMenu.classList.toggle('scale-100', open);
@@ -66,7 +62,7 @@ export function initNavbar({ machines = [], onSearchChange = null } = {}) {
         const html = matched.length === 0
             ? `
                 <div class="p-4 text-center text-xs text-outline dark:text-outline-variant">
-                    Tidak ada mesin yang cocok dengan pencarian Anda.
+                    ${isEn ? 'No machines match your search.' : 'Tidak ada mesin yang cocok dengan pencarian Anda.'}
                 </div>
             `
             : matched
