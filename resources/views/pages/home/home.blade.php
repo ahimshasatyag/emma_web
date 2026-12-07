@@ -70,6 +70,7 @@
          SECTION 01: FULL-BLEED HERO PARTNER BANNER CAROUSEL (100% WIDTH)
     =================================================================== -->
     <section id="beranda" class="relative w-full border-b border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card">
+        <h1 class="sr-only">PT. Eka Maju Mesinindo — {{ __('site.default_description') }}</h1>
         <div id="hero-banner-carousel" tabindex="0" class="relative w-full overflow-hidden focus:outline-none">
             <!-- Viewport Gambar Banner Full-Width Edge-to-Edge -->
             <div class="relative w-full overflow-hidden bg-white">
@@ -79,7 +80,8 @@
                             <img src="{{ asset($banner['image']) }}"
                                 alt="{{ $banner['brand'] }} — {{ $banner['title'] }}"
                                 class="w-full aspect-[1248/486] object-cover block select-none"
-                                loading="{{ $loop->first ? 'eager' : 'lazy' }}" />
+                                loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+                                fetchpriority="{{ $loop->first ? 'high' : 'auto' }}" />
                         </div>
                     @endforeach
                 </div>

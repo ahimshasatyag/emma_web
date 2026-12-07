@@ -14,6 +14,10 @@ class ContactController extends Controller
         $seo = [
             'title' => __('pages.contact.title') . ' — PT. Eka Maju Mesinindo',
             'description' => __('pages.contact.subtitle'),
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => __('pages.contact.title'), 'url' => route('contact')],
+            ],
         ];
 
         $salesContacts = [

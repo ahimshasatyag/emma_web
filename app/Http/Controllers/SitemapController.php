@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\Cache;
 
 class SitemapController extends Controller
 {
-    public function __invoke(MachineCatalogService $catalog): Response
+    public function __invoke(MachineCatalogService $catalog, MediaController $media): Response
     {
-        $xml = Cache::remember('ekamaju.sitemap.xml.v1', 3600, function () use ($catalog): string {
+        $xml = Cache::remember('ekamaju.sitemap.xml.v2', 3600, function () use ($catalog, $media): string {
             $lastmod = now()->toDateString();
 
             $urls = [
@@ -34,6 +34,14 @@ class SitemapController extends Controller
                 $urls[] = [
                     'loc' => $machine['url'],
                     'priority' => '0.75',
+                    'changefreq' => 'monthly',
+                ];
+            }
+
+            foreach ($media->articleSlugs() as $slug) {
+                $urls[] = [
+                    'loc' => route('media.show', ['slug' => $slug]),
+                    'priority' => '0.7',
                     'changefreq' => 'monthly',
                 ];
             }

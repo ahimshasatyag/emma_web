@@ -11,6 +11,8 @@
         :description="$seo['description'] ?? __('site.default_description')"
         :image="$seo['image'] ?? null"
         :type="$seo['type'] ?? 'website'"
+        :breadcrumbs="$seo['breadcrumbs'] ?? []"
+        :schema="$seo['schema'] ?? null"
     />
 
     <!-- Cegah flash tema sebelum render pertama -->

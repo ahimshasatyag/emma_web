@@ -17,6 +17,10 @@ class MediaController extends Controller
         $seo = [
             'title' => __('pages.media.title') . ' — PT. Eka Maju Mesinindo',
             'description' => __('pages.media.subtitle'),
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => __('pages.media.title'), 'url' => route('media')],
+            ],
         ];
 
         return view('pages.media.media', compact('seo', 'categories', 'articles'));
@@ -34,6 +38,11 @@ class MediaController extends Controller
         $seo = [
             'title' => __('pages.media.all_title') . ' — PT. Eka Maju Mesinindo',
             'description' => __('pages.media.all_subtitle'),
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => __('pages.media.title'), 'url' => route('media')],
+                ['name' => __('pages.media.all_title'), 'url' => route('media.all')],
+            ],
         ];
 
         return view('pages.media.all', compact('seo', 'categories', 'articles', 'activeCategory'));
@@ -64,9 +73,41 @@ class MediaController extends Controller
         ));
         $relatedArticles = array_slice($relatedArticles, 0, 3);
 
+        $articleUrl = route('media.show', $article['id']);
+        $articleImg = ! empty($article['image']) ? asset($article['image']) : asset('images/logo_icon.png');
+
         $seo = [
             'title' => $article['title'] . ' — PT. Eka Maju Mesinindo',
             'description' => $article['excerpt'],
+            'image' => $articleImg,
+            'type' => 'article',
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => __('pages.media.title'), 'url' => route('media')],
+                ['name' => $article['title'], 'url' => $articleUrl],
+            ],
+            'schema' => [
+                '@type' => 'NewsArticle',
+                'headline' => $article['title'],
+                'description' => $article['excerpt'],
+                'image' => [$articleImg],
+                'mainEntityOfPage' => [
+                    '@type' => 'WebPage',
+                    '@id' => $articleUrl,
+                ],
+                'author' => [
+                    '@type' => 'Organization',
+                    'name' => 'PT. Eka Maju Mesinindo',
+                ],
+                'publisher' => [
+                    '@type' => 'Organization',
+                    'name' => 'PT. Eka Maju Mesinindo',
+                    'logo' => [
+                        '@type' => 'ImageObject',
+                        'url' => asset('images/logo_icon.png'),
+                    ],
+                ],
+            ],
         ];
 
         return view('pages.media.detail', compact('seo', 'article', 'relatedArticles'));
@@ -86,6 +127,16 @@ class MediaController extends Controller
             ['slug' => 'mesin-baru', 'label' => $isEn ? 'Machinery' : 'Mesin'],
             ['slug' => 'perusahaan', 'label' => $isEn ? 'Information' : 'Informasi'],
         ];
+    }
+
+    /**
+     * Daftar slug seluruh artikel Media untuk dynamic sitemap.xml.
+     *
+     * @return array<int, string>
+     */
+    public function articleSlugs(): array
+    {
+        return array_column($this->rawArticles(), 'id');
     }
 
     /**

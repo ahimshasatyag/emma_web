@@ -14,6 +14,11 @@ class CompanyProfileController extends Controller
         $seo = [
             'title' => __('pages.company.seo_title'),
             'description' => __('pages.company.seo_desc'),
+            'image' => asset('images/company1.png'),
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => __('site.nav.company'), 'url' => route('company.profile')],
+            ],
         ];
 
         $heroPillars = __('pages.company.hero_pillars');

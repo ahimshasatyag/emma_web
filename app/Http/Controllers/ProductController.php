@@ -22,6 +22,10 @@ class ProductController extends Controller
         $seo = [
             'title' => __('pages.product.title') . ' — PT. Eka Maju Mesinindo',
             'description' => __('pages.product.subtitle'),
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => __('pages.product.title'), 'url' => route('product')],
+            ],
         ];
 
         return view('pages.product.product', compact(
@@ -48,6 +52,12 @@ class ProductController extends Controller
         $seo = [
             'title' => $currentCategory['name'] . ' — PT. Eka Maju Mesinindo',
             'description' => $currentCategory['description'],
+            'image' => asset($currentCategory['image']),
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => __('pages.product.title'), 'url' => route('product')],
+                ['name' => $currentCategory['name'], 'url' => route('product.category', $currentCategory['slug'])],
+            ],
         ];
 
         return view('pages.product.category', compact(
@@ -79,9 +89,43 @@ class ProductController extends Controller
         $relatedMachines = $this->catalog->relatedMachines($category, $slug, 3);
         $machines = array_merge([$machine], $relatedMachines);
 
+        $detailUrl = route('product.detail', [$currentCategory['slug'], $machine['slug']]);
+        $productImage = ! empty($machine['image']) ? asset($machine['image']) : asset('images/logo_icon.png');
+
         $seo = [
             'title' => $machine['code'] . ' — ' . $machine['name'] . ' | PT. Eka Maju Mesinindo',
             'description' => $machine['shortDesc'],
+            'image' => $productImage,
+            'type' => 'product',
+            'breadcrumbs' => [
+                ['name' => 'Beranda', 'url' => route('home')],
+                ['name' => __('pages.product.title'), 'url' => route('product')],
+                ['name' => $currentCategory['name'], 'url' => route('product.category', $currentCategory['slug'])],
+                ['name' => $machine['code'], 'url' => $detailUrl],
+            ],
+            'schema' => [
+                '@type' => 'Product',
+                'name' => $machine['name'] . ' (' . $machine['code'] . ')',
+                'sku' => $machine['code'],
+                'mpn' => $machine['code'],
+                'description' => $machine['description'] ?? $machine['shortDesc'],
+                'image' => $productImage,
+                'category' => $currentCategory['name'],
+                'url' => $detailUrl,
+                'brand' => [
+                    '@type' => 'Brand',
+                    'name' => $machine['brand'] ?: 'PT. Eka Maju Mesinindo',
+                ],
+                'offers' => [
+                    '@type' => 'Offer',
+                    'url' => $detailUrl,
+                    'availability' => 'https://schema.org/InStock',
+                    'seller' => [
+                        '@type' => 'Organization',
+                        'name' => 'PT. Eka Maju Mesinindo',
+                    ],
+                ],
+            ],
         ];
 
         return view('pages.product.detail', compact(

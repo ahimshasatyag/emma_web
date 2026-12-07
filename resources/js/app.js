@@ -7,11 +7,6 @@ import {
 } from './modules/ui';
 import { initNavbar } from './modules/navbar';
 import { initCart } from './modules/cart';
-import { initHomePage } from './modules/home';
-import { initCompanyProfile3D, initStatCounters } from './modules/company';
-import { initProductCategoryPage } from './modules/product';
-import { initMediaAllPage, initMediaPage } from './modules/media';
-import { initContactPage } from './modules/contact';
 import {
     initInstantPrefetch,
     initMicroInteractions,
@@ -20,6 +15,14 @@ import {
 import { initBrowserPerfAudit } from './modules/perf-audit';
 import { initClientMonitoring } from './modules/monitoring';
 import { initAccessibility } from './modules/accessibility';
+
+const scheduleIdle = (cb) => {
+    if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(cb, { timeout: 1200 });
+    } else {
+        setTimeout(cb, 120);
+    }
+};
 
 document.addEventListener('DOMContentLoaded', () => {
     const serverData = window.__EKAMAJU_DATA__ || {};
@@ -30,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ? serverData.machines
         : searchMachines;
 
-    // Core UI & Global Navigation
+    // Core UI & Global Navigation (ringan & instan)
     initPageSkeleton();
     initThemeToggle();
     initSmoothNavigation();
@@ -45,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMicroInteractions();
     initBrowserPerfAudit();
 
-    // Global Cart & Navbar (memakai seluruh katalog mesin di semua halaman)
+    // Global Cart & Navbar
     initCart(searchMachines.length ? searchMachines : machines);
     let homeApi = null;
     const navbarApi = initNavbar({
@@ -53,14 +56,40 @@ document.addEventListener('DOMContentLoaded', () => {
         onSearchChange: (q) => homeApi?.setSearchQuery(q),
     });
 
-    // Page-Specific Modules
-    homeApi = initHomePage({
-        onResetExternalSearch: () => navbarApi?.resetSearch(),
-    });
-    initCompanyProfile3D();
-    initStatCounters();
-    initProductCategoryPage();
-    initMediaPage();
-    initMediaAllPage();
-    initContactPage();
+    // Dynamic Code-Splitting: Muat skrip visual/halaman berat secara lazy hanya di halaman terkait agar tidak menghambat LCP
+    if (document.getElementById('hero-banner-carousel') || document.getElementById('product-grid')) {
+        import('./modules/home').then(({ initHomePage }) => {
+            homeApi = initHomePage({
+                onResetExternalSearch: () => navbarApi?.resetSearch(),
+            });
+        });
+    }
+
+    if (document.getElementById('company-profile-stage')) {
+        scheduleIdle(() => {
+            import('./modules/company').then(({ initCompanyProfile3D, initStatCounters }) => {
+                initCompanyProfile3D();
+                initStatCounters();
+            });
+        });
+    }
+
+    if (document.getElementById('product-category-page')) {
+        import('./modules/product').then(({ initProductCategoryPage }) => {
+            initProductCategoryPage();
+        });
+    }
+
+    if (document.getElementById('media-grid') || document.getElementById('media-all-grid')) {
+        import('./modules/media').then(({ initMediaAllPage, initMediaPage }) => {
+            initMediaPage();
+            initMediaAllPage();
+        });
+    }
+
+    if (document.getElementById('contact-form') || document.getElementById('contact-province')) {
+        import('./modules/contact').then(({ initContactPage }) => {
+            initContactPage();
+        });
+    }
 });
