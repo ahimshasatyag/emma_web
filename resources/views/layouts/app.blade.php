@@ -22,6 +22,7 @@
         })();
     </script>
 
+    <link rel="stylesheet" href="{{ asset('poppins/poppins.css') }}" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('styles')

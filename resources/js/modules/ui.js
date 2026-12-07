@@ -91,7 +91,7 @@ export function initThemeToggle() {
 
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        if (typeof document.startViewTransition === 'function' && !prefersReduced) {
+        if (typeof document.startViewTransition === 'function' && !prefersReduced && document.visibilityState === 'visible') {
             const rect = themeToggleBtn.getBoundingClientRect();
             const x = e.clientX || rect.left + rect.width / 2;
             const y = e.clientY || rect.top + rect.height / 2;
@@ -100,23 +100,31 @@ export function initThemeToggle() {
                 Math.max(y, window.innerHeight - y),
             );
 
-            const transition = document.startViewTransition(() => applyTheme());
+            try {
+                const transition = document.startViewTransition(() => applyTheme());
 
-            transition.ready.then(() => {
-                document.documentElement.animate(
-                    {
-                        clipPath: [
-                            `circle(0px at ${x}px ${y}px)`,
-                            `circle(${endRadius}px at ${x}px ${y}px)`,
-                        ],
-                    },
-                    {
-                        duration: 520,
-                        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                        pseudoElement: '::view-transition-new(root)',
-                    },
-                );
-            });
+                transition.ready
+                    .then(() => {
+                        document.documentElement.animate(
+                            {
+                                clipPath: [
+                                    `circle(0px at ${x}px ${y}px)`,
+                                    `circle(${endRadius}px at ${x}px ${y}px)`,
+                                ],
+                            },
+                            {
+                                duration: 520,
+                                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                pseudoElement: '::view-transition-new(root)',
+                            },
+                        );
+                    })
+                    .catch(() => {
+                        // Abaikan jika transisi dibatalkan oleh browser
+                    });
+            } catch {
+                applyTheme();
+            }
         } else {
             document.documentElement.classList.add('theme-transitioning');
             applyTheme();
