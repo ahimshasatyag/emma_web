@@ -93,12 +93,6 @@
                                 class="inline-flex items-center px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-primary-container/60 dark:bg-secondary/40 text-primary dark:text-inverse-primary">
                                 {{ $currentCategory['name'] }}
                             </a>
-                            @if (!empty($machine['subcategoryLabel']))
-                                <a href="{{ route('product.category', ['category' => $currentCategory['slug'], 'sub' => $machine['subcategory']]) }}"
-                                    class="inline-flex items-center px-3 py-1 rounded-lg text-[11px] font-medium border border-outline-variant/70 dark:border-cad-dark-line text-on-surface-variant dark:text-outline-variant hover:border-primary transition">
-                                    {{ $machine['subcategoryLabel'] }}
-                                </a>
-                            @endif
                         </div>
 
                         <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-on-surface dark:text-white leading-tight">

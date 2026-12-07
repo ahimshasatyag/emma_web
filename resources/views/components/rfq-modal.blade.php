@@ -17,52 +17,24 @@
             </button>
         </div>
 
-        <!-- Body Drawer: Daftar Item & Form RFQ -->
+        <!-- Body Drawer: Daftar Item Keranjang RFQ -->
         <div class="flex-1 overflow-y-auto p-5 space-y-5">
             <div id="cart-items-list" data-product-url="{{ route('product') }}" class="space-y-3"></div>
+        </div>
 
-            <!-- Form Pengajuan Penawaran -->
-            <form id="rfq-checkout-form"
-                class="hidden pt-4 border-t border-outline-variant/70 dark:border-cad-dark-line space-y-3">
-                @csrf
-                <div class="font-mono text-xs font-semibold text-on-surface dark:text-inverse-on-surface">
-                    DATA PENERIMA SURAT PENAWARAN
-                </div>
-                <input id="rfq-company" name="company_name" type="text" required placeholder="Nama Perusahaan *"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-transparent text-sm focus:outline-none focus:border-primary dark:focus:border-inverse-primary" />
-                <input id="rfq-name" name="pic_name" type="text" required placeholder="Nama Lengkap PIC *"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-transparent text-sm focus:outline-none focus:border-primary dark:focus:border-inverse-primary" />
-                <input id="rfq-email" name="email" type="email" required placeholder="Email Resmi Penerima Penawaran *"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-transparent text-sm focus:outline-none focus:border-primary dark:focus:border-inverse-primary" />
-                <input id="rfq-phone" name="phone" type="tel" required placeholder="Nomor WhatsApp / Telepon *"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-transparent text-sm focus:outline-none focus:border-primary dark:focus:border-inverse-primary" />
-                <textarea id="rfq-notes" name="notes" rows="2"
-                    placeholder="Catatan tambahan (lokasi pabrik, kebutuhan instalasi, skema pembayaran)..."
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant dark:border-cad-dark-line bg-transparent text-sm focus:outline-none focus:border-primary dark:focus:border-inverse-primary"></textarea>
-                <button type="submit"
-                    class="w-full py-3 rounded-xl bg-primary text-on-primary font-semibold text-sm hover:bg-secondary transition">
-                    PROSES PERMINTAAN PENAWARAN
-                </button>
-            </form>
-
-            <!-- Konfirmasi Tiket RFQ -->
-            <div id="rfq-success-box"
-                class="hidden p-4 rounded-2xl border border-emerald-400 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/30 space-y-3">
-                <div class="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
-                    PERMINTAAN TERKIRIM // STATUS: QUEUED
-                </div>
-                <h4 class="font-semibold text-on-surface dark:text-white text-base">
-                    Surat Penawaran Sedang Diproses
-                </h4>
-                <p id="rfq-success-desc" class="text-xs text-on-surface-variant dark:text-inverse-on-surface/80 leading-relaxed"></p>
-                <div id="rfq-ticket-id"
-                    class="font-mono text-xs px-3 py-2 rounded-lg bg-surface dark:bg-cad-dark-bg border border-emerald-200 dark:border-emerald-800 text-on-surface dark:text-emerald-300">
-                </div>
-                <button id="rfq-reset-btn" type="button"
-                    class="w-full py-2 rounded-xl border border-primary dark:border-inverse-primary text-xs font-mono text-primary dark:text-inverse-primary hover:bg-primary hover:text-on-primary transition">
-                    BUAT PERMINTAAN BARU
-                </button>
+        <!-- Footer Drawer: Ringkasan & Tombol Minta Penawaran -->
+        <div id="cart-footer" class="hidden p-5 border-t border-outline-variant/70 dark:border-cad-dark-line bg-surface dark:bg-cad-dark-card space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-outline dark:text-outline-variant">TOTAL UNIT DIPILIH</span>
+                <span id="cart-footer-total" class="font-semibold text-on-surface dark:text-white">0 unit</span>
             </div>
+            <button id="cart-request-quote-btn" type="button"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-primary text-on-primary text-sm font-semibold hover:bg-secondary dark:hover:bg-tertiary shadow-md shadow-primary/20 transition-all duration-200 ease-out hover:scale-[1.02] active:scale-105">
+                <span>Minta Penawaran</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </button>
         </div>
     </div>
 </div>

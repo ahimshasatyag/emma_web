@@ -140,7 +140,7 @@
                             </label>
                             <select id="contact-city" name="kab_kota" disabled
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-elevation-2/80 dark:bg-cad-dark-bg/50 text-sm text-on-surface dark:text-white disabled:text-outline disabled:cursor-not-allowed focus:outline-none focus:border-primary dark:focus:border-inverse-primary transition">
-                                <option value="">Pilih Provinsi Terlebih Dahulu</option>
+                                <option value="">Pilih Provinsi</option>
                             </select>
                         </div>
                     </div>
@@ -151,7 +151,7 @@
                             Kode Produk
                         </label>
                         <textarea id="contact-product-code" name="kode_produk" rows="2" disabled
-                            placeholder="Terisi otomatis dari produk yang dipilih"
+                            placeholder="Produk yang dipilih"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant/60 dark:border-cad-dark-line bg-elevation-2/90 dark:bg-cad-dark-bg/45 text-sm text-on-surface-variant dark:text-outline-variant placeholder-outline/70 cursor-not-allowed select-none resize-none">{{ $productCode }}</textarea>
                     </div>
 

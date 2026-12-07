@@ -1,14 +1,40 @@
 import { showToast } from './ui';
 
+const CART_STORAGE_KEY = 'ekamaju_rfq_cart';
+const QUOTE_CODES_KEY = 'ekamaju_quote_codes';
+
 /**
  * Keranjang Permintaan Penawaran (RFQ Cart Drawer)
+ * - Tersimpan di localStorage agar tetap konsisten lintas halaman
+ * - Tombol "Minta Penawaran" otomatis mengisi Kode Produk pada halaman Contact
  */
 export function initCart(machines = []) {
-    let rfqCart = [];
+    const loadCart = () => {
+        try {
+            const raw = localStorage.getItem(CART_STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    };
+
+    const saveCart = (items) => {
+        try {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+        } catch {
+            // Abaikan jika storage diblokir
+        }
+    };
+
+    let rfqCart = loadCart();
     let cartOpen = false;
 
     const cartBackdrop = document.getElementById('cart-drawer-backdrop');
     const cartDrawer = document.getElementById('cart-drawer');
+    const cartFooter = document.getElementById('cart-footer');
+    const cartFooterTotal = document.getElementById('cart-footer-total');
+    const quoteBtn = document.getElementById('cart-request-quote-btn');
 
     const openCart = () => {
         if (!cartBackdrop || !cartDrawer) return;
@@ -26,13 +52,55 @@ export function initCart(machines = []) {
         cartDrawer.classList.add('translate-x-full', 'opacity-90');
     };
 
+    const resolveMachine = (entry) => {
+        const live = machines.find((m) => m.id === entry.id);
+        if (live) return live;
+        if (entry.code && entry.name) return entry;
+        return null;
+    };
+
+    const buildQuoteCodes = () => rfqCart
+        .map((entry) => {
+            const m = resolveMachine(entry);
+            if (!m) return null;
+            return entry.qty > 1 ? `${m.code} (${entry.qty} unit)` : `${m.code}`;
+        })
+        .filter(Boolean)
+        .join(', ');
+
+    const syncQuoteCodesToContact = (force = false) => {
+        const codes = buildQuoteCodes();
+        try {
+            const hasSaved = Boolean(localStorage.getItem(QUOTE_CODES_KEY));
+            if (!codes) {
+                localStorage.removeItem(QUOTE_CODES_KEY);
+            } else if (force || hasSaved) {
+                localStorage.setItem(QUOTE_CODES_KEY, codes);
+            }
+        } catch {
+            // Abaikan jika storage diblokir
+        }
+
+        const contactCodeInput = document.getElementById('contact-product-code');
+        if (contactCodeInput) {
+            if (!codes) {
+                contactCodeInput.value = '';
+            } else if (force || contactCodeInput.value.trim() !== '') {
+                contactCodeInput.value = codes;
+            }
+        }
+        return codes;
+    };
+
     const updateCartUI = () => {
+        saveCart(rfqCart);
+
         const badge = document.getElementById('cart-count-badge');
         const list = document.getElementById('cart-items-list');
-        const form = document.getElementById('rfq-checkout-form');
 
         const totalUnits = rfqCart.reduce((acc, item) => acc + item.qty, 0);
         if (badge) badge.textContent = String(totalUnits);
+        if (cartFooterTotal) cartFooterTotal.textContent = `${totalUnits} unit`;
         if (!list) return;
 
         if (rfqCart.length === 0) {
@@ -52,20 +120,20 @@ export function initCart(machines = []) {
                     </div>
                 </div>
             `;
-            if (form) form.classList.add('hidden');
+            cartFooter?.classList.add('hidden');
             return;
         }
 
         list.innerHTML = rfqCart
             .map((entry) => {
-                const machine = machines.find((m) => m.id === entry.id);
+                const machine = resolveMachine(entry);
                 if (!machine) return '';
                 return `
                     <div class="p-3.5 rounded-xl border border-outline-variant/70 dark:border-cad-dark-line bg-elevation-1/70 dark:bg-cad-dark-bg/60 flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <div class="font-mono text-[11px] text-primary dark:text-inverse-primary font-semibold">${machine.code}</div>
                             <div class="text-xs font-medium text-on-surface dark:text-white truncate">${machine.name}</div>
-                            <div class="font-mono text-[10px] text-outline dark:text-outline-variant mt-0.5">${machine.categoryLabel}</div>
+                            <div class="font-mono text-[10px] text-outline dark:text-outline-variant mt-0.5">${machine.categoryLabel || ''}</div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" data-cart-dec="${entry.id}" class="w-7 h-7 rounded-lg border border-outline-variant dark:border-cad-dark-line font-mono text-xs hover:border-primary">-</button>
@@ -78,7 +146,7 @@ export function initCart(machines = []) {
             })
             .join('');
 
-        if (form) form.classList.remove('hidden');
+        cartFooter?.classList.remove('hidden');
     };
 
     const addToCart = (machineId) => {
@@ -89,7 +157,13 @@ export function initCart(machines = []) {
         if (existing) {
             existing.qty += 1;
         } else {
-            rfqCart.push({ id: machineId, qty: 1 });
+            rfqCart.push({
+                id: machine.id,
+                code: machine.code,
+                name: machine.name,
+                categoryLabel: machine.categoryLabel || '',
+                qty: 1,
+            });
         }
 
         updateCartUI();
@@ -109,7 +183,13 @@ export function initCart(machines = []) {
             if (item) {
                 item.qty -= 1;
                 if (item.qty <= 0) rfqCart = rfqCart.filter((i) => i.id !== item.id);
+                if (item.qty <= 0) {
+                    const m = resolveMachine(item);
+                    rfqCart = rfqCart.filter((i) => i.id !== item.id);
+                    showToast(`${m?.code || 'Produk'} dihapus dari Keranjang Penawaran.`, 'warn');
+                }
                 updateCartUI();
+                syncQuoteCodesToContact(false);
             }
             return;
         }
@@ -120,14 +200,19 @@ export function initCart(machines = []) {
             if (item) {
                 item.qty += 1;
                 updateCartUI();
+                syncQuoteCodesToContact(false);
             }
             return;
         }
 
         const remBtn = e.target.closest('[data-cart-rem]');
         if (remBtn) {
+            const removed = rfqCart.find((i) => i.id === remBtn.dataset.cartRem);
+            const m = removed ? resolveMachine(removed) : null;
             rfqCart = rfqCart.filter((i) => i.id !== remBtn.dataset.cartRem);
             updateCartUI();
+            syncQuoteCodesToContact(false);
+            showToast(`${m?.code || 'Produk'} dihapus dari Keranjang Penawaran.`, 'warn');
         }
     });
 
@@ -141,32 +226,13 @@ export function initCart(machines = []) {
         if (e.target === cartBackdrop) closeCart();
     });
 
-    document.getElementById('rfq-checkout-form')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const company = document.getElementById('rfq-company').value;
-        const email = document.getElementById('rfq-email').value;
-        const ticket = 'RFQ-EMM-' + Math.floor(100000 + Math.random() * 900000);
+    quoteBtn?.addEventListener('click', () => {
+        const codes = syncQuoteCodesToContact(true);
+        if (!codes) return;
 
-        document.getElementById('rfq-checkout-form').classList.add('hidden');
-        document.getElementById('cart-items-list').classList.add('hidden');
-        document.getElementById('rfq-success-desc').textContent =
-            `Terima kasih ${company}. Permintaan penawaran untuk ${rfqCart.reduce((a, b) => a + b.qty, 0)} unit mesin telah dicatat. Tim sales kami akan mengirimkan Surat Penawaran resmi ke ${email}.`;
-        document.getElementById('rfq-ticket-id').textContent = `NOMOR TIKET: ${ticket}`;
-        document.getElementById('rfq-success-box').classList.remove('hidden');
-
-        rfqCart = [];
-        const badge = document.getElementById('cart-count-badge');
-        if (badge) badge.textContent = '0';
-        showToast(`RFQ ${ticket} berhasil dikirim!`, 'success');
-    });
-
-    document.getElementById('rfq-reset-btn')?.addEventListener('click', () => {
-        document.getElementById('rfq-success-box').classList.add('hidden');
-        document.getElementById('cart-items-list').classList.remove('hidden');
-        document.getElementById('rfq-checkout-form').reset();
-        updateCartUI();
+        closeCart();
+        showToast(`Kode produk (${codes}) disimpan untuk Permintaan Penawaran.`, 'success');
     });
 
     updateCartUI();
 }
-

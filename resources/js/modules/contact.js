@@ -6,6 +6,18 @@ import { showToast } from './ui';
  * - Dropdown Dinamis Provinsi -> Kab/Kota
  */
 export function initContactPage() {
+    const contactCodeInput = document.getElementById('contact-product-code');
+    if (contactCodeInput && !contactCodeInput.value.trim()) {
+        try {
+            const savedCodes = localStorage.getItem('ekamaju_quote_codes');
+            if (savedCodes) {
+                contactCodeInput.value = savedCodes;
+            }
+        } catch {
+            // Abaikan jika storage diblokir
+        }
+    }
+
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -117,7 +129,7 @@ export function initContactPage() {
             const selected = provinceSelect.value;
             const cities = regionsMap[selected] || [];
             if (!selected || !cities.length) {
-                citySelect.innerHTML = '<option value="">Pilih Provinsi Terlebih Dahulu</option>';
+                citySelect.innerHTML = '<option value="">Pilih Provinsi</option>';
                 citySelect.disabled = true;
                 citySelect.classList.add('bg-elevation-2/80', 'dark:bg-cad-dark-bg/50');
                 citySelect.classList.remove('bg-background/60', 'dark:bg-cad-dark-bg');
