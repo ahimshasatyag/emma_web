@@ -23,8 +23,11 @@ class CanonicalDomain
             }
         }
 
-        // Redirect 301 permanen dari domain preview (mis. *.vercel.app) ke domain utama jika diaktifkan
-        if ($isPreviewHost && $shouldRedirect && $canonicalDomain !== '') {
+        $canonicalHost = $canonicalDomain !== '' ? strtolower((string) parse_url($canonicalDomain, PHP_URL_HOST)) : '';
+        $isDuplicatePreview = $isPreviewHost && $canonicalHost !== '' && $canonicalHost !== $host;
+
+        // Redirect 301 permanen dari domain preview ke domain utama HANYA jika SEO_CANONICAL_DOMAIN sudah dikonfigurasi
+        if ($isDuplicatePreview && $shouldRedirect) {
             $target = $canonicalDomain . $request->getRequestUri();
 
             return redirect()->away($target, 301);
@@ -33,8 +36,8 @@ class CanonicalDomain
         /** @var Response $response */
         $response = $next($request);
 
-        // Jika masih di preview host (tanpa redirect), lindungi dari duplikat index via X-Robots-Tag
-        if ($isPreviewHost) {
+        // Pasang X-Robots-Tag: noindex HANYA jika sudah ada domain utama berbeda (cegah memblokir indexing saat masih live di vercel.app)
+        if ($isDuplicatePreview) {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
         }
 

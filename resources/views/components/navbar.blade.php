@@ -7,11 +7,13 @@
             <div class="flex items-center gap-2.5 sm:gap-4 dark:bg-white/95 dark:px-2.5 dark:py-1 dark:rounded-lg">
                 <a href="{{ rtrim(route('home'), '/') }}" class="shrink-0 flex items-center">
                     <img src="{{ asset('images/logo-eka.png') }}" alt="PT. Eka Maju Mesinindo"
+                        width="120" height="36"
                         class="h-7 sm:h-9 w-auto object-contain" />
                 </a>
-                <span class="h-5 sm:h-6 w-px bg-outline-variant/70 dark:bg-border"></span>
+                <span class="h-5 sm:h-6 w-px bg-outline-variant/70 dark:bg-border" aria-hidden="true"></span>
                 <div class="shrink-0 flex items-center">
                     <img src="{{ asset('images/logo_kan.png') }}" alt="KAN & Sucofindo ISO 9001:2015"
+                        width="110" height="36"
                         class="h-7 sm:h-9 w-auto object-contain" />
                 </div>
             </div>
@@ -78,7 +80,7 @@
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-on-surface-variant dark:text-inverse-on-surface/80">
+            <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1 text-sm font-medium text-on-surface-variant dark:text-inverse-on-surface/80">
                 <a href="{{ route('company.profile') }}"
                     class="px-3 py-2 rounded-lg {{ request()->routeIs('company.profile') ? 'bg-primary-container/40 dark:bg-cad-dark-card text-primary dark:text-inverse-primary font-semibold' : 'hover:bg-primary-container/40 dark:hover:bg-cad-dark-card hover:text-primary dark:hover:text-inverse-primary' }} transition-all duration-200 ease-out hover:scale-105 active:scale-110">
                     {{ __('site.nav.company') }}

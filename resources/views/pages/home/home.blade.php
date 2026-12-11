@@ -1,5 +1,11 @@
 @extends('layouts.app')
 
+@push('head')
+    @if (!empty($heroBanners[0]['image']))
+        <link rel="preload" as="image" href="{{ asset($heroBanners[0]['image']) }}" fetchpriority="high" />
+    @endif
+@endpush
+
 @section('content')
     <!-- ===================================================================
          INITIAL PAGE SKELETON SCREEN (SHIMMER EFFECT FULL-VIEWPORT)
@@ -79,6 +85,7 @@
                         <div class="w-full shrink-0">
                             <img src="{{ asset($banner['image']) }}"
                                 alt="{{ $banner['brand'] }} — {{ $banner['title'] }}"
+                                width="1248" height="486"
                                 class="w-full aspect-[1248/486] object-cover block select-none"
                                 loading="{{ $loop->first ? 'eager' : 'lazy' }}"
                                 fetchpriority="{{ $loop->first ? 'high' : 'auto' }}" />
@@ -101,13 +108,13 @@
                 </button>
 
                 <!-- Indikator Titik-Titik (Dots) Carousel -->
-                <div id="hero-carousel-dots" role="tablist" aria-label="{{ __('pages.home.banner_nav') }}"
-                    class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/25 backdrop-blur-sm">
+                <div id="hero-carousel-dots" role="group" aria-label="{{ __('pages.home.banner_nav') }}"
+                    class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2.5 px-3 py-2 rounded-full bg-black/35 backdrop-blur-sm">
                     @foreach ($heroBanners as $idx => $banner)
                         <button type="button" data-hero-dot="{{ $idx }}"
                             aria-label="Slide {{ $idx + 1 }}: {{ $banner['brand'] }}"
-                            aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
-                            class="hero-dot h-2.5 rounded-full transition-all duration-300 ease-out cursor-pointer {{ $idx === 0 ? 'w-7 bg-primary shadow-sm' : 'w-2.5 bg-white/70 hover:bg-white' }}">
+                            @if ($idx === 0) aria-current="true" @endif
+                            class="hero-dot relative h-2.5 rounded-full transition-all duration-300 ease-out cursor-pointer before:content-[''] before:absolute before:-inset-2 {{ $idx === 0 ? 'w-7 bg-primary shadow-sm' : 'w-2.5 bg-white/80 hover:bg-white' }}">
                         </button>
                     @endforeach
                 </div>

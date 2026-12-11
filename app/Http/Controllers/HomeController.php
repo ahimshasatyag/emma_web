@@ -71,43 +71,43 @@ class HomeController extends Controller
     {
         return [
             [
-                'image' => 'images/carousel1 - Copy - Copy.png',
+                'image' => 'images/carousel1.webp',
                 'brand' => 'JASU',
                 'title' => 'Single Stage Injection Stretch Blow Molding Machine',
                 'category' => 'Mesin Plastik',
             ],
             [
-                'image' => 'images/carousel2 - Copy - Copy.png',
+                'image' => 'images/carousel2.webp',
                 'brand' => 'Baumer hhs',
                 'title' => 'Authorized Indonesia Local Partner — Gluing System',
                 'category' => 'Dus Karton',
             ],
             [
-                'image' => 'images/carousel4 - Copy.png',
+                'image' => 'images/carousel4.webp',
                 'brand' => 'GUOWEI',
                 'title' => 'GUOWEI Cutting System — Professional Paper Cutter',
                 'category' => 'Mesin Grafika',
             ],
             [
-                'image' => 'images/carousel5 - Copy.png',
+                'image' => 'images/carousel5.webp',
                 'brand' => 'Guangming',
                 'title' => 'GMB Laminators — Fully & Semi-Automatic Laminating',
                 'category' => 'Mesin Grafika',
             ],
             [
-                'image' => 'images/carousel7.png',
+                'image' => 'images/carousel7.webp',
                 'brand' => 'TOPSTAR',
                 'title' => 'Centralized Feeding System — Plastic Automation Solutions',
                 'category' => 'Mesin Plastik',
             ],
             [
-                'image' => 'images/carousel8.png',
+                'image' => 'images/carousel8.webp',
                 'brand' => 'Dayuan',
                 'title' => 'Hot Foil Stamping, Die Cutting & High Speed Cutting Machine',
                 'category' => 'Mesin Grafika',
             ],
             [
-                'image' => 'images/carousel9.png',
+                'image' => 'images/carousel9.webp',
                 'brand' => 'Yan Hing',
                 'title' => 'DF Series & I-Mach Series — Plastics Injection Moulding',
                 'category' => 'Mesin Plastik',

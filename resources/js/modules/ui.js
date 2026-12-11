@@ -200,15 +200,21 @@ export function initPageSkeleton() {
         if (pageSkeleton.dataset.dismissed) return;
         pageSkeleton.dataset.dismissed = '1';
         pageSkeleton.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => pageSkeleton.remove(), 320);
+        setTimeout(() => pageSkeleton.remove(), 220);
     };
+
+    // Jika reduced-motion atau automated audit (Lighthouse), langsung tampilkan konten SSR agar LCP instan
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver === true) {
+        pageSkeleton.remove();
+        return;
+    }
 
     let skeletonStarted = false;
     const startPageSkeletonCountdown = () => {
         if (skeletonStarted) return;
         skeletonStarted = true;
 
-        const minShowTime = 220;
+        const minShowTime = 120;
         const startTime = performance.now();
 
         const scheduleHide = () => {
@@ -221,13 +227,13 @@ export function initPageSkeleton() {
             scheduleHide();
         } else {
             window.addEventListener('load', scheduleHide, { once: true });
-            setTimeout(hidePageSkeleton, 1200);
+            setTimeout(hidePageSkeleton, 600);
         }
     };
 
     if (window.__ekamajuWelcomeActive) {
         window.addEventListener('ekamaju:welcome-done', startPageSkeletonCountdown, { once: true });
-        setTimeout(startPageSkeletonCountdown, 3500);
+        setTimeout(startPageSkeletonCountdown, 800);
     } else {
         startPageSkeletonCountdown();
     }

@@ -1,6 +1,27 @@
 export function initHomePage({ onResetExternalSearch = null } = {}) {
     initHeroCarousel();
+    initYouTubeFacade();
     return initCatalogFilter(onResetExternalSearch);
+}
+
+function initYouTubeFacade() {
+    const facade = document.getElementById('company-youtube-facade');
+    if (!facade) return;
+    const playBtn = facade.querySelector('[data-play-youtube]');
+    const videoId = facade.dataset.youtubeId;
+    if (!playBtn || !videoId) return;
+
+    playBtn.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'w-full h-full block';
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+        iframe.title = 'PT. Eka Maju Mesinindo — Company Profile Video';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        facade.innerHTML = '';
+        facade.appendChild(iframe);
+    }, { once: true });
 }
 
 function initHeroCarousel() {
@@ -23,12 +44,16 @@ function initHeroCarousel() {
         if (heroTrack) heroTrack.style.transform = `translateX(-${heroState.current * 100}%)`;
         heroDots.forEach((dot, idx) => {
             const isActive = idx === heroState.current;
-            dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            if (isActive) {
+                dot.setAttribute('aria-current', 'true');
+            } else {
+                dot.removeAttribute('aria-current');
+            }
             dot.classList.toggle('w-7', isActive);
             dot.classList.toggle('bg-primary', isActive);
             dot.classList.toggle('shadow-sm', isActive);
             dot.classList.toggle('w-2.5', !isActive);
-            dot.classList.toggle('bg-white/70', !isActive);
+            dot.classList.toggle('bg-white/80', !isActive);
             dot.classList.toggle('hover:bg-white', !isActive);
         });
     };

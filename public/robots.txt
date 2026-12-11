@@ -4,4 +4,3 @@ Disallow: /admin
 Disallow: /livewire
 Disallow: /health
 
-Sitemap: /sitemap.xml

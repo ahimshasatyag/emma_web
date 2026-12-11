@@ -2,12 +2,13 @@
 <div id="cart-drawer-backdrop"
     class="fixed inset-0 z-50 bg-backdrop backdrop-blur-sm opacity-0 invisible pointer-events-none transition-[opacity,visibility] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
     <div id="cart-drawer"
+        role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title"
         class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-surface dark:bg-cad-dark-card border-l border-outline-variant dark:border-cad-dark-line shadow-2xl flex flex-col transform-gpu will-change-transform translate-x-full opacity-90 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
         <!-- Header Drawer -->
         <div class="p-5 border-b border-outline-variant/70 dark:border-cad-dark-line flex items-center justify-between">
             <div>
                 <div class="font-mono text-[10px] text-primary dark:text-inverse-primary uppercase">{{ __('site.cart.subtitle') }}</div>
-                <h3 class="font-semibold text-lg text-on-surface dark:text-white">{{ __('site.cart.title') }}</h3>
+                <h3 id="cart-drawer-title" class="font-semibold text-lg text-on-surface dark:text-white">{{ __('site.cart.title') }}</h3>
             </div>
             <button id="close-cart-btn" type="button" aria-label="{{ __('site.cart.close') }}"
                 class="p-2 rounded-lg border border-outline-variant dark:border-cad-dark-line hover:bg-elevation-2 dark:hover:bg-cad-dark-bg hover:scale-105 active:scale-110 transition-all duration-200 ease-out">

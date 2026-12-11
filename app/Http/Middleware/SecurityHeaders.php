@@ -18,7 +18,7 @@ class SecurityHeaders
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set(
             'Permissions-Policy',
-            'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()'
+            'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
         );
 
         // Di environment local, lewati X-Frame-Options / COOP / CSP ketat agar tidak bentrok dengan Vite HMR & ekstensi Mobile Simulator
@@ -46,7 +46,7 @@ class SecurityHeaders
                 "img-src 'self' data: blob: https:",
                 "font-src 'self' data:",
                 "connect-src 'self'",
-                "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com",
+                "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com",
             ]);
 
             $response->headers->set('Content-Security-Policy', $csp);

@@ -39,7 +39,7 @@
 
             <!-- Bar Filter & Search (Search tepat di sebelah tombol Information) -->
             <div data-reveal="up" class="flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Semua Media">
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Semua Media">
                     @foreach ($categories as $cat)
                         @php
                             $isActive = ($activeCategory === $cat['slug']);

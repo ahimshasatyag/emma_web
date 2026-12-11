@@ -11,10 +11,16 @@
     "routes": [
         {
             "src": "/(build|css|js|images|fonts|poppins)/(.*)",
+            "headers": {
+                "Cache-Control": "public, max-age=31536000, immutable"
+            },
             "dest": "/$1/$2"
         },
         {
             "src": "/(favicon\\.ico|robots\\.txt)",
+            "headers": {
+                "Cache-Control": "public, max-age=86400"
+            },
             "dest": "/$1"
         },
         {

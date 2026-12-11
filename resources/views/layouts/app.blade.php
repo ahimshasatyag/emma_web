@@ -28,7 +28,9 @@
 
     <link rel="preload" href="{{ asset('poppins/Poppins-Regular.ttf') }}" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="{{ asset('poppins/Poppins-SemiBold.ttf') }}" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="{{ asset('poppins/poppins.css') }}" />
+    <link rel="preload" href="{{ asset('poppins/poppins.css') }}" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="{{ asset('poppins/poppins.css') }}" /></noscript>
+    @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('styles')

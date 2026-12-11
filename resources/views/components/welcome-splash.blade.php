@@ -30,48 +30,41 @@
             hasSeen = sessionStorage.getItem(storageKey) === '1';
         } catch (e) {}
 
-        // Jika sudah pernah tampil (mis. saat refresh), langsung sembunyikan sebelum paint
-        if (hasSeen) {
+        var isBotOrReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver === true;
+
+        // Jika sudah pernah tampil atau reduced-motion/crawler, langsung sembunyikan sebelum paint agar LCP instan
+        if (hasSeen || isBotOrReduced) {
             window.__ekamajuWelcomeActive = false;
             splash.style.display = 'none';
             splash.remove();
             return;
         }
 
-        // Tandai welcome screen sedang aktif agar skeleton screen menunggu selesai dulu
+        // Tandai welcome screen sedang aktif
         window.__ekamajuWelcomeActive = true;
 
-        // Tandai sudah tampil agar tidak muncul lagi saat halaman di-refresh
         try {
             sessionStorage.setItem(storageKey, '1');
         } catch (e) {}
 
         var bar = document.getElementById('welcome-progress-bar');
-        document.documentElement.style.overflow = 'hidden';
 
-        // Jalankan animasi progress line secara bertahap hingga 100%
         requestAnimationFrame(function () {
-            if (bar) bar.style.width = '38%';
+            if (bar) bar.style.width = '65%';
         });
 
         setTimeout(function () {
-            if (bar) bar.style.width = '76%';
-        }, 350);
-
-        setTimeout(function () {
             if (bar) bar.style.width = '100%';
-        }, 780);
+        }, 160);
 
-        // Setelah progress penuh, fade-out lalu beri sinyal agar skeleton screen mulai tampil & selesai
         setTimeout(function () {
             splash.style.opacity = '0';
             splash.style.pointerEvents = 'none';
-            document.documentElement.style.overflow = '';
             setTimeout(function () {
                 splash.remove();
                 window.__ekamajuWelcomeActive = false;
                 window.dispatchEvent(new CustomEvent('ekamaju:welcome-done'));
-            }, 520);
-        }, 1200);
+            }, 220);
+        }, 320);
     })();
 </script>

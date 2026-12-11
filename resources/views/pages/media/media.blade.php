@@ -39,7 +39,7 @@
 
             <!-- Filter Bar -->
             <div data-reveal="up" class="flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Kategori Media">
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Kategori Media">
                     @foreach ($categories as $idx => $cat)
                         <button type="button"
                             data-media-filter="{{ $cat['slug'] }}"
